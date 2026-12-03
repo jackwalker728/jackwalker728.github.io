@@ -1,4 +1,4 @@
-/* Jack's mini arcade: 30-second bite-size versions of my games, played on cabinets in the world.
+/* Jagadeesan's mini arcade: 30-second bite-size versions of my games, played on cabinets in the world.
    One shell (overlay, timer, score, best, input) + one small function per game. Canvas only, no assets. */
 const { A } = window.Jack;
 const LW = 360, LH = 540, TAU = Math.PI * 2, BEST_KEY = "jack.arcade.best";

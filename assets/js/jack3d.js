@@ -1,4 +1,4 @@
-/* Cute 3D chibi Jack — procedural (no model files), toon-shaded, dress-up ready.
+/* Cute 3D chibi Jagadeesan — procedural (no model files), toon-shaded, dress-up ready.
    Usage: const j = mountJack3D(el, { wardrobe, look, onPoke }); j.setLook(look); j.poke(); */
 import * as THREE from "../vendor/three.module.min.js";
 import { RoomEnvironment } from "../vendor/RoomEnvironment.js";

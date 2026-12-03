@@ -1,4 +1,4 @@
-/* Shared: settings, chiptune audio, cartoon Jack, helpers */
+/* Shared: settings, chiptune audio, cartoon Jagadeesan, helpers */
 (() => {
   const C = window.CONTENT || {};
   const KEY = "jack.settings.v1";
@@ -89,7 +89,7 @@
     return { init, apply, sfx, get ctx() { return ctx; }, get bus() { return fx; } };
   })();
 
-  /* ---------- Cartoon Jack (SVG, scales to any size) ---------- */
+  /* ---------- Cartoon Jagadeesan (SVG, scales to any size) ---------- */
   function outfitFor(id) {
     const list = C.outfits || [];
     return (!id || id === "random") ? pick(list) : (list.find(o => o.id === id) || list[0]);
@@ -116,7 +116,7 @@
     const watch = f.style === "suit" ? "" : `<rect x="43" y="199" width="18" height="5" rx="2" fill="#ebe8e2"/>`;
     const curls = CURLS.map(([x, y, r]) =>
       `<circle cx="${x}" cy="${y}" r="${r}"/><path d="M${x - r * .5} ${y + r * .1}a${r * .5} ${r * .5} 0 0 1 ${r * .85} -${r * .35}" stroke="#3a2a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("");
-    return `<svg class="jk" viewBox="0 0 200 270" role="img" aria-label="Cartoon Jack wearing ${esc(f.name)}">
+    return `<svg class="jk" viewBox="0 0 200 270" role="img" aria-label="Cartoon Jagadeesan wearing ${esc(f.name)}">
 <defs><pattern id="p${uid}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${f.shirt}"/><path d="M0 0L10 10M10 0L0 10" stroke="#fff" stroke-opacity=".12"/><circle cx="5" cy="5" r="1.6" fill="${f.dots || "#fff"}"/></pattern></defs>
 <ellipse cx="100" cy="262" rx="48" ry="6" fill="#000" opacity=".28"/>
 <g class="jk-body">

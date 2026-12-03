@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Portfolio — Jack</title>
-<meta name="description" content="Projects, skills and hobbies of Jack, game developer.">
-<meta name="theme-color" content="#0e0b12">
+<title>Portfolio — Jagadeesan</title>
+<meta name="description" content="Projects, skills and hobbies of Jagadeesan, game developer.">
+<meta name="theme-color" content="#f3ede1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <header class="top">
-  <a class="brand" href="./" aria-label="Back to home">JACK<span>.dev</span></a>
+  <a class="brand" href="./" aria-label="Back to home">JAGADEESAN<span>.dev</span></a>
   <nav aria-label="Sections">
     <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#hobbies">Hobbies</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
   </nav>
@@ -23,7 +23,7 @@
 
 <main class="wrap">
   <section class="p-hero">
-    <div class="mini-jack" id="mini" role="button" tabindex="0" aria-label="Poke Jack"></div>
+    <div class="mini-jack" id="mini" role="button" tabindex="0" aria-label="Poke Jagadeesan"></div>
     <div>
       <span class="pill"><span class="dot"></span><span id="status"></span></span>
       <h1>I'm <em id="nm"></em>,<br><span id="title"></span>.</h1>
@@ -83,7 +83,7 @@
   const T = (id, v) => { $(id).textContent = v; };
   T("#nm", P.name); T("#title", P.title.toLowerCase()); T("#tagline", P.tagline); T("#status", P.status); T("#foot-name", P.fullName || P.name);
 
-  // mini Jack — random outfit every visit
+  // mini Jagadeesan — random outfit every visit
   const mini = $("#mini"); let f = outfitFor(P.defaultOutfit);
   const drawMini = () => { mini.innerHTML = jackSVG(f); };
   drawMini();

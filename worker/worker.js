@@ -1,4 +1,4 @@
-/* Ask-Jack AI — Cloudflare Worker (free tier). Uses Cloudflare Workers AI, so there's no API key to manage.
+/* Ask-Jagadeesan AI — Cloudflare Worker (free tier). Uses Cloudflare Workers AI, so there's no API key to manage.
    Bindings: AI (Workers AI). Variables: ALLOWED_ORIGINS (comma-separated, e.g. https://jackwalker728.github.io), MODEL (optional). */
 const hits = new Map(); // best-effort per-IP rate limit (per worker instance)
 
@@ -31,7 +31,7 @@ export default {
       .map(m => ({ role: m.role, content: String(m.content || "").slice(0, 500) }));
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") return json({ error: "no question" }, 400, cors);
 
-    const system = `${RULES}\nHis name: ${String(body.name || "Jack").slice(0, 40)}\nPersonality: ${String(body.persona || "").slice(0, 400)}\n\nFACTS:\n${String(body.knowledge || "").slice(0, 9000)}`;
+    const system = `${RULES}\nHis name: ${String(body.name || "Jagadeesan").slice(0, 40)}\nPersonality: ${String(body.persona || "").slice(0, 400)}\n\nFACTS:\n${String(body.knowledge || "").slice(0, 9000)}`;
     try {
       const out = await env.AI.run(env.MODEL || "@cf/meta/llama-3.1-8b-instruct", { messages: [{ role: "system", content: system }, ...msgs], max_tokens: 220, temperature: 0.7 });
       const reply = String(out?.response || "").trim();

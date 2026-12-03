@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>Jack's World</title>
-<meta name="description" content="Play as Jack in a procedurally generated world and discover his projects.">
+<title>Jagadeesan's World</title>
+<meta name="description" content="Play as Jagadeesan in a procedurally generated world and discover his projects.">
 <meta name="theme-color" content="#0e0b12">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <style>
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -83,7 +83,7 @@ kbd{font:600 12px var(--mono);background:var(--card2);border:1px solid var(--lin
 @media(max-width:600px){#mini{width:104px;height:104px}.quests{font-size:12.5px;padding:8px 11px}.dialog p{font-size:15.5px}}
 </style>
 </head>
-<body>
+<body class="world-page">
 <div id="loading">Generating your world…</div>
 <div id="game"></div>
 
@@ -93,14 +93,14 @@ kbd{font:600 12px var(--mono);background:var(--card2);border:1px solid var(--lin
   <canvas id="mini" width="280" height="280" aria-label="Mini map"></canvas>
 </div>
 <div class="vig" aria-hidden="true"></div><div class="emo" id="emotes" hidden><button class="emo-btn" id="emobtn" aria-label="Emotes" aria-expanded="false" aria-controls="emopop">😊</button><div class="emo-pop" id="emopop" hidden><button aria-label="Wave" title="Wave (1)">👋</button><button aria-label="Laugh" title="Laugh (2)">😂</button><button aria-label="Love" title="Love (3)">❤️</button><button aria-label="Thumbs up" title="Thumbs up (4)">👍</button><button aria-label="Dance" title="Dance (5)">💃</button><button aria-label="Huh?" title="Huh? (6)">❓</button></div></div><div class="hud prompt" id="prompt"></div><div class="hud online" id="online" hidden></div>
-<div class="hud dialog" id="dialog" role="dialog" aria-live="polite"><div class="who" id="who">Jack</div><p id="line"></p><div class="foot"><span id="dbtn"></span><span class="next" id="nexthint">▶ next</span></div></div>
+<div class="hud dialog" id="dialog" role="dialog" aria-live="polite"><div class="who" id="who">Jagadeesan</div><p id="line"></p><div class="foot"><span id="dbtn"></span><span class="next" id="nexthint">▶ next</span></div></div>
 
 <div class="touch"><div id="pad"></div><div id="stick"><div id="knob"></div></div><button id="act" aria-label="Talk / interact">💬</button><button id="act2" aria-label="Jump / honk">⤴</button></div>
 
 <div class="overlay" id="intro">
   <div class="panel">
     <div class="seed" id="seedtxt"></div><p class="seed mpnote" id="mpnote"></p>
-    <h1>Jack's <em>World</em></h1>
+    <h1>Jagadeesan's <em>World</em></h1>
     <p id="introtxt">A whole world made of my projects, skills and hobbies. Ride bikes, drive cars, chat with NPCs and play mini versions of my games on the arcade cabinets. No two visitors get the same map.</p>
     <div class="keys"><div><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> walk · drive (A/D steer)</div><div><kbd>Shift</kbd> run / boost</div><div><kbd>E</kbd> talk, ride, play</div><div><kbd>Space</kbd> jump · drift when driving</div><div><kbd>1</kbd>–<kbd>6</kbd> emotes</div><div><kbd>Drag</kbd> look around · <kbd>Wheel</kbd> zoom</div><div><kbd>F</kbd> get in / out</div><div><kbd>H</kbd> honk</div></div>
     <p class="touch" style="margin:14px 0">Left thumb: walk &amp; drive · right thumb: look around · pinch: zoom · 💬 talk / ride · ⤴ jump / honk</p>

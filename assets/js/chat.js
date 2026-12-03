@@ -1,4 +1,4 @@
-/* "Ask Jack" chat — instant built-in answers + optional real AI (Cloudflare Worker). */
+/* "Ask Jagadeesan" chat — instant built-in answers + optional real AI (Cloudflare Worker). */
 (() => {
   const { C, A, $, esc, jackSVG, outfitFor } = window.Jack;
   const CH = C.chat || {}, P = C.profile;
@@ -56,11 +56,11 @@
 
   const face = jackSVG(outfitFor("velvet")).replace('viewBox="0 0 200 270"', 'viewBox="24 0 152 152"');
   const fab = document.createElement("button");
-  fab.className = "chat-fab"; fab.setAttribute("aria-label", "Ask Jack a question"); fab.setAttribute("aria-expanded", "false");
-  fab.innerHTML = `<span class="chat-face">${face}</span><span class="chat-fab-t">Ask Jack</span>`;
+  fab.className = "chat-fab"; fab.setAttribute("aria-label", "Ask Jagadeesan a question"); fab.setAttribute("aria-expanded", "false");
+  fab.innerHTML = `<span class="chat-face">${face}</span><span class="chat-fab-t">Ask Jagadeesan</span>`;
   const box = document.createElement("section");
-  box.className = "chat"; box.hidden = true; box.setAttribute("aria-label", "Chat with Jack");
-  box.innerHTML = `<header class="chat-head"><span class="chat-face">${face}</span><div><b>Ask Jack anything</b><small id="chat-mode"></small></div>
+  box.className = "chat"; box.hidden = true; box.setAttribute("aria-label", "Chat with Jagadeesan");
+  box.innerHTML = `<header class="chat-head"><span class="chat-face">${face}</span><div><b>Ask Jagadeesan anything</b><small id="chat-mode"></small></div>
     <button class="icon-btn" id="chat-x" aria-label="Close chat">✕</button></header>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
     <div class="chat-sugg" id="chat-sugg"></div>

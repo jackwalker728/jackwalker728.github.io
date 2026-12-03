@@ -1,4 +1,4 @@
-/* Jack's World v2 — big procedural open world: roads, vehicles, NPCs, animals, day/night, collectibles, physics toys.
+/* Jagadeesan's World v2 — big procedural open world: roads, vehicles, NPCs, animals, day/night, collectibles, physics toys.
    Three.js, toon style, instanced decor, mobile-friendly. Content comes from data/content.js. */
 import { buildJack, randomLook, lookName, getEnv, THREE } from "./jack3d.js";
 import { RoundedBoxGeometry } from "../vendor/RoundedBoxGeometry.js";
@@ -203,7 +203,7 @@ instanced(GEO.cyl(.015, .02, .4, 4), "#3f8f3a", flowers.map(f => ({ ...f, y: .2 
 instanced(GEO.sph(.13, 8, 6), "#ffffff", flowers, () => rpick(["#ff6b8b", "#ffd166", "#ffffff", "#c38bff", "#ff9f43"])).userData.noCast = 1;
 const tufts = []; for (let i = 0; i < (LOW ? 700 : 1400); i++) { const a = R() * TAU, d = Math.sqrt(R()) * (WR + 10), x = Math.cos(a) * d, z = Math.sin(a) * d; if (okSpot(x, z, .1)) tufts.push({ x, z, y: .2, s: rr(.7, 1.3), rx: rr(-.25, .25), rz: rr(-.25, .25), ry: R() * TAU }); }
 instanced(GEO.cone(.09, .45, 3), MF("#ffffff"), tufts, () => rpick(["#5cae4f", "#6fbf5b", "#4f9a45", "#86c66a"])).userData.noCast = 1;
-// grass: wind-swept blade clumps in a window around Jack, wrapped as he moves (never on roads, plazas or water)
+// grass: wind-swept blade clumps in a window around Jagadeesan, wrapped as he moves (never on roads, plazas or water)
 const GRASS = (() => {
   const N = LOW ? 3200 : 9000, SZ = LOW ? 48 : 64, P = [], UV = [];
   for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI + .4, c = Math.cos(a) * .05, sn = Math.sin(a) * .05, ln = (k - 1) * .07, pts = [[-c, 0, -sn, 0], [c, 0, sn, 0], [-c * .55 + ln * .5, .22, -sn * .55, .55], [c * .55 + ln * .5, .22, sn * .55, .55], [ln, .42, 0, 1]];
@@ -519,7 +519,7 @@ for (let i = 0; i < 2; i++) {
 
 /* ---------- living world: keep-left traffic (it's Bangalore) + funny hangouts you can join ---------- */
 const traffic = [], hangouts = [], crowd = [];
-const HONKS = ["Beep beep! The road is not a hangout, Jack!", "Driver: 'Procedural pedestrian detected.'", "Honk! (that's 'excuse me' in Bangalore)", "Driver: 'Move! I'm late for a stand-up meeting!'", "Beep! Even the cows know road rules."];
+const HONKS = ["Beep beep! The road is not a hangout, Jagadeesan!", "Driver: 'Procedural pedestrian detected.'", "Honk! (that's 'excuse me' in Bangalore)", "Driver: 'Move! I'm late for a stand-up meeting!'", "Beep! Even the cows know road rules."];
 {
   const adj = new Map(); for (const [a, b] of segs) { (adj.get(a) || adj.set(a, []).get(a)).push(b); (adj.get(b) || adj.set(b, []).get(b)).push(a); }
   const LANE = 1.4, ring = z => z.r + (z.kind === "pitch" ? 3 : 4.5);
@@ -560,13 +560,13 @@ function trafficTick(dt) {
 
 // hangouts: little groups of locals doing something silly together. Walk up and press E to join in.
 const HANG = [
-  { k: "dance", title: "dance circle", icon: "💃", r: 4.5, lines: ["Is this the Singleton Games anthem?", "My hitbox is grooving.", "Nobody tell QA about this.", "Five, six, seven, eight… segfault!", "Dance like the build is green."], joined: ["Jack's got moves!", "Okay that spin was illegal.", "Jack, teach us the Unity dance!"], join: "💃 Jack joined the dance circle. The boombox approves." },
-  { k: "cricket", title: "gully cricket", icon: "🏏", r: 7, lines: ["Howzat?!", "That's OUT! … okay fine, not out.", "SIX! (it rolled)", "Rain stopped play. There is no rain.", "Last ball, then dinner. (lie)"], joined: ["Jack's batting! Fielders, go home.", "Who hits a six into another seed?!"], join: "🏏 Jack takes the bat… SIX! The ball is now in another world seed." },
-  { k: "chai", title: "chai gossip", icon: "☕", r: 3.5, lines: ["Did you hear Jack added 14 projects?", "My code compiled first try. I'm scared.", "Kaapi or chai? Wrong answers only.", "Apparently there's a slime with admin rights.", "Shh, he's walking over!"], joined: ["Pull up a chair, Jack!", "One cutting chai for the game dev!"], join: "☕ They poured Jack a cutting chai. Speed boost!" },
-  { k: "selfie", title: "group selfie", icon: "📸", r: 3.5, lines: ["Say 'Unity'!", "Again, I blinked.", "Post it with #GameJamLife.", "Is my good side loaded yet?", "Wait, the light's in my eyes. It's a texture."], joined: ["JACK PHOTOBOMBED US.", "Honestly better with Jack in it."], join: "📸 Jack photobombed the selfie. It's now their profile picture." },
-  { k: "yoga", title: "park yoga", icon: "🧘", r: 5, lines: ["Breathe in… breathe out… git push.", "Downward debugging dog.", "My spine just made a sound effect.", "Namaste… in production.", "Hold it… hold it… frame drop."], joined: ["Jack, that's not a pose, that's a T-pose.", "Very flexible. Like his deadlines."], join: "🧘 Jack attempted the tree pose. The actual trees are offended." },
-  { k: "band", title: "street band", icon: "🎸", r: 4.5, lines: ["This one's called 'NullReferenceException'!", "One more song! (we only know one)", "Thank you, Bangalore! (there are 2 people)", "Drum solo! … that was the whole solo.", "We're big in the debug log."], joined: ["Give it up for Jack on vocals!", "Our first fan! And he's singing!"], join: "🎤 Jack joined on vocals. The crowd (one cow) goes wild." },
-  { k: "argue", title: "fender-bender", icon: "🚗", r: 5, lines: ["You braked!", "You were in MY lane!", "We're both procedurally generated!", "My car has a 5-star rating!", "Fine. Rock, paper, scissors?"], joined: ["…okay, we're good.", "Sorry I yelled. Hug it out?"], join: "🤝 Jack: 'You're both right.' They hug it out. Insurance not needed." }
+  { k: "dance", title: "dance circle", icon: "💃", r: 4.5, lines: ["Is this the Singleton Games anthem?", "My hitbox is grooving.", "Nobody tell QA about this.", "Five, six, seven, eight… segfault!", "Dance like the build is green."], joined: ["Jagadeesan's got moves!", "Okay that spin was illegal.", "Jagadeesan, teach us the Unity dance!"], join: "💃 Jagadeesan joined the dance circle. The boombox approves." },
+  { k: "cricket", title: "gully cricket", icon: "🏏", r: 7, lines: ["Howzat?!", "That's OUT! … okay fine, not out.", "SIX! (it rolled)", "Rain stopped play. There is no rain.", "Last ball, then dinner. (lie)"], joined: ["Jagadeesan's batting! Fielders, go home.", "Who hits a six into another seed?!"], join: "🏏 Jagadeesan takes the bat… SIX! The ball is now in another world seed." },
+  { k: "chai", title: "chai gossip", icon: "☕", r: 3.5, lines: ["Did you hear Jagadeesan added 14 projects?", "My code compiled first try. I'm scared.", "Kaapi or chai? Wrong answers only.", "Apparently there's a slime with admin rights.", "Shh, he's walking over!"], joined: ["Pull up a chair, Jagadeesan!", "One cutting chai for the game dev!"], join: "☕ They poured Jagadeesan a cutting chai. Speed boost!" },
+  { k: "selfie", title: "group selfie", icon: "📸", r: 3.5, lines: ["Say 'Unity'!", "Again, I blinked.", "Post it with #GameJamLife.", "Is my good side loaded yet?", "Wait, the light's in my eyes. It's a texture."], joined: ["JACK PHOTOBOMBED US.", "Honestly better with Jagadeesan in it."], join: "📸 Jagadeesan photobombed the selfie. It's now their profile picture." },
+  { k: "yoga", title: "park yoga", icon: "🧘", r: 5, lines: ["Breathe in… breathe out… git push.", "Downward debugging dog.", "My spine just made a sound effect.", "Namaste… in production.", "Hold it… hold it… frame drop."], joined: ["Jagadeesan, that's not a pose, that's a T-pose.", "Very flexible. Like his deadlines."], join: "🧘 Jagadeesan attempted the tree pose. The actual trees are offended." },
+  { k: "band", title: "street band", icon: "🎸", r: 4.5, lines: ["This one's called 'NullReferenceException'!", "One more song! (we only know one)", "Thank you, Bangalore! (there are 2 people)", "Drum solo! … that was the whole solo.", "We're big in the debug log."], joined: ["Give it up for Jagadeesan on vocals!", "Our first fan! And he's singing!"], join: "🎤 Jagadeesan joined on vocals. The crowd (one cow) goes wild." },
+  { k: "argue", title: "fender-bender", icon: "🚗", r: 5, lines: ["You braked!", "You were in MY lane!", "We're both procedurally generated!", "My car has a 5-star rating!", "Fine. Rock, paper, scissors?"], joined: ["…okay, we're good.", "Sorry I yelled. Hug it out?"], join: "🤝 Jagadeesan: 'You're both right.' They hug it out. Insurance not needed." }
 ];
 function bubbleSprite() {
   const cv = document.createElement("canvas"); cv.width = 512; cv.height = 160; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
@@ -656,7 +656,7 @@ function joinHang(h) {
 const ball = { m: mesh(GEO.sph(.6, 16, 12), "#ffffff", pitch.x, .6, pitch.z, scene), x: pitch.x, z: pitch.z, vx: 0, vz: 0, y: .6, vy: 0, cool: 0 };
 mesh(GEO.tor(.6, .06, 6, 20), "#1a1420", 0, 0, 0, ball.m); mesh(GEO.tor(.6, .06, 6, 20), "#1a1420", 0, 0, 0, ball.m).rotation.y = Math.PI / 2;
 
-/* ---------- player (3D Jack) ---------- */
+/* ---------- player (3D Jagadeesan) ---------- */
 const look = randomLook(W);
 const player = new THREE.Group(); scene.add(player);
 const { g: jg, P: JP } = buildJack(W, look); const JS = .58; jg.scale.setScalar(JS); jg.position.y = 3.1 * JS; player.add(jg);
@@ -739,7 +739,7 @@ $("#qlist").addEventListener("click", e => { if (e.target.closest("#sidehead")) 
 /* ---------- dialog ---------- */
 let dialogOpen = false, dq = [], dz = null, typing = null, full = "", talkingNPC = null;
 const lineEl = $("#line");
-function openDialog(lines, zone, who = "Jack") { clearInput(); $("#qbody").hidden = true; $("#qbtn").setAttribute("aria-expanded", false); dq = lines.slice(); dz = zone; dialogOpen = true; $("#who").textContent = who; $("#dialog").classList.add("show"); document.body.classList.add("talking"); next(); }
+function openDialog(lines, zone, who = "Jagadeesan") { clearInput(); $("#qbody").hidden = true; $("#qbtn").setAttribute("aria-expanded", false); dq = lines.slice(); dz = zone; dialogOpen = true; $("#who").textContent = who; $("#dialog").classList.add("show"); document.body.classList.add("talking"); next(); }
 function closeDialog() { clearInput(); dialogOpen = false; $("#dialog").classList.remove("show"); document.body.classList.remove("talking"); clearInterval(typing); talkingNPC = null; const z = dz; dz = null; if (z) done(z); }
 function next() {
   if (typing) { clearInterval(typing); typing = null; if (lineEl.textContent !== full) { lineEl.textContent = full; return; } }
@@ -790,7 +790,7 @@ function linesFor(z) {
   return ["…"];
 }
 async function talk(z) {
-  if (z.kind === "project" && C.chat?.workerUrl && z.ai === undefined) { lineEl.textContent = "Jack is thinking…"; $("#dialog").classList.add("show"); await aiLine(z); }
+  if (z.kind === "project" && C.chat?.workerUrl && z.ai === undefined) { lineEl.textContent = "Jagadeesan is thinking…"; $("#dialog").classList.add("show"); await aiLine(z); }
   openDialog(linesFor(z), z);
 }
 function done(z) {
@@ -864,7 +864,7 @@ function interact() {
 
 /* ---------- intro / ending ---------- */
 let started = false, t0 = 0, elapsed = 0;
-$("#seedtxt").textContent = `World #${seed} · Jack is wearing: ${lookName(W, look)}`;
+$("#seedtxt").textContent = `World #${seed} · Jagadeesan is wearing: ${lookName(W, look)}`;
 $("#mpnote").innerHTML = solo ? '🎲 Private world, just you. <a href="world.html">🌐 Join the live world</a>' : '🌐 Live world: other visitors show up here too. <a href="world.html?solo=1">🎲 Play a private world</a>';
 $("#start").onclick = () => { clearInput(); $("#intro").hidden = true; $("#emotes").hidden = false; started = true; t0 = performance.now(); A.init(); A.apply(); A.sfx("open"); openDialog(WD.intro || ["Welcome to my world!"], null); };
 $("#share").onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast("World link copied — send someone your exact map!"); } catch (e) { toast(location.href); } };
@@ -924,7 +924,7 @@ function drawMini() {
   mm.restore();
 }
 
-/* ---------- emotes: quick reactions every Jack in this world can see ---------- */
+/* ---------- emotes: quick reactions every Jagadeesan in this world can see ---------- */
 const EMO = [["👋", "wave"], ["😂", "laugh"], ["❤️", "love"], ["👍", "nice"], ["💃", "dance"], ["❓", "huh"]];
 const emoTex = EMO.map(([e]) => tex(128, 128, (x, w, h) => { x.fillStyle = "rgba(0,0,0,.18)"; x.beginPath(); x.arc(w / 2, h / 2 + 4, 52, 0, TAU); x.fill(); x.fillStyle = "#ffffff"; x.beginPath(); x.arc(w / 2, h / 2, 52, 0, TAU); x.fill(); x.font = "68px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(e, w / 2, h / 2 + 5); }));
 const myEmo = { y: 4.5, t: 0, cd: 0 };
@@ -1036,26 +1036,26 @@ function vertical(o, dt, onLand) { // ground + ramps + gravity; returns true whe
 }
 let crashCool = 0;
 
-/* ---------- multiplayer: other visitors' Jacks (peer-to-peer, same world = same room) ---------- */
+/* ---------- multiplayer: other visitors' Jagadeesans (peer-to-peer, same world = same room) ---------- */
 const remotes = new Map(), DUO = WD.duo || [];
 let mp = null, duo = null, netT = 0;
 const myName = lookName(W, look);
 const SLOTS = [["top", "tops"], ["pants", "pants"], ["shoes", "shoes"], ["hat", "hats"], ["glasses", "glasses"], ["neck", "neck"], ["hand", "hand"]];
 const cleanLook = l => Object.fromEntries(SLOTS.map(([k, list]) => [k, W[list].some(x => x.id === l?.[k]) ? l[k] : W[list][0].id]));
 const num = (v, lo, hi) => { v = +v; return Number.isFinite(v) ? clamp(v, lo, hi) : 0; };
-function updateOnline() { const el = $("#online"); el.hidden = !mp || !remotes.size; if (!el.hidden) el.textContent = `👥 ${remotes.size + 1}`; el.title = "Jacks in this world"; }
+function updateOnline() { const el = $("#online"); el.hidden = !mp || !remotes.size; if (!el.hidden) el.textContent = `👥 ${remotes.size + 1}`; el.title = "Jagadeesans in this world"; }
 function addRemote(id, lk) {
   if (remotes.has(id)) return remotes.get(id);
   const L = cleanLook(lk), g = new THREE.Group(); scene.add(g);
   const { g: body, P: RP } = buildJack(W, L); body.scale.setScalar(JS); body.position.y = 3.1 * JS; g.add(body);
   if (SHADOWS) body.traverse(o => { if (o.isMesh) o.castShadow = true; });
-  const name = lookName(W, L), tag = labelSprite("Another Jack", name, "#41d3c9"); tag.scale.set(4.4, 1.3, 1); tag.position.y = 4.4; g.add(tag);
+  const name = lookName(W, L), tag = labelSprite("Another Jagadeesan", name, "#41d3c9"); tag.scale.set(4.4, 1.3, 1); tag.position.y = 4.4; g.add(tag);
   const r = { id, g, body, P: RP, name, x: me.x + 4, z: me.z + 2, y: 0, yaw: 0, tx: me.x + 4, tz: me.z + 2, ty: 0, tyaw: 0, veh: -1, seen: performance.now(), phase: 0, cool: 3 };
   g.position.set(r.x, 0, r.z); remotes.set(id, r);
-  toast(`👋 Another Jack (${name}) just spawned into your world!`); A.sfx("open"); updateOnline(); return r;
+  toast(`👋 Another Jagadeesan (${name}) just spawned into your world!`); A.sfx("open"); updateOnline(); return r;
 }
 function remoteLeaveVehicle(r) { const v = vehicles[r.veh]; if (v) v.remote = null; scene.add(r.g); r.P.legs.forEach(l => l.rotation.x = 0); r.P.arms.forEach(a => a.rotation.x = 0); r.veh = -1; }
-function removeRemote(id) { const r = remotes.get(id); if (!r) return; if (r.veh >= 0) remoteLeaveVehicle(r); scene.remove(r.g); remotes.delete(id); if (duo?.r === r) endDuo(); toast(`💨 ${r.name} Jack left the world.`); updateOnline(); }
+function removeRemote(id) { const r = remotes.get(id); if (!r) return; if (r.veh >= 0) remoteLeaveVehicle(r); scene.remove(r.g); remotes.delete(id); if (duo?.r === r) endDuo(); toast(`💨 ${r.name} Jagadeesan left the world.`); updateOnline(); }
 function onNet(id, d) {
   if (!d || typeof d !== "object") return;
   if (d.t === "hi") { addRemote(id, d.look); return; }
@@ -1075,7 +1075,7 @@ function onNet(id, d) {
   else if (d.t === "h" && Math.hypot(r.x - me.x, r.z - me.z) < 30) A.sfx("honk");
   else if (d.t === "e" && Number.isInteger(d.i) && d.i >= 0 && d.i < EMO.length) { r.emo = r.emo || { y: 5.6, t: 0 }; playEmote(r.emo, r.g, d.i, Math.hypot(r.x - me.x, r.z - me.z) < 30); }
 }
-// speech bubbles above heads for Jack-to-Jack chats (text only ever comes from our own script list)
+// speech bubbles above heads for Jagadeesan-to-Jagadeesan chats (text only ever comes from our own script list)
 const bub = document.createElement("div"); bub.className = "mpbub"; document.body.append(bub);
 let bubObj = null; const tmpV = new THREE.Vector3();
 function startDuo(r, i, iAmA) {
@@ -1202,7 +1202,7 @@ function tick(now) {
     if (pShadow) { pShadow.position.y = .05 - me.y + groundAt(me.x, me.z); pShadow.scale.setScalar(Math.max(.4, 1 - (me.y - groundAt(me.x, me.z)) * .15)); }
   }
   { const ent = driving || me, dc = Math.hypot(ent.x, ent.z);
-    if (started && dc > WR - 14 && !edgeWarned) { edgeWarned = true; toast("🌄 Edge of Jack's world ahead. Keep going and you'll be whisked back to HQ."); }
+    if (started && dc > WR - 14 && !edgeWarned) { edgeWarned = true; toast("🌄 Edge of Jagadeesan's world ahead. Keep going and you'll be whisked back to HQ."); }
     if (dc < WR - 30) edgeWarned = false;
     if (dc > WR + 6) respawn(); }
   emoteAnim(myEmo, JP, jg, dt, !!driving);
@@ -1302,7 +1302,7 @@ function tick(now) {
   if (frame % 8 === 0) drawMini();
   if (started && frame % 30 === 0) { elapsed = (now - t0) / 1000; $("#timer").textContent = fmt(elapsed); }
   if (SHADOWS) { const sx = me.x - Math.sin(camYaw) * 22, sz = me.z - Math.cos(camYaw) * 22, sd = sunDir.y > .08 ? sunDir : _sd.set(.4, .5, .3).normalize(); sun.position.set(sx + sd.x * 80, sd.y * 80, sz + sd.z * 80); sun.target.position.set(sx, 0, sz); } // shadows cover what you look at
-  // ----- third-person camera: orbits Jack (drag to look), lazily swings behind where you're heading, pulls back with speed
+  // ----- third-person camera: orbits Jagadeesan (drag to look), lazily swings behind where you're heading, pulls back with speed
   { const v = driving, spd = Math.abs(mover.speed || 0), kz = Math.min(1, spd / 26), manual = clock - camT < (v ? 1.2 : 2.2);
     const sp2 = Math.hypot(vx, vz), away = sp2 > .5 ? Math.max(0, -(vx * Math.sin(camYaw) + vz * Math.cos(camYaw)) / sp2) : 0; // only swing behind when walking away from the camera, never while strafing
     const follow = manual || !started ? 0 : v ? 2.8 * Math.min(1, spd / 4) : 1.6 * away * away * Math.min(1, sp2 / 8.5);
@@ -1314,7 +1314,7 @@ function tick(now) {
     const dist = ((touch ? 10 : 8.5) + (v ? 3.5 + kz * 4 : 0)) * zoom, cp = Math.cos(camPitch), ox = Math.sin(camYaw) * cp * dist, oz = Math.cos(camYaw) * cp * dist;
     const clear = camClear(camFocus.x, camFocus.z, ox, oz); camK += (clear - camK) * (1 - Math.exp(-dt * (clear < camK ? 14 : 2.5)));
     cam.position.set(camFocus.x + ox * camK, Math.max(.5, camFocus.y + Math.sin(camPitch) * dist * camK), camFocus.z + oz * camK);
-    cam.lookAt(camFocus.x, camFocus.y + (v ? 1.3 : 1.1), camFocus.z); // aim a bit above the head so Jack sits in the lower third
+    cam.lookAt(camFocus.x, camFocus.y + (v ? 1.3 : 1.1), camFocus.z); // aim a bit above the head so Jagadeesan sits in the lower third
     const fov = (touch ? 58 : 52) + kz * 9; if (Math.abs(cam.fov - fov) > .05) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 3); cam.updateProjectionMatrix(); }
   }
   if (composer) composer.render(); else renderer.render(scene, cam);

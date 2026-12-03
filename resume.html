@@ -3,68 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Resume — Jack</title>
-<meta name="theme-color" content="#ece7df">
+<title>Resume — Jagadeesan</title>
+<meta name="description" content="One-page resume of Jagadeesan, game developer from Bangalore.">
+<meta name="theme-color" content="#f3ede1">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d1a22;--mut:#6a6272;--line:#e3ddd4;--acc:#b52f46;--fd:"Bricolage Grotesque",system-ui,sans-serif;color-scheme:light}
+:root{--ink:#141113;--ink2:#3b3538;--mut:#6a615e;--rule:#d9d1c3;--acc:#d6372b;--paper:#f3ede1;--tint:#f7f3ea;
+  --fd:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;--fb:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,monospace;color-scheme:light}
 *{box-sizing:border-box;margin:0}
-body{background:#ece7df;color:var(--ink);font:15px/1.55 "Inter",system-ui,sans-serif}
-a{color:inherit}
-.bar{max-width:860px;margin:0 auto;padding:16px;display:flex;gap:10px;flex-wrap:wrap}
-.bar a,.bar button{font:600 14px "Inter",sans-serif;padding:9px 14px;border-radius:10px;border:1px solid #d3ccc1;background:#fff;color:var(--ink);text-decoration:none;cursor:pointer}
-.bar .pri{background:var(--ink);color:#fff;border-color:var(--ink);margin-left:auto}
-.sheet{max-width:860px;margin:0 auto 40px;background:#fff;padding:clamp(22px,5vw,56px);border-radius:10px;box-shadow:0 20px 60px rgba(40,20,30,.1)}
-header{display:flex;gap:20px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:6px}
-header .av{width:78px;flex:none}.av svg{width:100%;height:auto;display:block}
-h1{font:800 clamp(30px,5vw,42px)/1 var(--fd);letter-spacing:-.03em}
-.sub{color:var(--acc);font-weight:600;margin-top:4px}
-.contact{color:var(--mut);font-size:13.5px;margin-top:6px;display:flex;gap:4px 14px;flex-wrap:wrap}
-h2{font:700 13px/1 "Inter",sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--acc);margin:26px 0 12px}
-.item{display:grid;grid-template-columns:110px 1fr;gap:4px 16px;padding:8px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.when{color:var(--mut);font-size:13px;padding-top:2px}
-.item b{font-weight:600}
-.item .org{color:var(--mut)}
-.item p{color:#3c3642;font-size:14px}
-.tags{color:var(--mut);font-size:12.5px;margin-top:2px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px}
-.skills b{display:block;font-size:13px}
-.skills span{color:#3c3642;font-size:14px}
-@media(max-width:560px){.item{grid-template-columns:1fr}header .av{width:60px}}
-@media print{body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;max-width:none;padding:0}@page{margin:14mm}.item{break-inside:avoid}}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--fb);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--ink) 1px,transparent 1.4px);background-size:9px 9px;opacity:.22;
+  -webkit-mask-image:radial-gradient(70% 60% at 100% 0%,#000 10%,transparent 70%),radial-gradient(60% 50% at 0% 100%,#000 10%,transparent 70%);mask-image:radial-gradient(70% 60% at 100% 0%,#000 10%,transparent 70%),radial-gradient(60% 50% at 0% 100%,#000 10%,transparent 70%)}
+a{color:inherit;text-decoration:none}
+
+/* toolbar (screen only) */
+.bar{max-width:calc(210mm + 32px);margin:0 auto;padding:18px 16px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar a,.bar button{font:700 14px var(--fb);padding:8px 14px;border:3px solid var(--ink);background:#fffdf6;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.bar a:hover,.bar button:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.bar .pri{background:var(--acc);color:#fff;margin-left:auto}
+.bar .tag{font:400 13px var(--fd);letter-spacing:.2em;color:var(--acc)}
+
+/* the A4 sheet */
+.page{width:210mm;min-height:297mm;margin:0 auto 48px;background:#fff;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.page::after{content:"";position:absolute;top:0;right:0;width:46mm;height:30mm;pointer-events:none;background-image:radial-gradient(var(--acc) 1px,transparent 1.35px);background-size:2.2mm 2.2mm;opacity:.35;
+  -webkit-mask-image:linear-gradient(225deg,#000 10%,transparent 70%);mask-image:linear-gradient(225deg,#000 10%,transparent 70%)}
+header{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center;padding:11mm 13mm 6mm;border-bottom:1.4mm solid var(--ink);position:relative}
+header::after{content:"";position:absolute;left:13mm;bottom:-1.4mm;width:34mm;height:1.4mm;background:var(--acc)}
+h1{font:400 30pt/1 var(--fd);letter-spacing:.01em}
+.role{font:700 12.5pt/1.2 var(--fb);color:var(--acc);margin-top:2.2mm;letter-spacing:.02em}
+.contact{display:flex;flex-wrap:wrap;gap:1.2mm 5mm;margin-top:3.2mm;font:500 8.6pt/1.35 var(--fb);color:var(--ink2)}
+.contact span,.contact a{display:inline-flex;align-items:center;gap:1.4mm;white-space:nowrap}
+.contact b{font:500 7pt var(--mono);color:#fff;background:var(--ink);padding:.3mm 1.2mm;border-radius:.6mm;letter-spacing:.04em}
+.qr{display:grid;justify-items:center;gap:1.2mm;text-align:center;position:relative;z-index:1}
+.qr img{width:25mm;height:25mm;padding:1.6mm;background:#fff;border:.6mm solid var(--ink)}
+.qr small{font:500 6.8pt/1.2 var(--mono);color:var(--ink2);letter-spacing:.03em}
+.cols{display:grid;grid-template-columns:1fr 62mm;flex:1}
+main{padding:6mm 7mm 8mm 13mm}
+aside{padding:6mm 11mm 8mm 7mm;background:var(--tint);border-left:.35mm solid var(--rule)}
+h2{font:900 8.6pt/1 var(--fb);text-transform:uppercase;letter-spacing:.16em;color:var(--ink);margin:0 0 2.6mm;display:flex;align-items:center;gap:2mm}
+h2::before{content:"";width:2.4mm;height:2.4mm;background:var(--acc);transform:rotate(45deg);flex:none}
+h2::after{content:"";flex:1;height:.3mm;background:var(--ink);opacity:.85}
+section{margin-bottom:5mm}
+section:last-child{margin-bottom:0}
+p,li{font-size:9.2pt;line-height:1.45;color:var(--ink2)}
+.summary{font-size:9.6pt;color:var(--ink)}
+.job{margin-bottom:3mm}
+.job-top{display:flex;justify-content:space-between;gap:3mm;align-items:baseline}
+.job-top b{font:700 10.2pt/1.3 var(--fb);color:var(--ink)}
+.job-top .org{font-weight:500;color:var(--ink2)}
+.date{font:500 7.8pt var(--mono);color:var(--acc);white-space:nowrap}
+ul{padding-left:4.2mm;margin-top:1mm}
+li{margin:.4mm 0}
+li::marker{color:var(--acc)}
+.item{margin-bottom:2.4mm;break-inside:avoid}
+.item-top{display:flex;justify-content:space-between;gap:3mm;align-items:baseline}
+.item-top b{font:700 9.8pt/1.3 var(--fb);color:var(--ink)}
+.item-top b span{font-weight:500;color:var(--ink2)}
+.item .meta{font:500 7.6pt var(--mono);color:var(--mut);white-space:nowrap}
+.item p{margin-top:.5mm}
+aside p,aside li{font-size:8.8pt}
+.edu b{display:block;font:700 9.6pt/1.3 var(--fb);color:var(--ink)}
+.edu span{display:block;font-size:8.8pt;color:var(--ink2);line-height:1.4}
+.edu .date{display:block;margin-top:.8mm}
+.sk{margin-bottom:2.8mm}
+.sk h3{font:700 7.6pt var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:1.2mm}
+.pills{display:flex;flex-wrap:wrap;gap:1.2mm}
+.pills span{font:500 8.2pt/1.25 var(--fb);color:var(--ink);border:.35mm solid var(--ink);padding:.6mm 1.8mm;border-radius:.8mm;background:#fff}
+.links a{display:flex;flex-direction:column;margin-bottom:1.8mm;font-size:8.6pt;line-height:1.3;color:var(--ink2);word-break:break-all}
+.links a b{font:700 7.4pt var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+footer.sheet-foot{padding:0 13mm 6mm;font:500 7pt var(--mono);color:var(--mut);display:flex;justify-content:space-between}
+
+@media screen and (max-width:840px){
+  .bar{max-width:none}
+  .page{width:auto;min-height:0;margin:0 12px 32px;box-shadow:6px 6px 0 var(--ink)}
+  header{grid-template-columns:1fr;padding:22px 20px 16px}.qr{justify-items:start;grid-auto-flow:column;align-items:center}
+  .cols{grid-template-columns:1fr}main{padding:18px 20px}aside{padding:18px 20px;border-left:0;border-top:1px solid var(--rule)}
+  footer.sheet-foot{padding:0 20px 16px}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html,body{background:#fff}
+  body::before,.bar{display:none}
+  .page{width:210mm;height:297mm;min-height:0;margin:0;border:0;box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 </style>
 </head>
 <body>
-<div class="bar">
+<nav class="bar" aria-label="Resume actions">
   <a href="./">← Home</a><a href="portfolio.html">Full portfolio</a>
-  <span id="pdf"></span>
-  <button class="pri" onclick="print()">Print / Save PDF</button>
-</div>
-<main class="sheet">
-  <header><div class="av" id="av"></div><div><h1 id="name"></h1><div class="sub" id="sub"></div><div class="contact" id="contact"></div></div></header>
-  <h2>Summary</h2><p id="summary"></p>
-  <h2>Experience</h2><div id="exp"></div>
-  <h2>Projects</h2><div id="proj"></div>
-  <h2>Skills</h2><div class="skills" id="skills"></div>
-</main>
+  <span class="tag" aria-hidden="true">履歴書</span>
+  <button class="pri" onclick="print()">⬇ Download PDF</button>
+</nav>
+<article class="page" id="page">
+  <header>
+    <div>
+      <h1 id="name"></h1>
+      <div class="role" id="role"></div>
+      <div class="contact" id="contact"></div>
+    </div>
+    <a class="qr" id="qr"></a>
+  </header>
+  <div class="cols">
+    <main>
+      <section><h2>Profile</h2><p class="summary" id="summary"></p></section>
+      <section><h2>Experience</h2><div id="exp"></div></section>
+      <section><h2>Game Jams</h2><div id="jams"></div></section>
+      <section><h2>Selected Projects</h2><div id="proj"></div></section>
+    </main>
+    <aside>
+      <section><h2>Education</h2><div id="edu"></div></section>
+      <section><h2>Skills</h2><div id="skills"></div></section>
+      <section><h2>Languages</h2><p id="langs"></p></section>
+      <section><h2>Links</h2><div class="links" id="links"></div></section>
+    </aside>
+  </div>
+  <footer class="sheet-foot"><span id="foot-l"></span><span>References available on request</span></footer>
+</article>
 <script src="data/content.js"></script>
-<script src="assets/js/common.js"></script>
 <script>
 (() => {
-  const { C, $, esc, outfitFor, jackSVG } = Jack, P = C.profile;
-  document.title = `Resume — ${P.fullName || P.name}`;
-  $("#av").innerHTML = jackSVG(outfitFor("formal"));
-  $("#name").textContent = P.fullName || P.name;
-  $("#sub").textContent = `${P.title} · ${P.location}`;
-  $("#contact").innerHTML = `<a href="mailto:${esc(P.email)}">${esc(P.email)}</a>` + P.socials.map(s => `<a href="${esc(s.url)}">${esc(s.url.replace(/^https?:\/\/(www\.)?/, ""))}</a>`).join("");
-  $("#summary").textContent = P.about.slice(0, 2).join(" ");
-  $("#exp").innerHTML = C.journey.map(j => `<div class="item"><div class="when">${esc(j.when)}</div><div><b>${esc(j.title)}</b> <span class="org">— ${esc(j.org)}</span><p>${esc(j.text)}</p></div></div>`).join("");
-  $("#proj").innerHTML = C.projects.map(p => `<div class="item"><div class="when">${esc(p.year)}</div><div><b>${esc(p.title)}</b> <span class="org">— ${esc(p.engine)} · ${esc(p.role)}</span><p>${esc(p.summary)}</p><div class="tags">${p.tags.map(esc).join(" · ")}</div></div></div>`).join("");
-  $("#skills").innerHTML = C.skills.map(s => `<div><b>${esc(s.group)}</b><span>${s.items.map(esc).join(", ")}</span></div>`).join("");
-  if (P.resumePdf) $("#pdf").innerHTML = `<a href="${esc(P.resumePdf)}" download>Download PDF</a>`;
+  const C = window.CONTENT, R = C.resume, P = C.profile, $ = s => document.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  document.title = `Resume — ${R.name}`;
+  $("#name").textContent = R.name;
+  $("#role").textContent = R.role;
+  const portfolio = R.links.find(l => l.label === "Portfolio");
+  $("#contact").innerHTML =
+    `<span><b>LOC</b>${esc(R.location)}</span>` +
+    `<a href="tel:${esc(R.phone.replace(/\s/g, ""))}"><b>TEL</b>${esc(R.phone)}</a>` +
+    `<a href="mailto:${esc(R.email)}"><b>MAIL</b>${esc(R.email)}</a>` +
+    (portfolio ? `<a href="${esc(portfolio.url)}"><b>WEB</b>${esc(portfolio.show)}</a>` : "");
+  if (portfolio) { $("#qr").href = portfolio.url; $("#qr").innerHTML = `<img src="${esc(R.qr)}" alt="QR code linking to ${esc(R.name)}'s portfolio"><small>Scan for my<br>playable portfolio</small>`; }
+  $("#summary").textContent = R.summary;
+  $("#exp").innerHTML = R.experience.map(j => `<div class="job"><div class="job-top"><b>${esc(j.role)} <span class="org">· ${esc(j.org)}, ${esc(j.place)}</span></b><span class="date">${esc(j.when)}</span></div>
+    <ul>${j.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("");
+  const item = x => `<div class="item"><div class="item-top"><b>${esc(x.title)}${x.org ? ` <span>· ${esc(x.org)}</span>` : ""}</b><span class="meta">${esc(x.meta)}</span></div><p>${esc(x.text)}</p></div>`;
+  $("#jams").innerHTML = R.jams.map(item).join("");
+  $("#proj").innerHTML = R.projects.map(item).join("");
+  $("#edu").innerHTML = R.education.map(e => `<div class="edu"><b>${esc(e.degree)}</b><span>${esc(e.school)}</span><span>${esc(e.note)}</span><span class="date">${esc(e.when)}</span></div>`).join("");
+  $("#skills").innerHTML = R.skills.map(s => `<div class="sk"><h3>${esc(s.group)}</h3><div class="pills">${s.items.map(i => `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
+  $("#langs").textContent = R.languages.join(" · ");
+  $("#links").innerHTML = R.links.filter(l => l !== portfolio).map(l => `<a href="${esc(l.url)}"><b>${esc(l.label)}</b>${esc(l.show)}</a>`).join("");
+  $("#foot-l").textContent = `${R.name} · ${R.role} · ${R.location}`;
 })();
 </script>
 </body>

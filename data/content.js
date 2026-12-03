@@ -81,7 +81,18 @@ window.CONTENT = {
     greeting: "Hey! I'm Jagadeesan — well, the chattier copy. Ask me about my projects, my skills, or why my hair needs its own physics budget.",
     suggestions: ["What do you do?", "Best project?", "What tech do you use?", "Are you open to work?", "Hobbies?"],
     // Extra facts the AI may use (education, favourite games, tools, achievements…). One fact per line.
-    extraFacts: [],
+    extraFacts: [
+      "Full name: Jagadeesan. Friends online know him as Jack.",
+      "Based in Bangalore, India.",
+      "Studying B.Sc Game Design & Development at ICAT College of Design & Media (Alagappa University), Aug 2024 to 2027 (expected).",
+      "Started making games in school with Unity, then moved to Unreal Engine 5 and web games.",
+      "Team Lead of the indie team Singleton Games since 2025.",
+      "Game jams: ICAT Game Jam 2026 (solo, 72 hours, The First Of Us), a 3-day retro arcade jam (fowlplay, played by 100+ people) and BYOG 2026 (dealloc()).",
+      "Main tools: Unity (C#, URP), Unreal Engine 5 (Blueprints), JavaScript and Three.js.",
+      "Hobbies: game jams, weird controllers, riding and AI tinkering.",
+      "Contact: jagadeesanmello@gmail.com. LinkedIn: linkedin.com/in/jagadeesan-m-6766bb242. itch.io: jackwalkerplayz.itch.io. GitHub: github.com/jackwalker728.",
+      "Open to full-time game dev roles, collabs and game jams."
+    ],
     // Hand-written answers. keys = words/phrases that trigger the answer.
     faqs: [
       { keys: ["what do you do", "who are you", "about you", "yourself", "introduce", "what you do"],
@@ -92,6 +103,12 @@ window.CONTENT = {
         a: "Yes! I'm open to game-dev roles and collabs. Drop me an email from the Contact section — I reply faster than my Unity project compiles." },
       { keys: ["singleton", "team", "lead"],
         a: "I lead Singleton Games, a small indie team. Yes, there's only one of me. The design pattern was inevitable." },
+      { keys: ["study", "college", "degree", "education", "icat", "student", "university"],
+        a: "I'm doing a B.Sc in Game Design & Development at ICAT College of Design & Media (Alagappa University), since Aug 2024. Expected to finish in 2027." },
+      { keys: ["contact", "email", "mail", "reach you", "phone", "linkedin"],
+        a: "Email me at jagadeesanmello@gmail.com, or find me on LinkedIn (in/jagadeesan-m). My games live on jackwalkerplayz.itch.io." },
+      { keys: ["start", "how did you get into", "how did you begin", "first game", "origin"],
+        a: "I started tinkering with Unity back in school, then moved on to Unreal Engine and browser games. I've been breaking physics engines ever since." },
       { keys: ["hair", "curly", "curls"],
         a: "The hair is real, fully procedural, and has never once respected a collision mesh." }
     ]
@@ -194,7 +211,7 @@ window.CONTENT = {
     world: [
       "My world is still generating. Procedurally. Very slowly.",
       "Door 03 is locked. I'm still teaching myself to walk.",
-      "Coming soon: an entire world made of me. Terrifying, I know."
+      "Door 03 is a whole playable world made of me. Terrifying, I know."
     ],
     twin: [
       "Wait… there's another me in a different tab? That breaks the Singleton pattern.",
@@ -693,6 +710,7 @@ window.CONTENT = {
     { when: "Now",   title: "Team Lead",                 org: "Singleton Games", text: "Leading a small indie team. There can only be one (lead)." },
     { when: "2026",  title: "Solo entry — REVERSE",      org: "ICAT Game Jam",   text: "Built a mobile AR history-rewinding game in 72 hours, alone." },
     { when: "2026",  title: "Retro arcade installation", org: "3-day game jam",  text: "Dual-screen versus game built for a crowd of 100+." },
-    { when: "Earlier", title: "Started making games",    org: "Unity → Unreal → Web", text: "Edit this line with your origin story." }
+    { when: "Aug 2024 – now", title: "B.Sc Game Design & Development", org: "ICAT College of Design & Media", text: "Studying game design and development (Alagappa University). Jams, prototypes and the occasional all-nighter." },
+    { when: "School days", title: "Started making games",    org: "Unity → Unreal → Web", text: "Started tinkering with Unity in school, then moved on to Unreal Engine and games that run right in the browser." }
   ]
 };

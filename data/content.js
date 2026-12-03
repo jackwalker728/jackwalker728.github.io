@@ -75,7 +75,7 @@ window.CONTENT = {
       { group: "Game tech", items: ["Procedural generation", "Soft-body physics", "AR", "LLM-driven NPCs", "MetaHuman & Live Link", "Phone motion controls"] },
       { group: "Workflow", items: ["Rapid prototyping", "Game jams", "Team leadership", "Git & GitHub", "Notion"] }
     ],
-    languages: ["English"]
+    languages: ["Tamil", "English"]
   },
 
   /* "Ask Jagadeesan" chat box.

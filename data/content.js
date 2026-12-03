@@ -61,7 +61,8 @@ window.CONTENT = {
       { title: "Chroma Crate Clear", meta: "Unity · C# · DOTween", text: "3D block puzzle with a 7-slot match-3 tray and a reverse-build generator that guarantees every level is solvable." }
     ],
     education: [
-      { degree: "B.Sc Game Design & Development", school: "ICAT College of Design & Media", note: "Affiliated to Alagappa University", when: "Aug 2024 – 2027 (expected)" }
+      { degree: "B.Sc Game Design & Development", school: "ICAT College of Design & Media", note: "Affiliated to Alagappa University", when: "Aug 2024 – 2027 (expected)" },
+      { degree: "Higher Secondary (Class 12)", school: "Ebenezer Matriculation School", note: "Yelagiri, Tamil Nadu", when: "Completed 2024" }
     ],
     skills: [
       { group: "Engines", items: ["Unity (URP)", "Unreal Engine 5", "Three.js / WebGL", "HTML5 Canvas"] },
@@ -85,6 +86,7 @@ window.CONTENT = {
       "Full name: Jagadeesan. Friends online know him as Jack.",
       "Based in Bangalore, India.",
       "Studying B.Sc Game Design & Development at ICAT College of Design & Media (Alagappa University), Aug 2024 to 2027 (expected).",
+      "Did Higher Secondary (Class 12) at Ebenezer Matriculation School, Yelagiri, completed in 2024.",
       "Started making games in school with Unity, then moved to Unreal Engine 5 and web games.",
       "Team Lead of the indie team Singleton Games since 2025.",
       "Game jams: ICAT Game Jam 2026 (solo, 72 hours, The First Of Us), a 3-day retro arcade jam (fowlplay, played by 100+ people) and BYOG 2026 (dealloc()).",
@@ -104,7 +106,7 @@ window.CONTENT = {
       { keys: ["singleton", "team", "lead"],
         a: "I lead Singleton Games, a small indie team. Yes, there's only one of me. The design pattern was inevitable." },
       { keys: ["study", "college", "degree", "education", "icat", "student", "university"],
-        a: "I'm doing a B.Sc in Game Design & Development at ICAT College of Design & Media (Alagappa University), since Aug 2024. Expected to finish in 2027." },
+        a: "I'm doing a B.Sc in Game Design & Development at ICAT College of Design & Media (Alagappa University), since Aug 2024. Expected to finish in 2027. Before that I finished Higher Secondary at Ebenezer Matriculation School in Yelagiri." },
       { keys: ["contact", "email", "mail", "reach you", "phone", "linkedin"],
         a: "Email me at jagadeesanmello@gmail.com, or find me on LinkedIn (in/jagadeesan-m). My games live on jackwalkerplayz.itch.io." },
       { keys: ["start", "how did you get into", "how did you begin", "first game", "origin"],
@@ -711,6 +713,7 @@ window.CONTENT = {
     { when: "2026",  title: "Solo entry — REVERSE",      org: "ICAT Game Jam",   text: "Built a mobile AR history-rewinding game in 72 hours, alone." },
     { when: "2026",  title: "Retro arcade installation", org: "3-day game jam",  text: "Dual-screen versus game built for a crowd of 100+." },
     { when: "Aug 2024 – now", title: "B.Sc Game Design & Development", org: "ICAT College of Design & Media", text: "Studying game design and development (Alagappa University). Jams, prototypes and the occasional all-nighter." },
+    { when: "Until 2024", title: "Higher Secondary (Class 12)", org: "Ebenezer Matriculation School, Yelagiri", text: "Finished school up in the Yelagiri hills — and spent the spare hours poking at Unity." },
     { when: "School days", title: "Started making games",    org: "Unity → Unreal → Web", text: "Started tinkering with Unity in school, then moved on to Unreal Engine and games that run right in the browser." }
   ]
 };

@@ -42,7 +42,7 @@ h1{font:400 30pt/1 var(--fd);letter-spacing:.01em}
 .qr small{font:500 6.8pt/1.2 var(--mono);color:var(--ink2);letter-spacing:.03em}
 .cols{display:grid;grid-template-columns:1fr 62mm;flex:1}
 main{padding:6mm 7mm 8mm 13mm}
-aside{padding:6mm 11mm 8mm 7mm;background:var(--tint);border-left:.35mm solid var(--rule)}
+aside{padding:5mm 11mm 6mm 7mm;background:var(--tint);border-left:.35mm solid var(--rule)}
 h2{font:900 8.6pt/1 var(--fb);text-transform:uppercase;letter-spacing:.16em;color:var(--ink);margin:0 0 2.6mm;display:flex;align-items:center;gap:2mm}
 h2::before{content:"";width:2.4mm;height:2.4mm;background:var(--acc);transform:rotate(45deg);flex:none}
 h2::after{content:"";flex:1;height:.3mm;background:var(--ink);opacity:.85}
@@ -65,15 +65,15 @@ li::marker{color:var(--acc)}
 .item .meta{font:500 7.6pt var(--mono);color:var(--mut);white-space:nowrap}
 .item p{margin-top:.5mm}
 aside p,aside li{font-size:8.8pt}
-aside section{margin-bottom:4mm}
-.edu+.edu{margin-top:2.6mm}
+aside section{margin-bottom:3mm}
+.edu+.edu{margin-top:2mm}
 .edu b{display:block;font:700 9.4pt/1.25 var(--fb);color:var(--ink)}
 .edu span{display:block;font-size:8.6pt;color:var(--ink2);line-height:1.35}
-.edu .date{display:block;margin-top:.8mm}
+.edu .date{display:block;margin-top:.3mm}
 .sk{margin-bottom:2.2mm}
-.sk h3{font:700 7.6pt var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:1.2mm}
+.sk h3{font:700 7.6pt var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:.9mm}
 .pills{display:flex;flex-wrap:wrap;gap:1mm}
-.pills span{font:500 8.2pt/1.25 var(--fb);color:var(--ink);border:.35mm solid var(--ink);padding:.6mm 1.8mm;border-radius:.8mm;background:#fff}
+.pills span{font:500 8pt/1.2 var(--fb);color:var(--ink);border:.35mm solid var(--ink);padding:.4mm 1.5mm;border-radius:.8mm;background:#fff}
 .links a{display:flex;flex-direction:column;margin-bottom:1.3mm;font-size:8.6pt;line-height:1.3;color:var(--ink2);word-break:break-all}
 .links a b{font:700 7.4pt var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
 footer.sheet-foot{padding:0 13mm 6mm;font:500 7pt var(--mono);color:var(--mut);display:flex;justify-content:space-between}
@@ -146,7 +146,7 @@ footer.sheet-foot{padding:0 13mm 6mm;font:500 7pt var(--mono);color:var(--mut);d
   const item = x => `<div class="item"><div class="item-top"><b>${esc(x.title)}${x.org ? ` <span>· ${esc(x.org)}</span>` : ""}</b><span class="meta">${esc(x.meta)}</span></div><p>${esc(x.text)}</p></div>`;
   $("#jams").innerHTML = R.jams.map(item).join("");
   $("#proj").innerHTML = R.projects.map(item).join("");
-  $("#edu").innerHTML = R.education.map(e => `<div class="edu"><b>${esc(e.degree)}</b><span>${esc(e.school)}</span><span>${esc(e.note)}</span><span class="date">${esc(e.when)}</span></div>`).join("");
+  $("#edu").innerHTML = R.education.map(e => `<div class="edu"><b>${esc(e.degree)}</b><span>${esc(e.school)}, ${esc(e.note)}</span><span class="date">${esc(e.when)}</span></div>`).join("");
   $("#skills").innerHTML = R.skills.map(s => `<div class="sk"><h3>${esc(s.group)}</h3><div class="pills">${s.items.map(i => `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
   $("#langs").textContent = R.languages.join(" · ");
   $("#links").innerHTML = R.links.filter(l => l !== portfolio).map(l => `<a href="${esc(l.url)}"><b>${esc(l.label)}</b>${esc(l.show)}</a>`).join("");

@@ -67,7 +67,7 @@ window.CONTENT = {
     education: [
       { degree: "B.Sc Game Design & Development", school: "ICAT College of Design & Media", note: "Alagappa University", when: "Aug 2024 – 2027 (expected)" },
       { degree: "Diploma in Civil Engineering", school: "Rajagopal Polytechnic College", note: "Gudiyatham, Tamil Nadu", when: "2019 – 2022" },
-      { degree: "Higher Secondary (Class 12)", school: "Ebenezer Matriculation School", note: "Yelagiri, Tamil Nadu", when: "Completed 2019" }
+      { degree: "SSLC (Class 10)", school: "Ebenezer Matriculation School", note: "Yelagiri, Tamil Nadu", when: "Completed 2019" }
     ],
     skills: [
       { group: "Engines", items: ["Unity (URP)", "Unreal Engine 5", "Three.js / WebGL", "HTML5 Canvas"] },
@@ -93,7 +93,7 @@ window.CONTENT = {
       "Studying B.Sc Game Design & Development at ICAT College of Design & Media (Alagappa University), Aug 2024 to 2027 (expected).",
       "Ran the family business (building construction, raw-stone quarrying and construction material supply) from 2023 to 2024 before joining ICAT.",
       "Did a Diploma in Civil Engineering at Rajagopal Polytechnic College, Gudiyatham, a 3-year course from 2019 to 2022.",
-      "Did Higher Secondary (Class 12) at Ebenezer Matriculation School, Yelagiri, completed in 2019.",
+      "Did schooling up to Class 10 (SSLC) at Ebenezer Matriculation School, Yelagiri, finished in 2019, then went straight into the diploma.",
       "Started making games in school with Unity, then moved to Unreal Engine 5 and web games.",
       "Team Lead of the indie team Singleton Games since 2025.",
       "Game jams: ICAT Game Jam 2026 (solo, 72 hours, The First Of Us), a 3-day retro arcade jam (fowlplay, played by 100+ people) and BYOG 2026 (dealloc()).",
@@ -113,7 +113,7 @@ window.CONTENT = {
       { keys: ["singleton", "team", "lead"],
         a: "I lead Singleton Games, a small indie team. Yes, there's only one of me. The design pattern was inevitable." },
       { keys: ["study", "college", "degree", "education", "icat", "student", "university"],
-        a: "I'm doing a B.Sc in Game Design & Development at ICAT College of Design & Media (Alagappa University), since Aug 2024. Expected to finish in 2027. Before that I did a Diploma in Civil Engineering at Rajagopal Polytechnic College, Gudiyatham (2019–2022), and Higher Secondary at Ebenezer Matriculation School, Yelagiri (2019)." },
+        a: "I'm doing a B.Sc in Game Design & Development at ICAT College of Design & Media (Alagappa University), since Aug 2024. Expected to finish in 2027. Before that I did a Diploma in Civil Engineering at Rajagopal Polytechnic College, Gudiyatham (2019–2022), and before that schooling up to Class 10 at Ebenezer Matriculation School, Yelagiri (2019)." },
       { keys: ["contact", "email", "mail", "reach you", "phone", "linkedin"],
         a: "Email me at jagadeesanmello@gmail.com, or find me on LinkedIn (in/jagadeesan-m). My games live on jackwalkerplayz.itch.io." },
       { keys: ["start", "how did you get into", "how did you begin", "first game", "origin"],
@@ -722,7 +722,7 @@ window.CONTENT = {
     { when: "Aug 2024 – now", title: "B.Sc Game Design & Development", org: "ICAT College of Design & Media", text: "Studying game design and development (Alagappa University). Jams, prototypes and the occasional all-nighter." },
     { when: "2023 – 2024", title: "Ran the family business", org: "Construction · Stone quarrying · Material supply", text: "Stepped up to run the family construction business: quarry, material supply and real building sites. Then came back to making worlds." },
     { when: "2019 – 2022", title: "Diploma in Civil Engineering", org: "Rajagopal Polytechnic College, Gudiyatham", text: "Learned to plan, measure and build real structures — then decided to build worlds instead." },
-    { when: "2019", title: "Higher Secondary (Class 12)", org: "Ebenezer Matriculation School, Yelagiri", text: "Finished school up in the Yelagiri hills — and spent the spare hours poking at Unity." },
+    { when: "2019", title: "SSLC (Class 10)", org: "Ebenezer Matriculation School, Yelagiri", text: "Finished school up in the Yelagiri hills — and spent the spare hours poking at Unity." },
     { when: "School days", title: "Started making games",    org: "Unity → Unreal → Web", text: "Started tinkering with Unity in school, then moved on to Unreal Engine and games that run right in the browser." }
   ]
 };

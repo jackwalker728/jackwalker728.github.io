@@ -98,7 +98,7 @@
   // projects
   const cats = ["All", ...new Set(C.projects.map(p => p.category))];
   $("#chips").innerHTML = cats.map((c, i) => `<button class="chip${i ? "" : " on"}" data-cat="${esc(c)}" aria-pressed="${!i}">${esc(c)}</button>`).join("");
-  const cover = p => `<div class="cover" style="--c:${esc(p.color)}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">` : `<span class="glyph" aria-hidden="true">${esc(p.glyph)}</span>`}<span class="status">${esc(p.status)}</span></div>`;
+  const cover = p => `<div class="cover" style="--c:${esc(p.color)}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">` : `<span class="glyph" aria-hidden="true">${esc(p.glyph)}</span>`}<span class="status">${esc(p.status)}</span>${p.video ? `<span class="has-clip">▶ gameplay</span>` : ""}</div>`;
   $("#grid").innerHTML = C.projects.map(p => `
     <button class="card" data-id="${esc(p.id)}" data-cat="${esc(p.category)}" style="--c:${esc(p.color)}">
       ${cover(p)}
@@ -115,13 +115,27 @@
   $("#grid").addEventListener("click", e => {
     const c = e.target.closest(".card"); if (!c) return;
     const p = C.projects.find(x => x.id === c.dataset.id);
-    $("#dlg-in").innerHTML = `${cover(p)}<div class="dlg-body"><div class="meta">${esc(p.year)} · ${esc(p.engine)} · ${esc(p.role)}</div>
+    const shots = p.gallery || [];
+    const media = p.video
+      ? `<div class="media${p.portrait ? " tall" : ""}" id="dlg-media" data-id="${esc(p.id)}"><video src="${esc(p.video)}" poster="${esc(p.poster || p.image)}" autoplay muted loop playsinline controls></video></div>`
+      : cover(p);
+    const gallery = shots.length ? `<div class="gallery" role="list">${p.video ? `<button class="on" data-v="1" aria-label="Play gameplay clip"><img src="${esc(p.poster || p.image)}" alt=""><span>▶</span></button>` : ""}${shots.map((g, i) => `<button data-src="${esc(g)}" aria-label="Screenshot ${i + 1}"><img src="${esc(g)}" alt="" loading="lazy"></button>`).join("")}</div>` : "";
+    $("#dlg-in").innerHTML = `${media}<div class="dlg-body">${gallery}<div class="meta">${esc(p.year)} · ${esc(p.engine)} · ${esc(p.role)}</div>
       <h2 id="dlg-title">${esc(p.title)}</h2><p>${esc(p.details)}</p>
       ${p.highlights?.length ? `<h4>Highlights</h4><ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
       <div class="tags" style="margin-top:14px">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       ${p.links?.length ? `<div class="actions">${p.links.map((l, i) => `<a class="btn${i ? "" : " primary"}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}</div>`;
     A.sfx("open"); dlg.showModal(); dlg.scrollTop = 0;
   });
+  $("#dlg-in").addEventListener("click", e => {
+    const t = e.target.closest(".gallery button"); if (!t) return;
+    const m = $("#dlg-media"); if (!m) { if (t.dataset.src) window.open(t.dataset.src, "_blank", "noopener"); return; }
+    $$(".gallery button").forEach(x => x.classList.toggle("on", x === t)); A.sfx("click");
+    const p = C.projects.find(x => x.id === m.dataset.id) || {};
+    m.innerHTML = t.dataset.v ? `<video src="${esc(p.video)}" poster="${esc(p.poster || p.image)}" autoplay muted loop playsinline controls></video>`
+      : `<a href="${esc(t.dataset.src)}" target="_blank" rel="noopener" title="Open full size"><img src="${esc(t.dataset.src)}" alt=""></a>`;
+  });
+  dlg.addEventListener("close", () => { const v = $("#dlg-media video"); if (v) v.pause(); });
   $("#dlg-x").onclick = () => dlg.close();
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 

@@ -449,64 +449,33 @@ window.CONTENT = {
       "links": []
     },
     {
-      "id": "dealloc",
-      "title": "dealloc()",
+      "id": "heap",
+      "title": "HEAP",
       "year": "2026",
-      "category": "Game Jam",
-      "engine": "BYOG 2026 jam · procedural",
-      "status": "Jam entry",
-      "glyph": "🧩",
-      "color": "#7a5cff",
+      "category": "Other",
+      "engine": "3D · procedural · multiplayer",
+      "status": "Prototype",
+      "glyph": "💾",
+      "color": "#00c2d1",
       "featured": false,
-      "summary": "BYOG 2026 jam entry for 'Everything Is Temporary': you're a little pixel-body program that spends itself, piece by piece, to help a companion.",
-      "details": "dealloc() was my entry to BYOG (Build Your Own Game) 2026, theme 'Everything Is Temporary'. You play a program made of pixels. Every time you help your companion, you use up part of your own body, so the game ends with a small life lesson about what you give away. The entire game is procedurally generated.\nNext step: grow it into a huge, fully procedural open-world multiplayer game set inside a computer. It keeps the dealloc() rules and uses a dense, futuristic micro-pixel 3D look instead of Minecraft-style blocks.",
+      "summary": "The big sequel to dealloc(): a huge, fully procedural open-world multiplayer game that takes place inside a computer, where your body is still the currency.",
+      "details": "HEAP grows my BYOG 2026 jam game dealloc() into a massive, fully procedurally generated open-world multiplayer game with Minecraft-scale freedom, set inside a computer. It keeps dealloc()'s core rule: you're a program made of pixels, and helping others costs you parts of yourself.\nIt's 3D, but it doesn't use blocks. The look is dense and futuristic, made of tiny micro-pixels.",
       "highlights": [
-        "Theme: Everything Is Temporary",
-        "Your body is the resource: helping costs you pixels",
-        "Fully procedurally generated",
-        "Planned expansion: procedural open-world multiplayer inside a computer"
+        "Expands the dealloc() jam game",
+        "Fully procedural open world inside a computer",
+        "Multiplayer, Minecraft-scale freedom",
+        "Dense futuristic micro-pixel 3D look (no blocks)"
       ],
-      "role": "Solo",
+      "role": "Solo: design & code",
       "tags": [
-        "Game Jam",
         "Systems",
-        "Narrative",
+        "Survival",
         "Experimental"
       ],
-      "image": "assets/media/dealloc/cover.jpg",
-      "video": "assets/media/dealloc/clip.mp4",
-      "poster": "assets/media/dealloc/cover.jpg",
-      "gallery": ["assets/media/dealloc/shot-1.jpg", "assets/media/dealloc/shot-2.jpg", "assets/media/dealloc/shot-3.jpg", "assets/media/dealloc/shot-4.jpg", "assets/media/dealloc/shot-5.jpg", "assets/media/dealloc/shot-6.jpg"],
-      "links": []
-    },
-    {
-      "id": "apple-verse",
-      "title": "Apple Verse",
-      "year": "2026",
-      "category": "Mobile",
-      "engine": "Mobile · 2D arcade",
-      "status": "Prototype",
-      "glyph": "🍎",
-      "color": "#d9372b",
-      "featured": false,
-      "summary": "A bright little catching game: swipe the basket under a tree full of apples, grab the golden ones and dodge the rotten ones.",
-      "details": "Apple Verse is a short mobile arcade game. Apples drop from a big painted tree and you slide your basket to catch them. Golden apples count extra, rotten black apples cost you a heart, and the run ends when all three hearts are gone.",
-      "highlights": [
-        "One-thumb portrait controls",
-        "Normal, golden and rotten apples with a 3-heart life system",
-        "Hand-painted tree and sky art"
-      ],
-      "role": "Solo",
-      "tags": [
-        "Mobile",
-        "Arcade",
-        "2D"
-      ],
-      "image": "assets/media/apple-verse/cover.jpg",
-      "video": "assets/media/apple-verse/clip.mp4",
-      "poster": "assets/media/apple-verse/shot-1.jpg",
-      "portrait": true,
-      "gallery": ["assets/media/apple-verse/shot-1.jpg", "assets/media/apple-verse/shot-2.jpg", "assets/media/apple-verse/shot-3.jpg"],
+      "image": "assets/media/heap/cover.jpg",
+      "video": "assets/media/heap/clip.mp4",
+      "poster": "assets/media/heap/cover.jpg",
+      "gallery": ["assets/media/heap/shot-1.jpg", "assets/media/heap/shot-2.jpg", "assets/media/heap/shot-3.jpg", "assets/media/heap/shot-4.jpg", "assets/media/heap/shot-5.jpg", "assets/media/heap/shot-6.jpg"],
       "links": []
     },
     {
@@ -540,7 +509,133 @@ window.CONTENT = {
         "Puzzle",
         "Experimental"
       ],
-      "image": "",
+      "image": "assets/media/my-gecko/cover.jpg",
+      "video": "assets/media/my-gecko/clip.mp4",
+      "poster": "assets/media/my-gecko/shot-1.jpg",
+      "portrait": true,
+      "gallery": ["assets/media/my-gecko/shot-1.jpg", "assets/media/my-gecko/shot-2.jpg", "assets/media/my-gecko/shot-3.jpg", "assets/media/my-gecko/shot-4.jpg", "assets/media/my-gecko/shot-5.jpg", "assets/media/my-gecko/shot-6.jpg"],
+      "links": []
+    },
+    {
+      "id": "kaatru",
+      "title": "Sailboat Racing",
+      "year": "2026",
+      "category": "Unity",
+      "engine": "Unity · C# · online multiplayer",
+      "status": "R&D",
+      "glyph": "⛵",
+      "color": "#1f7fb8",
+      "featured": false,
+      "summary": "A chaotic 2–6 player online party game about traditional coastal sailboat racing, with wobbly bodies, simple controls and lots of yelling.",
+      "details": "This game is inspired by the coastal boat racing in the Tamil film Mandaadi. You play the Mandaadi, the captain of a traditional sailboat, racing against other crews. It started as a competitive 2–6 player online sailing game. In October 2026 it changed direction into a very funny co-op party game with sloppy, wobbly body physics and no complicated mechanics.",
+      "highlights": [
+        "2–6 players online",
+        "Wobbly ragdoll-style body physics",
+        "Rooted in Tamil coastal boat-racing culture",
+        "Simple controls, built for laughs"
+      ],
+      "role": "Solo: design & code",
+      "tags": [
+        "Unity",
+        "C#",
+        "Arcade",
+        "Local multiplayer"
+      ],
+      "image": "assets/media/kaatru/cover.jpg",
+      "video": "assets/media/kaatru/clip.mp4",
+      "poster": "assets/media/kaatru/cover.jpg",
+      "gallery": ["assets/media/kaatru/shot-1.jpg", "assets/media/kaatru/shot-2.jpg", "assets/media/kaatru/shot-3.jpg", "assets/media/kaatru/shot-4.jpg", "assets/media/kaatru/shot-5.jpg", "assets/media/kaatru/shot-6.jpg"],
+      "links": []
+    },
+    {
+      "id": "dealloc",
+      "title": "dealloc()",
+      "year": "2026",
+      "category": "Game Jam",
+      "engine": "BYOG 2026 jam · procedural",
+      "status": "Jam entry",
+      "glyph": "🧩",
+      "color": "#7a5cff",
+      "featured": false,
+      "summary": "BYOG 2026 jam entry for 'Everything Is Temporary': you're a little pixel-body program that spends itself, piece by piece, to help a companion.",
+      "details": "dealloc() was my entry to BYOG (Build Your Own Game) 2026, theme 'Everything Is Temporary'. You play a program made of pixels. Every time you help your companion, you use up part of your own body, so the game ends with a small life lesson about what you give away. The entire game is procedurally generated.\nNext step: grow it into a huge, fully procedural open-world multiplayer game set inside a computer. It keeps the dealloc() rules and uses a dense, futuristic micro-pixel 3D look instead of Minecraft-style blocks.",
+      "highlights": [
+        "Theme: Everything Is Temporary",
+        "Your body is the resource: helping costs you pixels",
+        "Fully procedurally generated",
+        "Planned expansion: procedural open-world multiplayer inside a computer"
+      ],
+      "role": "Solo",
+      "tags": [
+        "Game Jam",
+        "Systems",
+        "Narrative",
+        "Experimental"
+      ],
+      "image": "assets/media/dealloc/cover.jpg",
+      "video": "assets/media/dealloc/clip.mp4",
+      "poster": "assets/media/dealloc/cover.jpg",
+      "gallery": ["assets/media/dealloc/shot-1.jpg", "assets/media/dealloc/shot-2.jpg", "assets/media/dealloc/shot-3.jpg", "assets/media/dealloc/shot-4.jpg", "assets/media/dealloc/shot-5.jpg", "assets/media/dealloc/shot-6.jpg"],
+      "links": []
+    },
+    {
+      "id": "magzzele",
+      "title": "magzzele",
+      "year": "2026",
+      "category": "Other",
+      "engine": "2D · Steam P2P",
+      "status": "Prototype",
+      "glyph": "🧲",
+      "color": "#4fae8c",
+      "featured": false,
+      "summary": "An endless 2D co-op puzzle game for exactly two players: dreamy puzzles plus Stardew/Terraria-style building, with a My Singing Monsters musical charm.",
+      "details": "magzzele is a 2D puzzle game built for exactly two players working together. It mixes the dreamy puzzle feel of Her Trees: Puzzle Dream and Birth with the cosy building and exploring of Stardew Valley and Terraria, and adds the musical, collectible charm of My Singing Monsters. It's endless, so the world and puzzles keep going instead of ending after a fixed number of levels. Online co-op runs on Steam P2P networking.",
+      "highlights": [
+        "Co-op for exactly 2 players",
+        "Endless: no final level",
+        "Puzzle + cosy sandbox crossover",
+        "Steam P2P networking"
+      ],
+      "role": "Solo: design & code",
+      "tags": [
+        "Systems",
+        "Puzzle",
+        "Local multiplayer"
+      ],
+      "image": "assets/media/magzzele/cover.jpg",
+      "video": "assets/media/magzzele/clip.mp4",
+      "poster": "assets/media/magzzele/cover.jpg",
+      "gallery": ["assets/media/magzzele/shot-1.jpg", "assets/media/magzzele/shot-2.jpg", "assets/media/magzzele/shot-3.jpg", "assets/media/magzzele/shot-4.jpg", "assets/media/magzzele/shot-5.jpg", "assets/media/magzzele/shot-6.jpg"],
+      "links": []
+    },
+    {
+      "id": "apple-verse",
+      "title": "Apple Verse",
+      "year": "2024",
+      "category": "Mobile",
+      "engine": "Mobile · 2D arcade",
+      "status": "Prototype",
+      "glyph": "🍎",
+      "color": "#d9372b",
+      "featured": false,
+      "summary": "A bright little catching game: swipe the basket under a tree full of apples, grab the golden ones and dodge the rotten ones.",
+      "details": "Apple Verse is a short mobile arcade game. Apples drop from a big painted tree and you slide your basket to catch them. Golden apples count extra, rotten black apples cost you a heart, and the run ends when all three hearts are gone.",
+      "highlights": [
+        "One-thumb portrait controls",
+        "Normal, golden and rotten apples with a 3-heart life system",
+        "Hand-painted tree and sky art"
+      ],
+      "role": "Solo",
+      "tags": [
+        "Mobile",
+        "Arcade",
+        "2D"
+      ],
+      "image": "assets/media/apple-verse/cover.jpg",
+      "video": "assets/media/apple-verse/clip.mp4",
+      "poster": "assets/media/apple-verse/shot-1.jpg",
+      "portrait": true,
+      "gallery": ["assets/media/apple-verse/shot-1.jpg", "assets/media/apple-verse/shot-2.jpg", "assets/media/apple-verse/shot-3.jpg"],
       "links": []
     },
     {
@@ -681,88 +776,6 @@ window.CONTENT = {
         "Mobile",
         "Systems",
         "Runner"
-      ],
-      "image": "",
-      "links": []
-    },
-    {
-      "id": "kaatru",
-      "title": "Sailboat Racing",
-      "year": "2026",
-      "category": "Unity",
-      "engine": "Unity · C# · online multiplayer",
-      "status": "R&D",
-      "glyph": "⛵",
-      "color": "#1f7fb8",
-      "featured": false,
-      "summary": "A chaotic 2–6 player online party game about traditional coastal sailboat racing, with wobbly bodies, simple controls and lots of yelling.",
-      "details": "This game is inspired by the coastal boat racing in the Tamil film Mandaadi. You play the Mandaadi, the captain of a traditional sailboat, racing against other crews. It started as a competitive 2–6 player online sailing game. In October 2026 it changed direction into a very funny co-op party game with sloppy, wobbly body physics and no complicated mechanics.",
-      "highlights": [
-        "2–6 players online",
-        "Wobbly ragdoll-style body physics",
-        "Rooted in Tamil coastal boat-racing culture",
-        "Simple controls, built for laughs"
-      ],
-      "role": "Solo: design & code",
-      "tags": [
-        "Unity",
-        "C#",
-        "Arcade",
-        "Local multiplayer"
-      ],
-      "image": "",
-      "links": []
-    },
-    {
-      "id": "heap",
-      "title": "HEAP",
-      "year": "2026",
-      "category": "Other",
-      "engine": "3D · procedural · multiplayer",
-      "status": "Idea",
-      "glyph": "💾",
-      "color": "#00c2d1",
-      "featured": false,
-      "summary": "The big sequel to dealloc(): a huge, fully procedural open-world multiplayer game that takes place inside a computer, where your body is still the currency.",
-      "details": "HEAP grows my BYOG 2026 jam game dealloc() into a massive, fully procedurally generated open-world multiplayer game with Minecraft-scale freedom, set inside a computer. It keeps dealloc()'s core rule: you're a program made of pixels, and helping others costs you parts of yourself.\nIt's 3D, but it doesn't use blocks. The look is dense and futuristic, made of tiny micro-pixels.",
-      "highlights": [
-        "Expands the dealloc() jam game",
-        "Fully procedural open world inside a computer",
-        "Multiplayer, Minecraft-scale freedom",
-        "Dense futuristic micro-pixel 3D look (no blocks)"
-      ],
-      "role": "Solo: design & code",
-      "tags": [
-        "Systems",
-        "Survival",
-        "Experimental"
-      ],
-      "image": "",
-      "links": []
-    },
-    {
-      "id": "magzzele",
-      "title": "magzzele",
-      "year": "2026",
-      "category": "Other",
-      "engine": "2D · Steam P2P",
-      "status": "Idea",
-      "glyph": "🧲",
-      "color": "#4fae8c",
-      "featured": false,
-      "summary": "An endless 2D co-op puzzle game for exactly two players: dreamy puzzles plus Stardew/Terraria-style building, with a My Singing Monsters musical charm.",
-      "details": "magzzele is a 2D puzzle game built for exactly two players working together. It mixes the dreamy puzzle feel of Her Trees: Puzzle Dream and Birth with the cosy building and exploring of Stardew Valley and Terraria, and adds the musical, collectible charm of My Singing Monsters. It's endless, so the world and puzzles keep going instead of ending after a fixed number of levels. Online co-op runs on Steam P2P networking.",
-      "highlights": [
-        "Co-op for exactly 2 players",
-        "Endless: no final level",
-        "Puzzle + cosy sandbox crossover",
-        "Steam P2P networking"
-      ],
-      "role": "Solo: design & code",
-      "tags": [
-        "Systems",
-        "Puzzle",
-        "Local multiplayer"
       ],
       "image": "",
       "links": []

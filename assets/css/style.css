@@ -70,6 +70,15 @@ html.no-motion{scroll-behavior:auto}
 .door-world::before{content:"";position:absolute;inset:0;background-image:var(--dots);background-size:7px 7px;opacity:.28;pointer-events:none;
   -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000);mask-image:linear-gradient(100deg,transparent 30%,#000)}
 .door-world>*{position:relative}
+/* door 03 is a manga panel with the real world inside */
+.door-world:has(.view){min-height:148px;grid-template-columns:auto minmax(0,1fr) 46%}
+.door-world .view{position:absolute;inset:0 0 0 48%;background:var(--ink);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+.door-world .view i{position:absolute;inset:0;clip-path:polygon(calc(15% + 4px) 0,100% 0,100% 100%,4px 100%)}
+.door-world .view i::before{content:"";position:absolute;inset:0;background:url(../media/world/door.webp) 52% 40%/cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.door-world:hover .view i::before,.door-world:focus-visible .view i::before{transform:scale(1.07)}
+.door-world small{color:#3b2a10}
+.door-world .time{position:absolute;right:12px;bottom:10px;background:var(--card);border-style:solid}
+@media(prefers-reduced-motion:reduce){.door-world .view i::before{transition:none}}
 .badge{display:inline-block;font:700 10.5px var(--mono);padding:2px 7px;background:var(--velvet);color:#fff;border:2px solid var(--ink);text-transform:uppercase;letter-spacing:.06em;vertical-align:3px;margin-left:6px;transform:rotate(-4deg)}
 .stage{position:relative;display:grid;justify-items:center;text-align:center;isolation:isolate}
 /* speed lines + halftone halo behind the character */
@@ -106,6 +115,7 @@ html.no-motion{scroll-behavior:auto}
   .stage{order:-1}.jack-wrap{width:min(200px,52vw)}.jack-wrap.is-3d{width:min(260px,64vw)}
   .door .time{display:none}.door{grid-template-columns:auto 1fr}.vkana{display:none}
 }
+@media(max-width:560px){.door-world:has(.view){grid-template-columns:auto 1fr;padding-top:146px}.door-world .view{inset:0 0 auto;height:134px;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}.door-world .view i{clip-path:polygon(0 0,100% 0,100% calc(84% - 4px),0 calc(100% - 4px))}}
 
 /* cartoon character (SVG fallback) */
 .jk{display:block;width:100%;height:auto;overflow:visible}

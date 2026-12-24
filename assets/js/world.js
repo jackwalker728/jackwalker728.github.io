@@ -29,7 +29,13 @@ function gpuTest() {
 }
 const LOWER = { high: "medium", medium: "low" }, forced = url.searchParams.get("q"); let tier = TIERS_OK(forced) || (SET.gfx && SET.gfx !== "auto" && TIERS_OK(SET.gfx)) || TIERS_OK(store("jack.world.tier")), gpu = null;
 function TIERS_OK(t) { return ["high", "medium", "low"].includes(t) ? t : null; }
-if (!tier) { gpu = gpuTest(); const m = gpu?.ms ?? 999; tier = touch ? (m < 9 && (navigator.deviceMemory || 8) >= 6 ? "medium" : "low") : m < 9 ? "high" : m < 45 ? "medium" : "low"; }
+if (!tier) { gpu = gpuTest(); tier = pickTier(gpu); }
+function pickTier(g) { // the name decides for well-known chips, the test for everything else (an idle graphics card can look slow for a moment)
+  if (!g || g.ms === 999) return "low"; const n = g.name, m = g.ms, mem = navigator.deviceMemory || 8;
+  if (touch) return m < 14 && mem >= 6 && /Adreno\D{0,6}[78]\d\d|Immortalis|Mali-G(7[1-9]\d|9)|Xclipse|Apple/i.test(n) ? "medium" : "low";
+  if (/RTX|GTX (9[78]0|10[678]0|16\d0)|RX (5[67]00|[6-9]\d00)|Radeon (Pro|VII)|Apple M\d|Arc\W{0,5}[AB]\d/i.test(n)) return "high"; if (/UHD|HD Graphics|Basic|Mali|Adreno/i.test(n)) return m < 14 ? "medium" : "low";
+  return m < 5 ? "high" : m < 45 ? "medium" : "low";
+}
 const LOW = tier === "low";
 
 /* ---------- build the world ---------- */
@@ -533,8 +539,9 @@ function camera(dt, mover, mag) {
 /* ---------- keep it smooth: lower the resolution first, then the quality level (remembered for next time) ---------- */
 function measure(dt) {
   if (document.hidden || dt > .5 || url.searchParams.has("fixed")) return; if (perf.wait-- > 0) return; perf.s += dt; if (++perf.n < 50) return; const ms = perf.s / perf.n * 1000; perf.n = perf.s = 0; perf.ms = ms; const S0 = E.S;
-  if (ms > 25 && S0.scale > .62) { S0.scale = Math.max(.6, S0.scale * (ms > 40 ? .75 : .86)); E.resize(); perf.wait = 12; perf.slow = 0; } else if (ms > 38 && S0.scale <= .62) { if (++perf.slow >= 2 && LOWER[tier] && !forced && (!SET.gfx || SET.gfx === "auto")) { store("jack.world.tier", LOWER[tier]); let n = 0; try { n = +(sessionStorage.getItem("jw.down") || 0); } catch (e) { } if (!started && n < 2) { try { sessionStorage.setItem("jw.down", n + 1); } catch (e) { } location.reload(); } else if (perf.slow === 2) toast("🐢 Running slow? Next visit will use lighter graphics, or pick a level in Settings."); } } else if (ms < 17.6 && S0.scale < 1 && ++perf.good > 5) { perf.good = 0; S0.scale = Math.min(1, S0.scale * 1.1); E.resize(); perf.wait = 12; }
-} perf.good = 0;
+  if (ms > 25 && S0.scale > .62 && !perf.lock) { if (perf.from && ms > perf.from * .94 && ++perf.nogain >= 2) { perf.lock = true; S0.scale = 1; E.resize(); perf.wait = 12; return; } perf.from = ms; S0.scale = Math.max(.6, S0.scale * (ms > 40 ? .75 : .86)); E.resize(); perf.wait = 12; perf.slow = 0;      // fewer pixels first; if that changes nothing, pixels were not the problem (a 30 Hz screen, battery saver)
+  } else if (ms > 38 && (S0.scale <= .62 || perf.lock)) { if (++perf.slow >= 2 && LOWER[tier] && !forced && (!SET.gfx || SET.gfx === "auto")) { store("jack.world.tier", LOWER[tier]); let n = 0; try { n = +(sessionStorage.getItem("jw.down") || 0); } catch (e) { } if (!started && n < 2) { try { sessionStorage.setItem("jw.down", n + 1); } catch (e) { } location.reload(); } else if (perf.slow === 2) toast("🐢 Running slow? Next visit will use lighter graphics, or pick a level in Settings."); } } else if (ms < 17.6 && S0.scale < 1 && ++perf.good > 5) { perf.from = 0; perf.nogain = 0; perf.good = 0; S0.scale = Math.min(1, S0.scale * 1.1); E.resize(); perf.wait = 12; }
+} perf.good = perf.nogain = perf.from = 0;
 
 addEventListener("resize", () => E.resize());
 document.addEventListener("visibilitychange", () => { if (document.hidden) { clearInput(); cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = performance.now(); perf.wait = 20; raf = requestAnimationFrame(tick); } });

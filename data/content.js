@@ -209,7 +209,7 @@ window.CONTENT = {
   lines: {
     greet: [
       "Hi! Yes, the hair is real. No, it doesn't have physics. Yet.",
-      "Welcome! Pick a door. Any door. Except 03 — that one's still compiling.",
+      "Welcome! Pick a door. Any door. Door 03 has waterfalls now.",
       "I'm Jagadeesan. I make games, and occasionally they make sense.",
       "Poke me. I dare you."
     ],

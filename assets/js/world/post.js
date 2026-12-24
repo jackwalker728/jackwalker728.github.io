@@ -20,9 +20,9 @@ void main(){ float d = dz(vUv); vec3 P = vp(vUv, d); float ao = 1., rnd = ign(gl
   #endif
   vec3 vol = vec3(0.);
   #if RAYS > 0
-  { vec3 W = (uVI * vec4(P, 1.)).xyz, D = W - uCam; float len = min(length(D), 74.); D = normalize(D); float mu = dot(D, uSun), g = .62, ph = (1. - g * g) / pow(1. + g * g - 2. * g * mu, 1.5) * .0796 + .018, st = len / float(RAYS), acc = 0.; vec4 a = uSMat * vec4(uCam, 1.), b = uSMat * vec4(uCam + D * len, 1.);
-    for (int i = 0; i < RAYS; i++) { float t = (float(i) + rnd) / float(RAYS); vec3 s = mix(a.xyz, b.xyz, t), w = uCam + D * len * t; vec2 e = abs(s.xy - .5); float lit = max(e.x, e.y) > .495 ? 1. : step(s.z - .0008, unpackRGBAToDepth(texture2DLodEXT(uSM, s.xy, 0.))); float h = exp(-max(w.y - 1., 0.) * .055) * (.55 + .9 * texture2DLodEXT(uNoise, w.xz * .018 + vec2(uTime * .006, 0.) + w.y * .013, 0.).r); acc += lit * h; }
-    vol = mix(uSunCol, uGlow * dot(uSunCol, vec3(.4)), .35) * acc * st * ph * uDen * .055; }
+  { vec3 W = (uVI * vec4(P, 1.)).xyz, D = W - uCam; float len = min(length(D), 74.); D = normalize(D); float mu = dot(D, uSun), g = .5, ph = (1. - g * g) / pow(1. + g * g - 2. * g * mu, 1.5) * .0796 + .018, st = len / float(RAYS), acc = 0.; vec4 a = uSMat * vec4(uCam, 1.), b = uSMat * vec4(uCam + D * len, 1.);
+    for (int i = 0; i < RAYS; i++) { float t = (float(i) + rnd) / float(RAYS); vec3 s = mix(a.xyz, b.xyz, t), w = uCam + D * len * t; vec2 e = abs(s.xy - .5); float lit = max(e.x, e.y) > .495 ? 1. : step(s.z - .0008, unpackRGBAToDepth(texture2DLodEXT(uSM, s.xy, 0.))); float h = exp(-max(w.y - 1., 0.) * .055) * (.55 + .9 * texture2DLodEXT(uNoise, w.xz * .018 + vec2(uTime * .006, 0.) + w.y * .013, 0.).r); acc += lit * h * (1. - .5 * t); }
+    vol = mix(uSunCol, uGlow * dot(uSunCol, vec3(.4)), .35) * acc * st * ph * uDen * .02; }
   #endif
   gl_FragColor = vec4(vol, ao); }`, u, { AO: T.ao ? 1 : 0, RAYS: T.rays });
   const bl = dir => pass(`precision highp float; varying vec2 vUv; ${DEP} uniform sampler2D tF; uniform vec2 uStep; void main(){ float d0 = vp(vUv, dz(vUv)).z; vec4 s = texture2D(tF, vUv); float w = 1.; for (int i = 1; i < 4; i++) for (int k = -1; k < 2; k += 2) { vec2 q = vUv + uStep * float(i * k); float z = vp(q, dz(q)).z, g = exp(-float(i * i) * .16) * exp(-abs(z - d0) * 4. / (1. + abs(d0) * .04)); s += texture2D(tF, q) * g; w += g; } gl_FragColor = s / w; }`, { tD: u.tD, uPI: u.uPI, tF: { value: null }, uStep: { value: new THREE.Vector2() } });

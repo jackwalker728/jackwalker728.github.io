@@ -20,7 +20,8 @@ const KEYS = [
   [24, "#8fb0ff", .62, "#4a62a8", "#2a3350", .82, "#0b1236", "#2a3f78", "#5a78c8", "#5d74b4", "#28366c", 1.15, 1]
 ].map(k => k.map((v, i) => typeof v === "string" ? col(v) : v));
 
-export function makeSky(T, scene) {
+export function makeSky(T, scene, sunYaw = 0) {
+  const cy = Math.cos(sunYaw), sy = Math.sin(sunYaw), turn = v => v.set(v.x * cy + v.z * sy, v.y, -v.x * sy + v.z * cy);
   const sun = new THREE.DirectionalLight("#fff", 3), hemi = new THREE.HemisphereLight("#cfe6ff", "#7d8a5a", 1.5); sun.layers.enableAll(); hemi.layers.enableAll(); scene.add(sun, sun.target, hemi);
   sun.castShadow = true; sun.shadow.mapSize.set(T.shadow, T.shadow); const sc = sun.shadow.camera; sc.left = sc.bottom = -T.shadowR; sc.right = sc.top = T.shadowR; sc.near = 1; sc.far = 260; sun.shadow.bias = -.0006; sun.shadow.normalBias = .05;
   const C = { sun: col(), sky: col(), gnd: col(), zen: col(), hor: col(), glow: col(), cl: col(), cs: col() }, uS = { uZen: { value: C.zen }, uHor: { value: C.hor }, uGlowC: { value: C.glow }, uCl: { value: C.cl }, uCs: { value: C.cs }, uAur: { value: 0 }, uMoon: { value: new THREE.Vector3(0, 1, 0) }, uCloud: { value: .5 }, uSunD: { value: new THREE.Vector3(0, 1, 0) } };
@@ -60,14 +61,14 @@ void main(){ vec3 d = normalize(vD); float y = max(d.y, 0.), s = max(dot(d, uSun
     // Glow Hollow lives in permanent dusk; other regions only tint the haze
     if (g > .001) { const k = g * (1 - night) * .8; C.sky.lerp(violet, k * .75); C.gnd.lerp(teal, k * .7); C.hor.lerp(violet, k * .62); C.zen.lerp(teal, k * .66); C.cl.lerp(violet, k * .5); C.cs.lerp(teal, k * .5); C.sun.lerp(violet, k * .35); si *= 1 - k * .66; hi *= 1 - k * .38; haze = lerp(haze, 2.1, g); night = lerp(night, Math.max(night, .62), g); }
     C.hor.lerp(amber, de * .3 * (1 - night)); C.hor.lerp(frost, sn * .3 * (1 - night)); haze *= 1 + de * .25 + sn * .3 + fo * .35;
-    const a = (hour - 6) / 12 * Math.PI, up = Math.sin(a), day = up > -.06; sdir.set(-Math.cos(a) * .86, Math.max(.0, up) * .92 + .1, .46).normalize(); const b = a + Math.PI; mdir.set(-Math.cos(b) * .7, Math.max(.12, Math.sin(b)) * .9 + .1, -.42).normalize(); st.dir.copy(night > .72 ? mdir : sdir); const sw = sstep(0, .07, Math.abs(night - .72)); st.night = night;
+    const a = (hour - 6) / 12 * Math.PI, up = Math.sin(a), day = up > -.06; sdir.set(-Math.cos(a) * .86, Math.max(.0, up) * .92 + .1, .5).normalize(); turn(sdir); const b = a + Math.PI; mdir.set(-Math.cos(b) * .7, Math.max(.12, Math.sin(b)) * .9 + .1, .34).normalize(); turn(mdir); st.dir.copy(night > .72 ? mdir : sdir); const sw = sstep(0, .07, Math.abs(night - .72)); st.night = night;
     U.uSun.value.copy(st.dir); uS.uSunD.value.copy(sdir); uS.uMoon.value.copy(mdir); uS.uAur.value = clamp(night * (.35 + .9 * sn) + sn * .22 + g * .1, 0, 1); U.uNight.value = night; sun.color.copy(C.sun); sun.intensity = si * (.25 + .75 * sw); hemi.color.copy(C.sky); hemi.groundColor.copy(C.gnd); hemi.intensity = hi;
-    U.uSunCol.value.copy(C.sun).multiplyScalar(sun.intensity / Math.PI); U.uSkyCol.value.copy(C.sky).multiplyScalar(hi / Math.PI); scene.fog.color.copy(C.hor); FOG.a.x = st.dir.x; FOG.a.y = st.dir.y; FOG.a.z = st.dir.z; FOG.a.w = night > .72 ? .18 : lerp(.95, .4, up > 0 ? up : 0); FOG.b.x = C.glow.r; FOG.b.y = C.glow.g; FOG.b.z = C.glow.b; FOG.b.w = .021; FOG.c.x = .00235 * haze; st.haze = haze; st.day = day;
+    U.uSunCol.value.copy(C.sun).multiplyScalar(sun.intensity / Math.PI); U.uSkyCol.value.copy(C.sky).multiplyScalar(hi / Math.PI); scene.fog.color.copy(C.hor); FOG.a.x = st.dir.x; FOG.a.y = st.dir.y; FOG.a.z = st.dir.z; FOG.a.w = night > .72 ? .18 : lerp(.8, .25, up > 0 ? up : 0); FOG.b.x = C.glow.r; FOG.b.y = C.glow.g; FOG.b.z = C.glow.b; FOG.b.w = .021; FOG.c.x = .0018 * haze; st.haze = haze; st.day = day;
     st.expo = lerp(1, 1.28, night) * (1 + g * (1 - night) * .1);
   };
   st.follow = (p, texel) => { const s = texel || T.shadowR * 2 / T.shadow * 4; const cx = Math.round(p.x / s) * s, cy = Math.round(p.y / s) * s, cz = Math.round(p.z / s) * s; sun.target.position.set(cx, cy, cz); sun.position.set(cx, cy, cz).addScaledVector(st.dir, 130); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); };
   // penumbra settings in shadow-map units
-  const w = T.shadowR * 2; SHAD.x = 1.5 / w; SHAD.y = 259 * .034 / w; SHAD.z = 1.1 / T.shadow; SHAD.w = 2.6 / w;
+  const w = T.shadowR * 2; SHAD.x = 1.5 / w; SHAD.y = 259 * .028 / w; SHAD.z = 1.1 / T.shadow; SHAD.w = 1.9 / w;
   return st;
 }
 
@@ -90,7 +91,7 @@ export function makeAir(T, scene) {
 vec3 wrp(vec3 p, vec3 c, vec3 s){ return c + mod(p - c + s * .5, s) - s * .5; }
 void main(){ vec3 S = vec3(${B.toFixed(1)}, ${BY.toFixed(1)}, ${B.toFixed(1)}), b0 = wrp(aA.xyz * S, uCen, S); vec4 ra = textureLod(uRegA, regUv(b0.xz), 0.), rb = textureLod(uRegB, regUv(b0.xz), 0.);
   float q = aA.w, gh = hgt(b0.xz), snow = rb.g, aut = rb.r, glow = rb.b, spr = ra.r, fst = ra.g, des = ra.a + ra.b * .0; int k = 5; float sz = .1, fall = .5, add = 0., sway = 1., on = 0., spin = 1.; vec3 tint = vec3(1.);
-  float pick = fract(q * 7.31), night = uNight;
+  float pick = fract(q * 7.31), night = uNight; if (uCen.y > 32.) { snow = aut = glow = des = fst = 0.; spr = 1.; gh = -50.; }
   if (snow > .5) { k = 3; sz = .1 + .1 * pick; fall = 1.15 + pick * .7; on = 1.; }
   else if (aut > .5) { k = pick < .75 ? 2 : 1; sz = .2 + .12 * pick; fall = .75 + pick * .4; on = step(q, .5); }
   else if (glow > .5) { k = 4; sz = .1 + .16 * pick; fall = -.22 - pick * .25; add = 1.; tint = mix(vec3(.25, 1., .9), vec3(.8, .5, 1.), step(.5, fract(q * 31.))); on = step(q, .5); sway = 1.6; }
@@ -100,8 +101,8 @@ void main(){ vec3 S = vec3(${B.toFixed(1)}, ${BY.toFixed(1)}, ${B.toFixed(1)}), 
   else if (fst > .5) { k = pick < .4 ? 1 : 4; sz = pick < .4 ? .16 : .045; fall = pick < .4 ? .5 : .08; add = pick < .4 ? 0. : .6; tint = pick < .4 ? vec3(.75, .95, .5) : vec3(1., .95, .7); on = step(q, .3); }
   else { k = 4; sz = .05; fall = .05; add = .7; tint = vec3(1., .95, .8) * .6; on = step(q, .1); }
   vec3 p = aA.xyz * S; p.y -= uTime * fall; p.xz += uWind.xy * uTime * (k == 5 ? 3.4 : fall > .3 ? .75 : .12); p = wrp(p, uCen, S); p.x += sin(uTime * (.6 + q) + q * 40.) * .5 * sway; p.z += cos(uTime * (.5 + pick) + q * 30.) * .5 * sway; p.y += sin(uTime * .8 + q * 50.) * .25 * sway;
-  if (k == 4 && night > .4 && fall == 0.) { float g2 = hgt(p.xz); p.y = max(g2, 0.) + .5 + 2.4 * aA.y + sin(uTime * .7 + q * 60.) * .5; tint *= pow(max(0., sin(uTime * (.9 + pick) + q * 90.)), 3.) * 1.6; } if (k == 5) p.y = hgt(p.xz) + .5 + aA.y * 1.4;
-  vec3 e = abs(p - uCen) / (S * .5); float vis = on * smoothstep(1., .82, max(e.x, max(e.y, e.z))) * smoothstep(0., .25, p.y - max(hgt(p.xz), 0.)); vec4 mvPosition = viewMatrix * vec4(p, 1.); vis *= smoothstep(.8, 2.6, -mvPosition.z); float a = uTime * (.8 + pick * 1.6) * spin + q * 60., sq = (k < 3) ? .35 + .65 * abs(sin(uTime * (1.1 + pick) + q * 20.)) : 1.; if (k > 3) a = 0.; float cs = cos(a), sn = sin(a); vec2 o = vec2(position.x, position.y * sq); mvPosition.xy += mat2(cs, -sn, sn, cs) * o * sz * step(.01, vis) * (k == 4 ? 1.6 : 1.); vec4 kc = uK[k]; vU = kc.xy + (position.xy + .5) * kc.zw; vC = vec4(tint, vis * (k == 5 ? .1 : 1.)); vAdd = add; gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}`,
+  if (k == 4 && night > .4 && fall == 0.) { float g2 = uCen.y > 32. ? uCen.y - 3. : hgt(p.xz); p.y = max(g2, 0.) + .5 + 2.4 * aA.y + sin(uTime * .7 + q * 60.) * .5; tint *= pow(max(0., sin(uTime * (.9 + pick) + q * 90.)), 3.) * 1.6; } if (k == 5) p.y = hgt(p.xz) + .5 + aA.y * 1.4;
+  vec3 e = abs(p - uCen) / (S * .5); float vis = on * smoothstep(1., .82, max(e.x, max(e.y, e.z))) * (uCen.y > 32. ? 1. : smoothstep(0., .25, p.y - max(hgt(p.xz), 0.))); vec4 mvPosition = viewMatrix * vec4(p, 1.); vis *= smoothstep(.8, 2.6, -mvPosition.z); float a = uTime * (.8 + pick * 1.6) * spin + q * 60., sq = (k < 3) ? .35 + .65 * abs(sin(uTime * (1.1 + pick) + q * 20.)) : 1.; if (k > 3) a = 0.; float cs = cos(a), sn = sin(a); vec2 o = vec2(position.x, position.y * sq); mvPosition.xy += mat2(cs, -sn, sn, cs) * o * sz * step(.01, vis) * (k == 4 ? 1.6 : 1.); vec4 kc = uK[k]; vU = kc.xy + (position.xy + .5) * kc.zw; vC = vec4(tint, vis * (k == 5 ? .1 : 1.)); vAdd = add; gl_Position = projectionMatrix * mvPosition;\n#include <fog_vertex>\n}`,
     fragmentShader: `#include <common>\n#include <fog_pars_fragment>\nuniform sampler2D uAtlas; uniform vec3 uSunCol; uniform vec3 uSkyCol; varying vec2 vU; varying vec4 vC; varying float vAdd;\nvoid main(){ vec4 t = texture2D(uAtlas, vU); float a = t.a * vC.a; if (a < .01) discard; vec3 lit = t.rgb * vC.rgb * (uSunCol * .75 + uSkyCol * 1.05); gl_FragColor = mix(vec4(lit * a, a), vec4(vC.rgb * a * 2.3, 0.), vAdd);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` }));
   m.frustumCulled = false; m.renderOrder = 7; m.matrixAutoUpdate = false; scene.add(m); return { mesh: m, update(p) { uC.value.set(p.x, p.y, p.z); } };
 }

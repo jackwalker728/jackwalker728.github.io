@@ -31,11 +31,13 @@ export function makeLand(seed, items) {
   const S = k => rng(hash(seed + "|" + k)), R = S("plan"), rr = (a, b) => a + R() * (b - a);
   const N = noise2(hash(seed + "|noise")), phi = R() * TAU, SEC = TAU / 6, ang = i => phi + (i - 1) * SEC, pol = (a, d) => ({ x: Math.cos(a) * d, z: Math.sin(a) * d });
 
+  const anchors = [];      // the sights keep their own region around them
   /* ---------- which region is this? ---------- */
   function reg(x, z, W) {
     const d = Math.hypot(x, z), n1 = N.f(x * .013, z * .013, 2), n2 = N.f(x * .011 + 40, z * .011 - 17, 3), ws = 1 - sstep(76, 100, d + n1 * 20), a = Math.atan2(z, x) + n2 * .34 * sstep(40, 130, d) * (1 - .5 * sstep(300, 500, d));
     const q = (((a - phi) / SEC) % 6 + 6) % 6, i = Math.floor(q), f = q - i, bw = Math.min(.45, 11 / (SEC * Math.max(d, 30))), t = sstep(.5 - bw, .5 + bw, f);
-    W.fill(0); W[0] = ws; W[1 + i % 6] += (1 - ws) * (1 - t); W[1 + (i + 1) % 6] += (1 - ws) * t; return W;
+    W.fill(0); W[0] = ws; W[1 + i % 6] += (1 - ws) * (1 - t); W[1 + (i + 1) % 6] += (1 - ws) * t;
+    for (const k of anchors) { const q = 1 - sstep(k.a, k.b, Math.hypot(x - k.x, z - k.z)); if (q > 0) for (let j = 0; j < 7; j++) W[j] = lerp(W[j], j === k.reg ? 1 : 0, q); } return W;
   }
 
   /* ---------- fixed sights ---------- */
@@ -43,6 +45,7 @@ export function makeLand(seed, items) {
   const falls = { id: "falls", reg: 1, ...pol(ang(1), 196) }; falls.yaw = Math.atan2(-falls.x, -falls.z);
   const lakes = [lk("lagoon", 2, 0, 200, 43, 3.4, 17, 58), lk("oasis", 3, rr(-.1, .1), 196, 12, 1.7, 7), lk("maplepond", 4, rr(-.1, .1), 178, 15, 1.9, 7), lk("frozen", 5, rr(-.08, .08), 182, 23, 1.6, 7), lk("glowpond", 6, rr(-.08, .08), 180, 14, 1.8, 7), lk("lotus", 0, 0, 0, 10.5, 1.5, 5, 17), lk("mouth", 2, 0, 251, 25, 2.8, 13, 34)];
   Object.assign(lakes[5], pol(ang(1) + SEC * 2.45 + rr(-.25, .25), 43));
+  anchors.push({ x: falls.x, z: falls.z, a: 58, b: 84, reg: 1 }); for (const l of lakes) if (l.id !== "mouth") anchors.push({ x: l.x, z: l.z, a: l.R + 9, b: l.R + 32, reg: l.reg });
   const lakeR = (l, a) => l.R * (1 + .11 * Math.sin(2 * a + l.p) + .07 * Math.sin(3 * a + l.q) + .035 * Math.sin(5 * a + l.p * 2));
   const toFalls = (x, z) => { const c = Math.cos(falls.yaw), s = Math.sin(falls.yaw), dx = x - falls.x, dz = z - falls.z; return [dx * c - dz * s, dx * s + dz * c]; }, fromFalls = (x, z) => { const c = Math.cos(falls.yaw), s = Math.sin(falls.yaw); return { x: falls.x + x * c + z * s, z: falls.z - x * s + z * c }; };
 
@@ -104,6 +107,7 @@ export function makeLand(seed, items) {
 
   // HQ faces away from the widest gap between its roads; the giant cherry stands in that gap
   { const A = segs.filter(s => s.i === 0 || s.j === 0).map(s => { const p = onRoad(s, s.i === 0 ? Math.min(.9, 16 / s.len) : Math.max(.1, 1 - 16 / s.len)); return Math.atan2(p.x, p.z); }).sort((a, b) => a - b); const lo = Math.atan2(lakes[5].x, lakes[5].z); A.push(lo); A.sort((a, b) => a - b); let g = 0, m = 0; A.forEach((a, i) => { const n = i + 1 < A.length ? A[i + 1] : A[0] + TAU; if (n - a > g) { g = n - a; m = a + g / 2; } }); zones[0].yaw = m + Math.PI; }
+  const f1 = { x: Math.sin(zones[0].yaw), z: Math.cos(zones[0].yaw) }, f2 = { x: -Math.cos(ang(1)), z: -Math.sin(ang(1)) }, sunYaw = Math.atan2(f1.x * 1.15 + f2.x, f1.z * 1.15 + f2.z);      // the sun travels on the side that both HQ and the falls face
   const heart = { x: -Math.sin(zones[0].yaw) * 17.5, z: -Math.cos(zones[0].yaw) * 17.5 };
 
   /* ---------- heights ---------- */
@@ -113,6 +117,7 @@ export function makeLand(seed, items) {
     reg(x, z, W); const d = Math.hypot(x, z); let h = 2.5 + N.f(x * .0135, z * .0135, 3) * 2.6 + N.n(x * .06, z * .06) * .35;
     if (W[0]) h += W[0] * (N.n(x * .022 + 5, z * .022) * .9 - .2); if (W[1]) h += W[1] * (1. + N.f(x * .02, z * .02, 2) * 4.2); if (W[2]) h -= W[2] * (.9 + h * .25);
     if (W[3]) h += W[3] * (.6 + dune(x, z) * 6.4); if (W[4]) h += W[4] * (.7 + N.f(x * .017 + 3, z * .017, 2) * 4.6); if (W[5]) h += W[5] * (3.4 + Math.max(0, ridge(x * .0105, z * .0105, 2) - .45) * 13); if (W[6]) h += W[6] * (.4 + N.f(x * .024 + 8, z * .024, 2) * 3.4);
+    for (const l of lakes) { const q = 1 - sstep(l.R + 5, l.R + 48, Math.hypot(x - l.x, z - l.z)); if (q > 0) h = lerp(h, 1.55 + N.n(x * .05, z * .05) * .45, q * .9); }
     if (d > WR - 34) {        // the edge of the world: mountains all round, open sea at the lagoon
       const k = sstep(WR - 34, WR + 62, d), up = 30 * W[0] + 30 * W[1] + 20 * W[3] + 28 * W[4] + 62 * W[5] + 32 * W[6], m = ridge(x * .0085 + 60, z * .0085 - 20, 3); h += k * (up * (.35 + m * .85) - (d > WR + 90 ? sstep(WR + 90, 900, d) * up * .25 : 0)); h = lerp(h, -4.5 - 5 * sstep(WR, WR + 120, d), W[2] * sstep(WR - 62, WR - 18, d) * sstep(.25, .8, W[2]));
     }
@@ -124,7 +129,7 @@ export function makeLand(seed, items) {
   const H = new Float32Array(HN * HN), RD = new Float32Array(HN * HN).fill(99), ZD = new Float32Array(HN * HN).fill(99), at = (i, j) => j * HN + i;
   for (let j = 0; j < HN; j++) for (let i = 0; i < HN; i++) { const x = i - HS, z = j - HS; H[at(i, j)] = massif(x, z, baseH(x, z)); }
   const Hraw = (x, z) => { const u = clamp(x + HS, 0, HN - 1.001), v = clamp(z + HS, 0, HN - 1.001), i = Math.floor(u), j = Math.floor(v), f = u - i, g = v - j, k = at(i, j); return (H[k] * (1 - f) + H[k + 1] * f) * (1 - g) + (H[k + HN] * (1 - f) + H[k + HN + 1] * f) * g; };
-  for (const z of zones) { let s = 0; for (let k = 0; k < 9; k++) { const a = k / 8 * TAU, r = k === 8 ? 0 : z.r * .8; s += Hraw(z.x + Math.cos(a) * r, z.z + Math.sin(a) * r); } z.y = clamp(s / 9, z.id === "falls" || z.id === "pier" ? 1.05 : 1.5, 13); if (z.id === "falls" || z.id === "pier") z.y = 1.25; }
+  for (const z of zones) { let s = 0; for (let k = 0; k < 9; k++) { const a = k / 8 * TAU, r = k === 8 ? 0 : z.r * .8; s += Hraw(z.x + Math.cos(a) * r, z.z + Math.sin(a) * r); } z.y = clamp(s / 9, z.id === "falls" || z.id === "pier" ? 1.05 : 1.5, 13); if (z.id === "falls" || z.id === "pier") z.y = 1.25; else if (z.kind === "vista" && z.id !== "cloud") z.y = Math.min(z.y, 1.7); }
   // bridges first: they fix the road height where the river is crossed
   const bridges = []; for (const s of segs) for (let i = 0; i < s.P.length - 1; i++) for (let k = 0; k < river.length - 1; k++) {
     const a = s.P[i], b = s.P[i + 1], c = river[k], e = river[k + 1], rx = b.x - a.x, rz = b.z - a.z, qx = e.x - c.x, qz = e.z - c.z, D = rx * qz - rz * qx; if (Math.abs(D) < 1e-6) continue; const t = ((c.x - a.x) * qz - (c.z - a.z) * qx) / D, u = ((c.x - a.x) * rz - (c.z - a.z) * rx) / D; if (t < 0 || t >= 1 || u < 0 || u >= 1) continue;
@@ -147,11 +152,11 @@ export function makeLand(seed, items) {
   /* water carves last: river bed, lakes, falls pool */
   const flowV = new Float32Array(HN * HN * 2), foam = new Float32Array(HN * HN), WD = new Float32Array(HN * HN).fill(99);      // WD: distance to the nearest shore (negative = in the water)
   { const RR = 17; for (let q = 0; q < river.length - 1; q++) for (let t = 0; t < 2; t++) { const a = river[q], b = river[q + 1], x = lerp(a.x, b.x, t / 2), z = lerp(a.z, b.z, t / 2), w = lerp(a.w, b.w, t / 2), ci = x + HS, cj = z + HS; for (let j = Math.max(0, Math.ceil(cj - RR)); j <= Math.min(HN - 1, cj + RR); j++) for (let i = Math.max(0, Math.ceil(ci - RR)); i <= Math.min(HN - 1, ci + RR); i++) { const d = Math.hypot(i - ci, j - cj) - w, k = at(i, j); if (d < WD[k]) WD[k] = d; const g = Math.exp(-(Math.max(0, d + w) ** 2) / 30); flowV[k * 2] += a.dx * g; flowV[k * 2 + 1] += a.dz * g; } } }
-  const bank = (h, d, w) => { return h > .35 ? lerp(.32, h, sstep(-.2, w, d)) : h; };
+  const bank = (h, d, w) => h > .35 ? lerp(.32, h, sstep(-.2, Math.max(w, Math.min(20, (h - .3) * 2.6)), d)) : h;
   for (let k = 0; k < H.length; k++) { const d = WD[k]; if (d < 12) { const w = lerp(9, 2.6, 1 - sstep(3, 6, RD[k])); H[k] = d < 0 ? Math.min(H[k], -.1 - 1.35 * Math.sqrt(Math.min(1, -d / 3.4))) : bank(H[k], d, w); } const f = k * 2, l = Math.hypot(flowV[f], flowV[f + 1]); if (l > .001) { const m = Math.min(1, l) / l; flowV[f] *= m; flowV[f + 1] *= m; } }
   const pool = (x, z) => { const [lx, lz] = toFalls(x, z), a = Math.atan2(lx, lz - 5); return Math.hypot(lx, lz - 5) - 21.4 * (1 + .05 * Math.sin(a * 3 + 1)); };
   const carve = (cx, cz, rad, fn) => { for (let j = Math.max(0, Math.ceil(cz + HS - rad)); j <= Math.min(HN - 1, cz + HS + rad); j++) for (let i = Math.max(0, Math.ceil(cx + HS - rad)); i <= Math.min(HN - 1, cx + HS + rad); i++) fn(i - HS, j - HS, at(i, j)); };
-  for (const l of lakes) carve(l.x, l.z, l.R * 1.25 + l.beach + 2, (x, z, k) => { const a = Math.atan2(z - l.z, x - l.x), d = Math.hypot(x - l.x, z - l.z) - lakeR(l, a); if (d < WD[k]) WD[k] = d; if (d < 0) { const q = Math.min(1, -d / (l.R * .55)); H[k] = Math.min(H[k], -.08 - l.depth * (q * (2 - q))); const s = .28 * Math.min(1, -d / 8); flowV[k * 2] += -(z - l.z) / l.R * s; flowV[k * 2 + 1] += (x - l.x) / l.R * s; } else if (d < l.beach) H[k] = bank(H[k], d, l.beach); });
+  for (const l of lakes) carve(l.x, l.z, l.R * 1.25 + 22, (x, z, k) => { const a = Math.atan2(z - l.z, x - l.x), d = Math.hypot(x - l.x, z - l.z) - lakeR(l, a); if (d < WD[k]) WD[k] = d; if (d < 0) { const q = Math.min(1, -d / (l.R * .55)); H[k] = Math.min(H[k], -.08 - l.depth * (q * (2 - q))); const s = .28 * Math.min(1, -d / 8); flowV[k * 2] += -(z - l.z) / l.R * s; flowV[k * 2 + 1] += (x - l.x) / l.R * s; } else if (d < 21) H[k] = bank(H[k], d, l.beach); });
   carve(falls.x, falls.z, 42, (x, z, k) => { const d = pool(x, z), [lx, lz] = toFalls(x, z), r = Math.hypot(lx, lz), a = Math.atan2(lx, -lz), wall = Math.abs(a) < 2.1 ? rimA(a)[1] + 4.6 : 99; if (r > wall) return; if (d < WD[k]) WD[k] = d; if (d < 0) { H[k] = Math.min(H[k], -.1 - 2.3 * Math.sqrt(Math.min(1, -d / 9))); const o = fromFalls(20, 14), tx = o.x - x, tz = o.z - z, tl = Math.hypot(tx, tz) || 1, fx = x - fromFalls(0, -12).x, fz = z - fromFalls(0, -12).z, fl = Math.hypot(fx, fz) || 1, m = Math.exp(-fl / 13); flowV[k * 2] = tx / tl * .45 + fx / fl * m; flowV[k * 2 + 1] = tz / tl * .45 + fz / fl * m; foam[k] = Math.max(foam[k], Math.exp(-((fl / 9.5) ** 2)) * 1.1); } else if (d < 9 && Math.abs(a) > 2.1) H[k] = bank(H[k], d, lerp(8, 3, 1 - sstep(3, 6, RD[k]))); });
   // the sea beyond the lagoon counts as water too
   for (let k = 0; k < H.length; k++) if (H[k] < 0 && WD[k] > 0) WD[k] = Math.max(-6, H[k] * 2);
@@ -183,7 +188,7 @@ export function makeLand(seed, items) {
     const y = h(x, z), big = q3; if (y < (g === 2 ? .45 : .75) || !clear(x, z, 1.4) || shoreDist(x, z) < 1.4) continue; normal(x, z, nrm); if (nrm.y < .8) continue;
     const T = TR[g][Math.floor(q4 * TR[g].length)], m = T === "oakA" ? "oak2" : T === "birchA" ? "birch1" : T, s = .82 + big * .45, r = (TRAD[T] || .6) * s; if (zoneDist(x, z) < (m === "oak3" || m === "glowtree2" ? 7 : 3.5)) continue;
     const v = rv(.88, 1.06), t = T === "oakA" ? pk([[1.5, .62, .2], [1.45, .85, .25], [1.4, .45, .22]]) : T === "birchA" ? [1.5, 1.05, .28] : g === 1 ? [v, v * rv(.95, 1.05), v * rv(.85, 1.1)] : [v, v, v];
-    put(m, x, z, { s, ry: RV() * TAU, sink: .12 + (1 - nrm.y) * .8, t, top: g === 5 ? 20 : g === 6 ? 22 : 12, ta: g === 5 ? 1 : .8, sn: g === 5 ? 1 : 0 }); col(x, z, r, 20); trees.push({ x, z, r: { cherry1: 4.6, cherry2: 4, cherry3: 6, oak1: 4.4, oak2: 3.6, oak3: 7.6, palm1: 2.6, palm2: 2.6, glowtree1: 4, glowtree2: 5, glowtree3: 3 }[m] * s || 3 * s, g });
+    put(m, x, z, { s, ry: RV() * TAU, sink: .12 + (1 - nrm.y) * .8, t, top: g === 5 ? 20 : g === 6 ? 22 : 12, ta: g === 5 ? 1 : .8, sn: g === 5 ? .16 : 0 }); col(x, z, r, 20); trees.push({ x, z, r: { cherry1: 4.6, cherry2: 4, cherry3: 6, oak1: 4.4, oak2: 3.6, oak3: 7.6, palm1: 2.6, palm2: 2.6, glowtree1: 4, glowtree2: 5, glowtree3: 3 }[m] * s || 3 * s, g });
   }
   // small plants, stones, cacti, mushrooms, crystals
   const SM = [
@@ -201,7 +206,7 @@ export function makeLand(seed, items) {
     const x = (i + RV()) * C2, z = (j + RV()) * C2, q1 = RV(), q2 = RV(), q3 = RV(), q4 = RV(), q5 = RV(); if (x * x + z * z > (WR + 2) ** 2) continue;
     const pd = N.n(x * .05 - 20, z * .05 + 11); if (q2 > .4 * (.4 + clamp(.5 + pd * 1.3, 0, 1.2))) continue; reg(x, z, W); let g = 0, a = 0; for (; g < 6; g++) { a += W[g]; if (q1 < a) break; } if (q2 > SD[g] * (.4 + clamp(.5 + pd * 1.3, 0, 1.2))) continue;
     const y = h(x, z); if (y < .5 || !clear(x, z, .25)) continue; const row = SM[g].find(r => q3 <= r[1] + 1e-9), n = row[0], m = n === "fernA" ? "fern1" : n === "fernG" ? "fern2" : n, stone = /rock|boulder|pebble/.test(m), big = /boulder|sandrock2|cactus|crystal2/.test(m); if (big && (!clear(x, z, 3.2) || inFalls(x, z))) continue; if (m === "pumpkin" && !clear(x, z, 1)) continue;
-    normal(x, z, nrm); if (nrm.y < .72 && !stone) continue; const s = (big ? .8 : .72) + q4 * .62, v = .85 + q5 * .3, t = n === "fernA" ? [1.5 * v, .95 * v, .4 * v] : n === "fernG" ? [.42 * v, .95 * v, 1.1 * v] : g === 2 && m === "tropic1" ? [v, v * 1.05, v * .9] : [v, v, v];
+    normal(x, z, nrm); if (nrm.y < .72 && !stone) continue; const s = (big ? .8 : .72) + q4 * .62, v = .85 + q5 * .3, t = n === "fernA" ? [1.5 * v, .95 * v, .4 * v] : n === "fernG" ? [.42 * v, .95 * v, 1.1 * v] : g === 2 && m === "tropic1" ? [v, v * 1.05, v * .9] : g === 5 && stone ? [v * .84, v * .93, v * 1.08] : g === 6 && stone ? [v * .72, v * .7, v * .95] : [v, v, v];
     put(m, x, z, { s, ry: RV() * TAU, sink: stone ? .12 * s : .03, t, top: g === 5 ? 20 : g === 3 ? 21 : g === 4 ? 19 : g === 6 ? 22 : 12, ta: g === 5 ? 1.1 : g === 3 ? .5 : g === 2 ? .35 : 1, n: stone ? [nrm.x, nrm.y, nrm.z] : null, sn: g === 5 ? 1 : 0 }); if (SCOL[m]) col(x, z, SCOL[m] * s, SH2[m] ? SH2[m] * s : 1.2);
   }
   // waterside: reeds, lilies, stones along the banks
@@ -225,5 +230,5 @@ export function makeLand(seed, items) {
   const addCol = (x, z, r, hgt = 99, y) => addCell({ x, z, r, h: (y ?? h(x, z)) + hgt }, x - r, x + r, z - r, z + r), addBox = (x, z, hw, hd, yaw = 0, hgt = 99, y) => { const R1 = Math.hypot(hw, hd); addCell({ x, z, hw, hd, box: true, c: Math.cos(yaw), s: Math.sin(yaw), h: (y ?? h(x, z)) + hgt }, x - R1, x + R1, z - R1, z + R1); };
   cols.forEach(c => addCol(c.x, c.z, c.r, c.h));
 
-  return { seed, phi, ang, reg, regAt: (x, z) => { const w = reg(x, z, new Float32Array(7)); let b = 0; for (let i = 1; i < 7; i++) if (w[i] > w[b]) b = i; return b; }, zones, segs, onRoad, river, lakes, lakeR, falls, toFalls, fromFalls, pool, bridges, isles, sky, heart, trees, veg, H, RD, ZD, WD, flowV, foam, h, baseH: (x, z) => baseH(x, z), normal, roadDist, zoneDist, shoreDist, cg, addCol, addBox, noise: N, rimA, put };
+  return { seed, phi, ang, reg, regAt: (x, z) => { const w = reg(x, z, new Float32Array(7)); let b = 0; for (let i = 1; i < 7; i++) if (w[i] > w[b]) b = i; return b; }, zones, segs, onRoad, river, lakes, lakeR, sunYaw, falls, toFalls, fromFalls, pool, bridges, isles, sky, heart, trees, veg, H, RD, ZD, WD, flowV, foam, h, baseH: (x, z) => baseH(x, z), normal, roadDist, zoneDist, shoreDist, cg, addCol, addBox, noise: N, rimA, put };
 }

@@ -6,9 +6,9 @@ const V3 = THREE.Vector3, V4 = THREE.Vector4;
 
 /* ---------- quality levels ---------- */
 export const TIERS = {
-  high: { name: "high", shadow: 3072, shadowR: 60, blk: 9, pcf: 14, normals: 1, post: 1, ao: 1, rays: 18, refl: .5, reflEvery: 1, msaa: 4, pr: 1.5, grass: 46000, flowers: 5200, lod: 1, plant: 72, shEvery: 1, tex: 512 },
-  medium: { name: "medium", shadow: 2048, shadowR: 50, blk: 0, pcf: 9, normals: 1, post: 1, ao: 1, rays: 11, refl: .36, reflEvery: 2, msaa: 2, pr: 1.15, grass: 22000, flowers: 2600, lod: .78, plant: 54, shEvery: 1, tex: 512 },
-  low: { name: "low", shadow: 1024, shadowR: 34, blk: 0, pcf: 4, normals: 0, post: 0, ao: 0, rays: 0, refl: 0, reflEvery: 0, msaa: 0, pr: 1.1, grass: 8000, flowers: 900, lod: .56, plant: 38, shEvery: 2, tex: 256 }
+  high: { name: "high", shadow: 3072, shadowR: 60, blk: 10, pcf: 18, normals: 1, post: 1, ao: 1, rays: 18, refl: .5, reflEvery: 1, msaa: 4, pr: 1.5, grass: 5.6, grassR: 60, flowers: 5200, lod: 1, plant: 72, shEvery: 1, tex: 512 },
+  medium: { name: "medium", shadow: 2048, shadowR: 50, blk: 0, pcf: 9, normals: 1, post: 1, ao: 1, rays: 11, refl: .36, reflEvery: 2, msaa: 2, pr: 1.15, grass: 4.2, grassR: 46, flowers: 2600, lod: .78, plant: 54, shEvery: 1, tex: 512 },
+  low: { name: "low", shadow: 1024, shadowR: 34, blk: 0, pcf: 4, normals: 0, post: 0, ao: 0, rays: 0, refl: 0, reflEvery: 0, msaa: 0, pr: 1.1, grass: 2.6, grassR: 32, flowers: 900, lod: .56, plant: 38, shEvery: 2, tex: 256 }
 };
 
 /* ---------- uniforms shared by every material (same object everywhere, so one write updates all) ---------- */
@@ -208,7 +208,7 @@ const vertBody = (kind) => `#include <begin_vertex>
 const FRAG_PARS = `
 precision highp sampler2DArray;
 varying vec4 vTint; varying vec4 vMatl; varying vec3 vWP; varying vec3 vWN; varying vec4 vInst; varying vec4 vTop; varying vec2 vTUv;
-uniform sampler2DArray uTexC; uniform sampler2DArray uTexN; uniform sampler2D uNoise; uniform sampler2D uAtlas; uniform float uNight; uniform float uCapture; uniform vec3 uSun; uniform vec3 uEye;
+uniform sampler2DArray uTexC; uniform sampler2DArray uTexN; uniform sampler2D uNoise; uniform sampler2D uAtlas; uniform float uNight; uniform float uCapture; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uEye;
 ${NOISE_GLSL}
 void lodFade(float f, vec2 fc){ if (f < .999) { float d = ign(fc); if (f >= 0. ? d >= f : d < 1. + f) discard; } }
 vec3 bumpN(vec3 N, vec2 xy, vec3 p, vec2 uv){ vec3 q0 = dFdx(p), q1 = dFdy(p); vec2 a = dFdx(uv), b = dFdy(uv); vec3 u = cross(q1, N), v = cross(N, q0), T = u * a.x + v * b.x, B = u * a.y + v * b.y; float d = max(dot(T, T), dot(B, B)); float s = d == 0. ? 0. : inversesqrt(d); return normalize(T * s * xy.x + B * s * xy.y + N); }`;
@@ -295,10 +295,10 @@ export function leafMat(T, opt = {}) {
           if (al < .42) discard; al = 1.;
         #endif
         lodFade(fd, gl_FragCoord.xy);
-        diffuseColor.rgb = tx.rgb * pow(vTint.rgb, vec3(2.2)) * vInst.rgb; float aoV = vTint.a;`)
+        diffuseColor.rgb = tx.rgb * pow(vTint.rgb, vec3(2.2)) * vInst.rgb; float aoV = vTint.a; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .92, 1.), smoothstep(-.1, .55, normalize(vWN).y + (texture2D(uNoise, vWP.xz * .31 + vWP.y * .2).r - .5) * .9) * vTop.w * .92);`)
       .replace("#include <normal_fragment_maps>", "normal = normalize(vNormal);")
       .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * GLOW * (.35 + uNight * 1.6);")
-      .replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= aoV; reflectedLight.directDiffuse *= mix(.45, 1., aoV);")
+      .replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= aoV * .92 + .22; reflectedLight.indirectDiffuse += diffuseColor.rgb * diffuseColor.rgb * uSunCol * .16; reflectedLight.directDiffuse *= mix(.5, 1., aoV);")
       .replace("#include <opaque_fragment>", TAIL.replace("CAPN", "normalize(vWN)").replace("CAPAO", "mix(.5, 1., aoV)") + "\ngl_FragColor = vec4(outgoingLight, al);");
   };
   m.customProgramCacheKey = () => "leaf" + JSON.stringify(D) + T.name; return m;

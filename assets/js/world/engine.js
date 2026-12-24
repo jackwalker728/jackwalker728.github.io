@@ -15,11 +15,11 @@ export async function createWorld({ host, tier, seed, items, base, onStep, fov =
   await step(.02, "Drawing the map"); const land = makeLand(seed, items);
   await step(.08, "Painting textures"); const pack = await loadAssets(renderer, T, base, p => onStep?.(.08 + p * .6, "Unpacking the models"));
   await step(.7, "Growing the land"); makeMaps(land); const terr = makeTerrain(T, land); scene.add(terr.group); terr.group.traverse(o => o.layers.enable(LAY.mirror));
-  const sky = makeSky(T, scene); await step(.78, "Planting trees");
+  const sky = makeSky(T, scene, land.sunYaw); await step(.78, "Planting trees");
   const field = makeField(T, pack, land, { scene, renderer }); const grass = makeGrass(T), flowers = makeFlowers(T); scene.add(grass.mesh, flowers.mesh);
   await step(.84, "Pouring the water"); const mirror = makeMirror(T, renderer, scene), water = makeWater(T, land, mirror, new THREE.Color(.42, .92, .9)); scene.add(water.group);
   const edgeOf = (i, a) => { const m = pack[i.model].userData, p = m.ph, q = a + (i.yaw || 0); return m.R * (1 + .13 * Math.sin(q * 2 + p[0]) + .09 * Math.sin(q * 3 + p[1]) + .06 * Math.sin(q * 5 + p[2]) + .03 * Math.sin(q * 9 + p[3])); };
-  const falls = makeFalls(T, land, pack.falls_cliff, edgeOf); scene.add(falls.group); const spray = makeSpray(T, falls.feet); scene.add(spray.group); const puffs = makePuffs(T, scene, land.isles), air = makeAir(T, scene);
+  const falls = makeFalls(T, land, pack.falls_cliff, edgeOf); scene.add(falls.group); for (const m of ["vine1", "vine2", "vine3"]) field.addType(m, falls.ledges.filter(l => l.m === m)); const spray = makeSpray(T, falls.feet); scene.add(spray.group); const puffs = makePuffs(T, scene, land.isles), air = makeAir(T, scene);
 
   /* ---------- placing single Blender models ---------- */
   const M = { ...field.mats, D: field.deps, plain: field.mats.solid }, WHITE = new Float32Array([1, 1, 1, 1]), PLAIN = new Float32Array([12, 1, 0, 0]);
@@ -48,10 +48,10 @@ export async function createWorld({ host, tier, seed, items, base, onStep, fov =
     U.uTime.value = t; fr++; cam.updateMatrixWorld(); FOG.c.y = cam.position.y; U.uPlayer.value.set(focus.x, focus.y, focus.z, o.push || 1.5); if (o.see !== false) { eye.set(focus.x, focus.y + 1.7, focus.z).applyMatrix4(cam.matrixWorldInverse); U.uEye.value.copy(eye); } else U.uEye.value.set(0, 0, 0);
     // shadows sit a little ahead of the camera so more of what you see is covered
     cam.getWorldDirection(tmp); const k = T.shadowR * .42; tmp.y = 0; tmp.normalize().multiplyScalar(k).add(focus); tmp.y = focus.y; const mv = Math.hypot(tmp.x - shC.x, tmp.z - shC.z, tmp.y - shC.y) > T.shadowR * .06; if (mv) shC.copy(tmp);
-    sky.follow(shC); if (field.update(cam, shC, T.shadowR, mv) || fr % T.shEvery === 0) shadows(); terr.update(cam.position.x, cam.position.z); const gx = focus.x + (tmp.x - focus.x) * .5, gz = focus.z + (tmp.z - focus.z) * .5; grass.update(gx, gz); flowers.update(gx, gz); air.update(tmp.set(lerp(cam.position.x, focus.x, .5), lerp(cam.position.y, focus.y, .6) + 1, lerp(cam.position.z, focus.z, .5)));
+    sky.follow(shC); if (field.update(cam, shC, T.shadowR, mv) || fr % T.shEvery === 0) shadows(); terr.update(cam.position.x, cam.position.z); const gx = focus.x + (tmp.x - focus.x) * .5, gz = focus.z + (tmp.z - focus.z) * .5; grass.update(gx, gz, cam, land); flowers.update(gx, gz); air.update(tmp.set(lerp(cam.position.x, focus.x, .5), lerp(cam.position.y, focus.y, .6) + 1, lerp(cam.position.z, focus.z, .5)));
     for (const s of swap) { const n = Math.hypot(s.x - cam.position.x, s.z - cam.position.z) < s.d; if (n !== s.n) { s.n = n; s.a.children.forEach(m => { if (n) m.layers.enable(0); else m.layers.disable(0); if (n) m.layers.enable(LAY.mirror); else m.layers.disable(LAY.mirror); }); s.b.visible = !n; } }
     if (mirror.rt && water.visible(cam) && fr % T.reflEvery === 0) { const g = grass.mesh.visible; mirror.render(cam); }
-    if (post) { renderer.setRenderTarget(post.hdr); renderer.clear(); renderer.render(scene, cam); post.render(cam, (1 + sky.mood.forest * 1.5 + sky.mood.glow * .8) * (sky.st?.haze || sky.haze)); } else { renderer.toneMappingExposure = sky.expo; renderer.setRenderTarget(null); renderer.render(scene, cam); }
+    if (post) { renderer.setRenderTarget(post.hdr); renderer.clear(); renderer.render(scene, cam); post.render(cam, (.8 + sky.mood.forest * .5 + sky.mood.glow * .8) * (sky.st?.haze || sky.haze)); } else { renderer.toneMappingExposure = sky.expo; renderer.setRenderTarget(null); renderer.render(scene, cam); }
   }
   await step(.96, "Opening the gate"); resize();
   return { T, renderer, scene, cam, land, pack, field, sky, water, mirror, falls, grass, flowers, air, puffs, terr, isles, model, place, edgeOf, resize, render, S, U, LAY, M, post, regions: (x, z) => land.reg(x, z, regW), info: () => { const i = renderer.info.render, r = { calls: i.calls, tris: i.triangles, programs: renderer.info.programs.length }; renderer.info.reset(); return r; } };

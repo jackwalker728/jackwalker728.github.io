@@ -43,13 +43,14 @@ class Tree:
             if lv == 0:   # root flare: the trunk widens and ripples into roots near the ground
                 ph, lb, H0 = s.r.random() * TAU, s.lobes, r * 1.75
                 ys = [q[1] for q in pts]
-                def mod(i, a): y = max(0, ys[i]); e = math.exp(-(y / H0) ** 1.1 * 1.6); top = 1 - clamp(y / ys[-1]) ** 3; return 1 + (s.flare - 1) * e * (.55 + .45 * np.cos(a * lb + ph + s.twist * ys[i])) + .07 * top * np.cos(a * 3 + ys[i] * 1.1)
+                def mod(i, a): y = max(0, ys[i]); e = math.exp(-(y / H0) ** 1.1 * 1.6); top = 1 - clamp(y / ys[-1]) ** 3; return 1 + (s.flare - 1) * e * (.55 + .45 * np.cos(a * lb + ph + s.twist * ys[i])) + .07 * top * top * np.cos(a * 3 + ys[i] * 1.1)
                 if len(pts) < 10 and not s.lod:   # extra rings near the ground so the flare is smooth
                     q = []; w = []
                     for i in range(len(pts) - 1):
                         m = 3 if i == 0 else 1
                         for j in range(m): q.append(pts[i] + (pts[i + 1] - pts[i]) * j / m); w.append(lerp(rad[i], rad[i + 1], j / m))
                     pts, rad = q + [pts[-1]], w + [rad[-1]]; ys = [q[1] for q in pts]
+            if lv < s.levels and lv < 3: rad[-1] *= .88; pts, rad = pts + [pts[-1] + d * end * .45, pts[-1] + d * end * .8, pts[-1] + d * end * .98], rad + [end * .8, end * .56, end * .2]; ys = [q[1] for q in pts]      # dome over the fork; the next branches grow out of it
             wd = [clamp(max(0, q[1] / s.H) ** 1.4 * .62 * s.wind + lv * .035) for q in pts]
             s.b.tube(pts, rad, s.bark, seg=sd, cap0=False, cap1=lv == s.levels, mod=mod, wind=wd, urep=max(1, round(TAU * r / s.bark.tile * (1 if lv else 1))))
         if lv >= s.levels:
@@ -61,7 +62,7 @@ class Tree:
             a = (s.ang[lv] * (.32 if lead else 1)) * s.r.uniform(.8, 1.2)
             nd = turn(d, a, az + i * TAU / k + s.r.uniform(-.3, .3))
             l = L * s.ratio * s.r.uniform(.84, 1.14) * (1.08 if lead else 1) * (s.first if lv == 0 else 1)
-            s.grow(p, nd, l, end * (.98 if lead else s.rr * s.r.uniform(.88, 1.1)), lv + 1, cid)
+            s.grow(p - nd * end * .35, nd, l, end * (.93 if lead else s.rr * s.r.uniform(.88, 1.1)), lv + 1, cid)
         if lv >= 1 and lv <= s.levels - 1:     # side shoots along the branch keep the crown full
             for q in range(1 if lv > 1 else 2):
                 j = s.r.randint(1, len(pts) - 1); nd = turn(d, s.ang[lv] * 1.25, s.r.random() * TAU)

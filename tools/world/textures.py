@@ -296,9 +296,9 @@ def t_rock():
     strata = .5 + .5 * np.sin(2 * np.pi * (yy * 7 + .9 * fbm(3, 3, 85, 5)))
     n = fbm(5, 5, 86, 7, .55)
     frac = np.exp(-(np.abs(fbm(3, 3, 89, 6, .5)) / .018) ** 2)
-    h = np.clip(.5 + a * .34 + b * .15 + strata * .1 + n * .32, 0, 1.1) - frac * .3
+    h = np.clip(.5 + a * .34 + b * .15 + strata * .1 + n * .32, 0, 1.1) - frac * .1
     col = ramp(.44 + n * .5 + a * .16 + per_id(i, 88, -.1, .1) + per_id(j, 87, -.06, .06), [(0, "#77736f"), (.35, "#9c968e"), (.65, "#bbb3a7"), (1, "#ddd5c7")])
-    col = lay(col, "#54504b", frac * .75)
+    col = lay(col, "#6d6861", frac * .22 * sstep(-.1, .3, n))
     col = lay(col, "#e4dccd", (1 - sstep(.0, .07, ea)) * sstep(.45, .7, h) * .5)
     return cavity(col, h, 9, 1.0), h, .9 - .08 * h, 2.8
 
@@ -492,6 +492,7 @@ LAYERS = [("flat", t_flat), ("planks", t_planks), ("grain", t_grain), ("bark", t
           ("moss", t_moss), ("cobble", t_cobble), ("fabric", t_fabric), ("metal", t_metal), ("ice", t_ice), ("grass", t_grass),
           ("forest", t_forest), ("autumn", t_autumn), ("snow", t_snow), ("sand", t_sand), ("glowsoil", t_glowsoil), ("dirt", t_dirt)]
 COLS = 4
+LIFT = {"bark": (.62, 1.3), "barkc": (.7, 1.22), "palm": (.8, 1.1), "rock": (.85, 1.12), "masonry": (.9, 1.05)}
 
 
 def build(only=None):
@@ -500,6 +501,7 @@ def build(only=None):
     for k, (name, fn) in enumerate(LAYERS):
         if only and name not in only: continue
         col, h, ro, st = fn()
+        if name in LIFT: q, g = LIFT[name]; m = np.asarray(col).mean((0, 1)); col = np.clip((m + (col - m) * q) * g, 0, 1)     # softer contrast, lighter overall
         h = np.asarray(h, np.float32)
         dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * S / 512 * 16 * st / 4
         dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * S / 512 * 16 * st / 4

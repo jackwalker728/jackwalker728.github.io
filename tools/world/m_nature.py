@@ -52,9 +52,9 @@ def cactus(name, seed, H=4., arms=2, r0=.42):
     b, r = Build(name, seed), random.Random(seed)
     g = Mt("flat", "#5f9350", jitter=.08); rib = lambda i, a: 1 + .1 * np.abs(np.cos(a * 5)) ** .6 - .05
     def col(p0, pts, rad):
-        P = [np.array(p0) + q for q in pts]; b.tube(P, rad, g, seg=20, cap0=False, mod=rib)
-        t = P[-1]; b.sph(rad[-1] * 1.02, t, g, seg=20, rings=6, y0=0, scale=(1, .8, 1))
-        for i in range(5): a = i / 5 * TAU + r.random(); b.sph(.075, t + [math.cos(a) * rad[-1] * .6, rad[-1] * .62, math.sin(a) * rad[-1] * .6], Mt("flat", "#ff7fa8"), seg=7, rings=5)
+        P = [np.array(p0) + q for q in pts]; b.tube(P, rad, g, seg=15, cap0=False, mod=rib)
+        t = P[-1]; b.sph(rad[-1] * 1.02, t, g, seg=15, rings=4, y0=0, scale=(1, .8, 1))
+        for i in range(4): a = i / 4 * TAU + r.random(); b.sph(.09, t + [math.cos(a) * rad[-1] * .6, rad[-1] * .62, math.sin(a) * rad[-1] * .6], Mt("flat", "#ff7fa8"), seg=6, rings=3)
     col((0, -.1, 0), [np.array([0, H * u, 0]) for u in np.linspace(0, 1, 8)], [r0 * (.86 + .2 * math.sin(math.pi * min(1, u * 1.1 + .1))) for u in np.linspace(0, 1, 8)])
     for i in range(arms):
         a = i * math.pi + r.uniform(-.4, .4); y, l, h = H * r.uniform(.32, .55), r.uniform(.75, 1.), H * r.uniform(.25, .42); o = np.array([math.cos(a), 0, math.sin(a)])
@@ -82,13 +82,13 @@ def mushroom(name, seed, H=.5, R=.42, capc="#d9503f", spots="#fff4e6", glow=0., 
         k = 1 if i == 0 else r.uniform(.35, .7); a = i * GOLD; at = np.array([math.cos(a), 0, math.sin(a)]) * spread * (0 if i == 0 else r.uniform(.6, 1.1)); h, R1 = H * k, R * k
         ln = r.uniform(-.12, .12) * h; top = at + [ln, h, ln * .5]; sm = Mt("glow" if glow else "flat", stem, emit=glow * .22)
         b.tube([at - [0, .1 * h, 0], at + [ln * .2, h * .35, 0], at + [ln * .6, h * .7, ln * .3], top + [0, R1 * .12, 0]], [R1 * .36, R1 * .23, R1 * .2, R1 * .24], sm, seg=max(8, seg // 2), cap0=False, wind=[0, .05, .1, .14])
-        prof = [(R1 * .22, 0), (R1 * .7, -R1 * .02), (R1 * .97, R1 * .02), (R1 * 1.02, R1 * .1)] + [(R1 * 1.0 * math.cos(t) ** .8, R1 * (.1 + shape * math.sin(t))) for t in np.linspace(.15, math.pi / 2, 8)]
+        prof = [(R1 * .22, 0), (R1 * .7, -R1 * .02), (R1 * .97, R1 * .02), (R1 * 1.02, R1 * .1)] + [(R1 * 1.0 * math.cos(t) ** .8, R1 * (.1 + shape * math.sin(t))) for t in np.linspace(.15, math.pi / 2, 8 if n == 1 else 5)]
         b.push(top, (r.uniform(-.1, .1), 0, r.uniform(-.12, .12)))
         b.lathe(prof[:4], mt=Mt("glow" if glow else "flat", gill or "#f2dcc0", emit=glow * .8), seg=seg, wind=.14)
         b.lathe(prof[3:], mt=Mt("glow" if glow else "gloss", capc, emit=glow * .42, moss=0 if glow else .1), seg=seg, wind=.14)
-        for q in range(9 if R1 > .2 else 5):
+        for q in range(9 if n == 1 else 6 if R1 > .2 else 3):
             t, z = q * GOLD, .25 + .7 * ((q * .618) % 1); rr = R1 * math.cos(z * 1.45) ** .8; y = R1 * (.1 + shape * math.sin(z * 1.45)); nr = norm([math.cos(t) * rr, y * 1.4, math.sin(t) * rr])
-            s = R1 * r.uniform(.07, .16); X = norm(np.cross(nr, [0.1, 0, 1])); b.push((math.cos(t) * rr, y, math.sin(t) * rr), np.stack([X, nr, np.cross(X, nr)], 1)); b.sph(s, mt=Mt("glow" if glow else "flat", spots, emit=glow), seg=7, rings=3, scale=(1, .35, 1), y0=0); b.pop()
+            s = R1 * r.uniform(.07, .16); X = norm(np.cross(nr, [0.1, 0, 1])); b.push((math.cos(t) * rr, y, math.sin(t) * rr), np.stack([X, nr, np.cross(X, nr)], 1)); b.sph(s, mt=Mt("glow" if glow else "flat", spots, emit=glow), seg=7 if n == 1 else 5, rings=3 if n == 1 else 2, scale=(1, .35, 1), y0=0); b.pop()
         b.pop()
     b.done(smooth=60)
 

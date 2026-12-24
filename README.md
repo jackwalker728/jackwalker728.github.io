@@ -1,11 +1,12 @@
 # Jagadeesan.dev — portfolio
 
-Plain HTML/CSS/JS. No build step, no frameworks, ~60 KB total. Works on any phone or PC.
+Plain HTML/CSS/JS. No build step. The resume and portfolio pages are tiny; the 3D world loads its own assets (6 to 8 MB) only when you open it.
 
 ## Pages
 - `index.html` — landing: 3 doors (Resume / Portfolio / World), poke-able cartoon Jagadeesan, settings (music, SFX, volumes, animations)
 - `portfolio.html` — classic 2D portfolio (projects with filters + detail popups, skills, hobbies, journey, contact)
 - `resume.html` — clean printable resume (Print → Save as PDF)
+- `world.html` — Jagadeesan's World, a 3D open world with seven regions. How it is made: [`tools/world/README.md`](tools/world/README.md)
 
 ## Edit your info
 Everything is in **`data/content.js`**: name, tagline, projects, skills, hobbies, journey, socials, outfit colours, and Jagadeesan's jokes.

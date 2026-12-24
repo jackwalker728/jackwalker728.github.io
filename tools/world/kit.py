@@ -469,4 +469,6 @@ def save_blend(path):
         L = np.zeros(len(me.polygons), np.int32)
         if "layer" in me.attributes: me.attributes["layer"].data.foreach_get("value", L)
         u = sorted(set(L.tolist())); [me.materials.append(mat(k)) for k in u]; me.polygons.foreach_set("material_index", np.searchsorted(u, L).astype(np.int32)); me.update()
+    cube = bpy.data.objects.get("Cube")
+    if cube: bpy.data.objects.remove(cube, do_unlink=True)      # Blender's own start-up cube
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(path), compress=True); print("saved", path, os.path.getsize(path) // 1024, "KB")

@@ -9,7 +9,8 @@ import { makePost } from "./post.js";
 export { THREE, WR, REG, LAY };
 
 export async function createWorld({ host, tier, seed, items, pads, base, onStep, onBuild, fov = 52, keep = false, dev = false }) {
-  const T = TIERS[tier] || TIERS.medium; patchShaders(T); const step = async (p, t) => { onStep?.(p, t); await new Promise(r => setTimeout(r, 0)); };
+  const T = TIERS[tier] || TIERS.medium; patchShaders(T); const mc = new MessageChannel(), queue = []; mc.port1.onmessage = () => queue.shift()?.();
+  const step = (p, t) => { onStep?.(p, t); return new Promise(r => { if (document.hidden) { queue.push(r); mc.port2.postMessage(0); } else setTimeout(r, 0); }); };      // timers crawl in a background tab, messages do not
   const renderer = new THREE.WebGLRenderer({ antialias: !T.post, powerPreference: "high-performance", preserveDrawingBuffer: keep, stencil: false }); renderer.toneMapping = THREE.CustomToneMapping; renderer.toneMappingExposure = 1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.shadowMap.autoUpdate = false; renderer.info.autoReset = false; host.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1, .3, 1400); scene.matrixWorldAutoUpdate = true;
   await step(.02, "Drawing the map"); const land = makeLand(seed, items, pads);
@@ -47,20 +48,31 @@ export async function createWorld({ host, tier, seed, items, pads, base, onStep,
   land.bridges.forEach(b => { place(b.m, b.x, b.y - .02, b.z, b.yaw, [1, 1, b.k], { ta: .5 }); });
 
   /* ---------- light and shadow ---------- */
-  sky.set(9, {}); const shC = new THREE.Vector3(1e9, 0, 0), shCam = new THREE.PerspectiveCamera(1, 1, .1, .2), dummy = new THREE.WebGLRenderTarget(1, 1); shCam.position.set(0, -900, 0); shCam.rotation.x = -1.57; shCam.updateMatrixWorld(); shCam.layers.set(LAY.shadow); let fr = 0;
-  const shadows = () => { renderer.shadowMap.needsUpdate = true; const rt = renderer.getRenderTarget(); renderer.setRenderTarget(dummy); renderer.render(scene, shCam); renderer.setRenderTarget(rt); };
+  sky.set(9, {}); const shC = new THREE.Vector3(1e9, 0, 0), shCam = new THREE.PerspectiveCamera(1, 1, .1, .2), dummy = new THREE.WebGLRenderTarget(1, 1); shCam.position.set(0, -900, 0); shCam.rotation.x = -1.57; shCam.updateMatrixWorld(); let fr = 0;
+  // three.js only draws shadows as part of a picture. This picture is empty: its camera sees nothing but the sun, and looks at the shadow layer only while the shadow map is being drawn
+  const sun = sky.sun, aimSun = sun.shadow.updateMatrices; sun.shadow.updateMatrices = function (...a) { shCam.layers.set(LAY.shadow); return aimSun.apply(this, a); };
+  const shadows = () => { shCam.layers.set(LAY.sun); renderer.shadowMap.needsUpdate = true; const rt = renderer.getRenderTarget(); renderer.setRenderTarget(dummy); renderer.render(scene, shCam); renderer.setRenderTarget(rt); };
   const S = { w: 1, h: 1, scale: 1 }, regW = new Float32Array(7);
   const W = { T, env, renderer, scene, cam, land, pack, field, sky, water, mirror, falls, grass, flowers, air, puffs, terr, isles, model, place, edgeOf, S, U, LAY, M, THREE, regions: (x, z) => land.reg(x, z, regW) };
   if (onBuild) { await step(.86, "Building villages"); await onBuild(W); }
   let post = null; if (T.post) post = makePost(T, renderer, sky);
-  /* shader programs: ask for all of them at once, so the browser can prepare them side by side while the loading bar keeps moving */
-  renderer.debug.checkShaderErrors = !!dev; {
-    const t0 = performance.now(), bag = mats => { const s = new THREE.Scene(); for (const m of mats) s.add(new THREE.InstancedMesh(new THREE.BufferGeometry(), m, 1)); return s; }, screen = post ? post.hdr : null;
-    const jobs = [[scene, null, screen], [bag(Object.values(field.deps)), scene, dummy], ...(post ? [[post.warm(false), null, screen], [post.warm(true), null, null]] : [[bag([field.mats.leaf, field.mats.bark]), scene, dummy]])];
-    for (const k in field.deps) field.deps[k].side = field.mats[k].shadowSide ?? { 0: THREE.BackSide, 1: THREE.FrontSide, 2: THREE.DoubleSide }[field.mats[k].side];
-    const wait = jobs.map(([s, lights, rt], i) => { const fog = scene.fog; if (i === 1) scene.fog = null; renderer.setRenderTarget(rt); const p = renderer.compileAsync(s, cam, lights).catch(e => console.warn(e)); renderer.setRenderTarget(null); scene.fog = fog; return p; }); let run = true; const all = Promise.all(wait).then(() => { run = false; });
-    while (run && performance.now() - t0 < 60000) { await step(.88 + .06 * (1 - Math.exp(-(performance.now() - t0) / 6000)), "Mixing the colours"); await Promise.race([all, new Promise(r => setTimeout(r, 120))]); }
+  /* shader programs: ask for all of them at once, so the browser can prepare them side by side while the loading bar keeps moving.
+     Runs twice: before the tree portraits are taken, and again when the characters are in, so the first frame has nothing left to build. */
+  renderer.debug.checkShaderErrors = !!dev; const screen = post ? post.hdr : null, SIDE = { 0: THREE.BackSide, 1: THREE.FrontSide, 2: THREE.DoubleSide };
+  const bag = mats => { const s = new THREE.Scene(); for (const m of mats) s.add(new THREE.InstancedMesh(new THREE.BufferGeometry(), m, 1)); return s; };
+  const shadowBag = () => { // one stand-in for every kind of shadow in the scene
+    const s = new THREE.Scene(), seen = new Set(), geo = new THREE.BufferGeometry(); scene.traverse(o => {
+      if (!o.isMesh || !o.castShadow || !o.material || Array.isArray(o.material) || !o.layers.isEnabled(LAY.shadow)) return; const d = o.customDepthMaterial, side = o.material.shadowSide ?? SIDE[o.material.side], k = [d?.uuid, side, o.isSkinnedMesh, o.isInstancedMesh, !!o.instanceColor].join(); if (seen.has(k)) return; seen.add(k);
+      const m = d || new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), q = o.isSkinnedMesh ? new THREE.SkinnedMesh(geo, m) : o.isInstancedMesh ? new THREE.InstancedMesh(geo, m, 1) : new THREE.Mesh(geo, m); m.side = side; if (o.instanceColor) q.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3), 3); s.add(q);
+    }); return s;
+  };
+  async function prepare(p0 = .985, p1 = .999, text = "Opening the gate", more = []) {
+    const t0 = performance.now(), jobs = [[scene, null, screen], [shadowBag(), scene, dummy, true], ...more]; let run = true;
+    const all = Promise.all(jobs.map(([s, lights, rt, noFog]) => { const fog = scene.fog; if (noFog) scene.fog = null; renderer.setRenderTarget(rt); const p = renderer.compileAsync(s, cam, lights).catch(e => console.warn(e)); renderer.setRenderTarget(null); scene.fog = fog; return p; })).then(() => { run = false; });
+    while (run && performance.now() - t0 < 60000) { await step(p0 + (p1 - p0) * (1 - Math.exp(-(performance.now() - t0) / 6000)), text); await Promise.race([all, new Promise(r => setTimeout(r, 120))]); }
   }
+  for (const k in field.deps) field.deps[k].side = field.mats[k].shadowSide ?? SIDE[field.mats[k].side];
+  await prepare(.88, .94, "Mixing the colours", [[bag(Object.values(field.deps)), scene, dummy, true], ...(post ? [[post.warm(false), null, screen], [post.warm(true), null, null]] : [[bag([field.mats.leaf, field.mats.bark]), scene, dummy]])]);
   await step(.95, "Taking tree portraits"); field.update(cam, shC, T.shadowR, true); sky.follow(new THREE.Vector3()); shadows(); field.shoot();
 
   const eye = new THREE.Vector3(), tmp = new THREE.Vector3();
@@ -76,5 +88,5 @@ export async function createWorld({ host, tier, seed, items, pads, base, onStep,
     if (post) { renderer.setRenderTarget(post.hdr); renderer.clear(); renderer.render(scene, cam); post.render(cam, (.8 + sky.mood.forest * .5 + sky.mood.glow * .8) * (sky.st?.haze || sky.haze)); } else { renderer.toneMappingExposure = sky.expo; renderer.setRenderTarget(null); renderer.render(scene, cam); }
   }
   await step(.98, "Opening the gate"); resize();
-  return Object.assign(W, { resize, render, post, shadows, info: () => { const i = renderer.info.render, r = { calls: i.calls, tris: i.triangles, programs: renderer.info.programs.length }; renderer.info.reset(); return r; } });
+  return Object.assign(W, { resize, render, post, shadows, prepare, info: () => { const i = renderer.info.render, r = { calls: i.calls, tris: i.triangles, programs: renderer.info.programs.length }; renderer.info.reset(); return r; } });
 }

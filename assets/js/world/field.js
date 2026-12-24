@@ -2,7 +2,7 @@
    photographed from eight sides when the world loaded. All swaps are dithered so nothing pops. */
 import { THREE, U, solidMat, leafMat, leafDepth, solidDepth, clamp, sstep, TAU } from "./core.js";
 
-export const LAY = { main: 0, mirror: 1, shadow: 5, shot: 7 };
+export const LAY = { main: 0, mirror: 1, shadow: 5, sun: 6, shot: 7 };
 const V = new THREE.Vector3(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), M4 = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0), QN = new THREE.Quaternion();
 
 /* how each kind behaves: draw distance, shadow distance, mirror, wind */

@@ -39,6 +39,7 @@ function pickTier(g) { // the name decides for well-known chips, the test for ev
   if (/Radeon(\(TM\))? (\d{3}M|Graphics|Vega|R\d)|Iris|Intel/i.test(n)) return m < 30 ? "medium" : "low"; return m < 1.4 ? "high" : m < 45 ? "medium" : "low";      // chips built into laptops run Medium smoothly
 }
 const LOW = tier === "low";
+if (!LOW) document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "fetch", crossOrigin: "anonymous", href: "assets/world/tex_normal.webp" }));      // the other files are preloaded by world.html
 
 /* a device that cannot handle a level gets the next lighter one, at most three times per visit */
 function stepDown(why) { let n = 9; try { n = +(sessionStorage.getItem("jw.down") || 0); sessionStorage.setItem("jw.down", n + 1); } catch (e) { } if (n >= 3 || forced || !LOWER[tier]) return false; console.warn("world: lighter graphics after", why); store("jack.world.tier", LOWER[tier]); location.reload(); return true; }
@@ -49,8 +50,8 @@ const items = [...C.projects.map(p => ({ kind: "project", p, title: p.title, sub
 const PADS = [{ id: "stall", r: 4.5, near: 24 }, { id: "dance", r: 5, reg: 0 }, { id: "yoga", r: 5.5, reg: 1 }, { id: "selfie", r: 4.5, reg: 2 }, { id: "argue", r: 5.5, reg: 3 }, { id: "cricket", r: 9, reg: 4 }, { id: "chai", r: 4.5, reg: 5 }, { id: "band", r: 5, reg: 6 }];
 try {
   if (!document.createElement("canvas").getContext("webgl2")) throw new Error("no webgl2");
-  await Promise.allSettled([document.fonts?.load("40px 'Dela Gothic One'"), document.fonts?.load("700 20px 'Zen Kaku Gothic New'")]);
-  E = await createWorld({ host: $("#game"), tier, seed, items, pads: PADS, base: "assets/world/", fov: touch ? 58 : 52, dev: DEV, onStep: (p, t) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; loadTxt.textContent = t; }, onBuild: async w => { PL = buildPlaces(w, C, WD, G); cast = makeCast(w.T, w.pack, w); } });
+  const fonts = Promise.race([Promise.allSettled([document.fonts?.load("40px 'Dela Gothic One'"), document.fonts?.load("700 20px 'Zen Kaku Gothic New'")]), new Promise(r => setTimeout(r, 6000))]);      // for the painted signs; a slow font server must not hold up the world
+  E = await createWorld({ host: $("#game"), tier, seed, items, pads: PADS, base: "assets/world/", fov: touch ? 58 : 52, dev: DEV, onStep: (p, t) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; loadTxt.textContent = t; }, onBuild: async w => { await fonts; PL = buildPlaces(w, C, WD, G); cast = makeCast(w.T, w.pack, w); } });
 } catch (e) { console.error(e); if (e.message !== "no webgl2" && stepDown("load")) await new Promise(() => { }); $load.innerHTML = `<div class="loadbox"><b>This device can't draw the 3D world</b><p>It needs WebGL 2 (any recent Chrome, Edge, Firefox or Safari). Everything about me is in the portfolio too.</p><a class="btn primary" href="portfolio.html">Open the portfolio</a></div>`; throw e; }
 const { scene, cam, land, renderer, sky, T } = E, { zones, segs, onRoad } = land, h = land.h, AU = makeSound(A);
 const home = zones[0], projZones = zones.filter(z => z.kind === "project"), placeZones = zones.filter(z => ["skills", "hobbies", "journey"].includes(z.kind)), vistas = zones.filter(z => z.kind === "vista"), pitch = zones.find(z => z.kind === "pitch"), stall = PL.stall;
@@ -548,6 +549,7 @@ function measure(dt) {
   } else if (ms > 38 && (S0.scale <= .62 || perf.lock)) { if (++perf.slow >= 2 && LOWER[tier] && !forced && (!SET.gfx || SET.gfx === "auto")) { if (!started && stepDown("slow frames")) return; store("jack.world.tier", LOWER[tier]); if (perf.slow === 2) toast("🐢 Running slow? Next visit will use lighter graphics, or pick a level in Settings."); } } else if (ms < 17.6 && S0.scale < 1 && ++perf.good > 5) { perf.from = 0; perf.nogain = 0; perf.good = 0; S0.scale = Math.min(1, S0.scale * 1.1); E.resize(); perf.wait = 12; }
 } perf.good = perf.nogain = perf.from = 0;
 
+await E.prepare?.();      // shaders of the characters and animals, side by side, so the first frame is quick
 addEventListener("resize", () => E.resize());
 document.addEventListener("visibilitychange", () => { if (document.hidden) { clearInput(); cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = performance.now(); perf.wait = 20; raf = requestAnimationFrame(tick); } });
 renderQuests(); drawMini(); if (!TIERS_OK(forced) && gpu && !store("jack.world.tier")) store("jack.world.tier", tier);

@@ -48,7 +48,7 @@ body{background:#bfe4f2;-webkit-user-select:none;user-select:none;touch-action:n
 .dialog.show{display:block;animation:pop .25s cubic-bezier(.3,1.5,.5,1)}
 .who{font:700 12px var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.1em}
 .dialog p{font-size:17px;line-height:1.5;margin:4px 0 8px;min-height:3em}
-.dialog .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px}
+.dialog .foot{padding:0;margin:0;border:0;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px}
 .dialog .next{font:12px var(--mono);color:var(--muted)}
 .overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(14,11,18,.78);padding:16px}
 .overlay[hidden]{display:none}
@@ -74,12 +74,14 @@ kbd{font:600 12px var(--mono);background:var(--card2);border:1px solid var(--lin
 body:not(.playing) .quests,body:not(.playing) .tr canvas,body:not(.playing) .prompt{visibility:hidden}
 #fade{position:fixed;inset:0;background:#fff6ee;opacity:0;pointer-events:none;transition:opacity .28s;z-index:15}#fade.on{opacity:1}
 #mini{cursor:pointer}
-#map{padding:10px;border:3px solid #1a1218;border-radius:20px;background:#fffaf0;color:#1a1218;max-width:none;max-height:none;overflow:visible}#map::backdrop{background:rgba(20,14,24,.6)}#map .dlg-close{position:absolute;float:none;margin:0;top:-16px;right:-16px;z-index:6;color:#fffaf0}
-.mapbox{position:relative;width:min(calc(100vw - 40px),calc(100dvh - 90px),860px);aspect-ratio:1}.mapbox canvas{width:100%;height:100%;display:block;border-radius:12px;border:2px solid #1a1218}
+#map{width:max-content;padding:10px;border:3px solid #1a1218;border-radius:20px;background:#fffaf0;color:#1a1218;max-width:none;max-height:none;overflow:visible}#map::backdrop{background:rgba(20,14,24,.6)}#map .dlg-close{position:absolute;float:none;margin:0;top:-16px;right:-16px;z-index:6;color:#fffaf0}
+.mapbox{position:relative;margin:0 auto;width:min(calc(100vw - 40px),calc(100dvh - 90px),860px);aspect-ratio:1}.mapbox canvas{width:100%;height:100%;display:block;border-radius:12px;border:2px solid #1a1218}
 .maphint{margin:8px 0 0;text-align:center;font:700 14px var(--fb,system-ui);color:#1a1218}
 .mdot{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2.5px solid #1a1218;background:var(--c);display:grid;place-items:center;font-size:17px;padding:0;cursor:pointer;transition:transform .12s}.mdot.vista{width:28px;height:28px;background:#fffaf0;font-size:15px}.mdot.seen{box-shadow:0 0 0 3px #fff}
 .mdot i{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:800 11.5px/1.15 var(--fb,system-ui);font-style:normal;white-space:nowrap;background:#fffaf0;border:1.5px solid #1a1218;border-radius:6px;padding:1px 6px;pointer-events:none;color:#1a1218}.mdot:hover,.mdot:focus-visible{transform:translate(-50%,-50%) scale(1.22);z-index:3}
-@media(max-width:760px){.mdot{width:26px;height:26px;font-size:13px}.mdot.vista{width:22px;height:22px;font-size:12px}.mdot i{display:none}.mdot:focus i,.mdot:hover i{display:block}}
+@media(max-width:760px){.mdot{width:26px;height:26px;font-size:13px}.mdot.vista{width:22px;height:22px;font-size:12px}.mdot i{display:none}}
+@media(max-height:560px){.mdot{width:26px;height:26px;font-size:13px}.mdot.vista{width:22px;height:22px;font-size:12px}.mdot i{display:none}}
+.mdot.sel{z-index:5;transform:translate(-50%,-50%) scale(1.35);box-shadow:0 0 0 3px #fff,0 0 0 6px #d43c55}.mdot.sel i{display:block}
 .myou{position:absolute;width:0;height:0;border:9px solid transparent;border-bottom:20px solid #d43c55;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff);pointer-events:none;z-index:4;margin-top:-6px}
 .touch{display:none}
 .is-touch .touch{display:block}
@@ -97,7 +99,8 @@ body:not(.playing) .quests,body:not(.playing) .tr canvas,body:not(.playing) .pro
 .mpbub::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
 .mpbub.show{opacity:1}
 .mpnote{margin:6px 0 0}.mpnote a{color:var(--gold)}
-@media(max-width:600px){.online{top:auto;bottom:118px;font-size:11.5px}}
+@media(max-width:600px){.online{top:auto;bottom:118px;font-size:11.5px}.quests{width:min(280px,calc(100vw - 24px))}.qbtn{gap:7px;padding:8px 11px;font-size:13px}.qw{display:none}.tr .row{gap:6px}.tr .icon-btn{width:38px;height:38px}#mini{width:112px;height:112px}.region{top:24vh}#map .dlg-close{right:0;top:-20px}}
+@media(max-height:480px){.panel{padding:12px 22px}.panel h1{font-size:30px;margin:2px 0 6px}.panel h1 br{display:none}#introtxt{font-size:14px;line-height:1.4;margin:6px 0}.panel .touch{font-size:12.5px;line-height:1.4;margin:6px 0 10px!important}.mpnote{margin:2px 0}.dialog{padding:9px 16px 8px}.dialog p{font-size:15px;line-height:1.4;min-height:2.8em;margin:2px 0 3px}.dialog .foot{min-height:24px}#mini{width:104px;height:104px}.is-touch .emo{bottom:112px}.region{top:12vh}.region .ri{font-size:24px}.region b{font-size:32px}.prompt{bottom:20px}}
 @media(max-width:600px){#mini{width:104px;height:104px}.quests{font-size:12.5px;padding:8px 11px}.dialog p{font-size:15.5px}}
 </style>
 </head>
@@ -105,7 +108,7 @@ body:not(.playing) .quests,body:not(.playing) .tr canvas,body:not(.playing) .pro
 <div id="loading"><div class="loadbox"><b>Growing your world</b><div class="loadtrack"><i id="loadbar"></i></div><span id="loadtxt">Waking up…</span></div></div>
 <div id="game"></div>
 
-<div class="hud quests"><button class="qbtn" id="qbtn" aria-expanded="false" aria-controls="qbody">🎯 Missions <span id="qsum">0/4</span> · 🪙 <span id="tok">0</span> <span class="car">▾</span></button><div id="boost" class="boost" hidden>☕ Coffee boost!</div><div class="qbody" id="qbody" hidden><div class="qmeta">⏱ <span id="timer">0:00</span></div><ul id="qlist"></ul></div></div>
+<div class="hud quests"><button class="qbtn" id="qbtn" aria-expanded="false" aria-controls="qbody">🎯 <span class="qw">Missions</span> <span id="qsum">0/4</span> · 🪙 <span id="tok">0</span> <span class="car">▾</span></button><div id="boost" class="boost" hidden>☕ Coffee boost!</div><div class="qbody" id="qbody" hidden><div class="qmeta">⏱ <span id="timer">0:00</span></div><ul id="qlist"></ul></div></div>
 <div class="hud tr">
   <div class="row"><a class="icon-btn" href="./" aria-label="Back to home">⌂</a><button class="icon-btn" id="todbtn" aria-label="Change the time of day" title="Time of day (T)">☀️</button><button class="icon-btn" id="share" aria-label="Copy link to this world">🔗</button><button class="icon-btn" id="gear" aria-label="Open settings">⚙</button></div>
   <canvas id="mini" width="280" height="280" role="button" aria-label="Open the world map" title="Open the map (M)"></canvas>

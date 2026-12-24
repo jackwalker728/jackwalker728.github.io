@@ -212,13 +212,16 @@ const FRAG_PARS = `
 precision highp sampler2DArray; uniform float uNight; uniform sampler2D uRegB; uniform sampler2D uHgt;
 vec3 lampLight(vec3 p, vec3 alb){ if (uNight < .03) return vec3(0.); vec2 q = p.xz + 321.; float l = textureLod(uRegB, q / 642., 0.).a, g = textureLod(uHgt, (p.xz + 320.5) / 641., 0.).r; return alb * vec3(1., .6, .26) * l * uNight * 1.15 * exp(-max(p.y - max(g, 0.) - 2.5, 0.) * .3); }
 varying vec4 vTint; varying vec4 vMatl; varying vec3 vWP; varying vec3 vWN; varying vec4 vInst; varying vec4 vTop; varying vec2 vTUv;
-uniform sampler2DArray uTexC; uniform sampler2DArray uTexN; uniform sampler2D uNoise; uniform sampler2D uAtlas; uniform float uCapture; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uEye;
+uniform sampler2DArray uTexC; uniform sampler2DArray uTexN; uniform sampler2D uNoise; uniform sampler2D uAtlas; uniform float uCapture; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uEye; uniform vec4 uPlayer;
 ${NOISE_GLSL}
 void lodFade(float f, vec2 fc){ if (f < .999) { float d = ign(fc); if (f >= 0. ? d >= f : d < 1. + f) discard; } }
 vec3 bumpN(vec3 N, vec2 xy, vec3 p, vec2 uv){ vec3 q0 = dFdx(p), q1 = dFdy(p); vec2 a = dFdx(uv), b = dFdy(uv); vec3 u = cross(q1, N), v = cross(N, q0), T = u * a.x + v * b.x, B = u * a.y + v * b.y; float d = max(dot(T, T), dot(B, B)); float s = d == 0. ? 0. : inversesqrt(d); return normalize(T * s * xy.x + B * s * xy.y + N); }`;
 
 const SOLID_MAP = `
   lodFade(vInst.a, gl_FragCoord.xy);
+  #ifdef SEE
+    if (uCapture < .5 && vViewPosition.z < -uEye.z - 1.2 && vWP.y > uPlayer.y + .7) { vec2 sp = vViewPosition.xy / vViewPosition.z + uEye.xy / uEye.z; if (ign(gl_FragCoord.xy + 3.7) > smoothstep(.7, 2.6, length(vViewPosition)) * mix(.1, 1., smoothstep(.12, .28, length(sp)))) discard; }      // trunks, posts and walls fade when they would hide the player; floors never do
+  #endif
   float Lr = floor(vMatl.x * 255. + .5), virt = step(29.5, Lr), Ls = Lr * (1. - virt); vec3 Nw = normalize(vWN), alb, nt; float rgh, mtl = 0., aoV = clamp(vTint.a, 0., 1.); vec3 emi = vec3(0.);
   vec3 tintL = pow(clamp(vTint.rgb, 0., 1.), vec3(2.2));
   #ifdef TRIPLANAR
@@ -261,7 +264,7 @@ export const ENVM = [];      // materials that mirror the sky; the night dims th
 export function solidMat(T, opt = {}) {
   const std = T.name !== "low", m = std ? new THREE.MeshStandardMaterial({ color: "#fff", roughness: 1, metalness: 1, envMap: opt.env || null, envMapIntensity: .9 }) : new THREE.MeshLambertMaterial({ color: "#fff" });
   if (opt.side) m.side = opt.side; if (std && opt.env) ENVM.push(m);
-  const D = { WIND_AMP: (opt.wind || 0).toFixed(3) }; if (opt.wind) D.WIND = true; if (opt.tri) { D.TRIPLANAR = true; D.TRI_SCALE = (opt.scale || .2).toFixed(4); } if (opt.move) D.MOVE = opt.move;
+  const D = { WIND_AMP: (opt.wind || 0).toFixed(3) }; if (opt.wind) D.WIND = true; if (opt.tri) { D.TRIPLANAR = true; D.TRI_SCALE = (opt.scale || .2).toFixed(4); } if (opt.move) D.MOVE = opt.move; if (opt.see) D.SEE = true;
   m.onBeforeCompile = sh => {
     share(sh, opt.uniforms); const d = defs(D);
     sh.vertexShader = d + sh.vertexShader.replace("#include <common>", "#include <common>\n" + VERT_PARS).replace("#include <begin_vertex>", vertBody("solid"));

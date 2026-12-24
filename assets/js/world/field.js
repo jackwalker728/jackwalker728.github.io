@@ -11,7 +11,7 @@ const NOSH = /^(clover1|grassA|pebble|lotus1|shroom|fl_|fern2|reed1|wheat)/;
 
 export function makeField(T, pack, land, ctx) {
   const { scene, renderer } = ctx, mats = {
-    bark: solidMat(T, { wind: .55 }), solid: solidMat(T, { env: ctx.env }), rock: solidMat(T, { tri: 1 }), leaf: leafMat(T, { see: true }), plant: leafMat(T, { wind: .3, push: true, flutter: .02 }), sway: solidMat(T, { wind: .18 })
+    bark: solidMat(T, { wind: .55, see: true }), solid: solidMat(T, { env: ctx.env, see: true }), rock: solidMat(T, { tri: 1, see: true }), leaf: leafMat(T, { see: true }), plant: leafMat(T, { wind: .3, push: true, flutter: .02 }), sway: solidMat(T, { wind: .18, see: true })
   }, deps = { leaf: leafDepth(), bark: solidDepth({ wind: .55 }), solid: solidDepth(), plant: leafDepth({ wind: .3, flutter: .02 }), sway: solidDepth({ wind: .18 }) };
   const types = [], group = new THREE.Group(); scene.add(group); group.matrixAutoUpdate = false;
 

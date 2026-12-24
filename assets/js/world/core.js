@@ -247,7 +247,7 @@ const SOLID_MAP = `
   diffuseColor.rgb = alb;`;
 
 const TAIL = `
-  if (uCapture > .5) { gl_FragColor = uCapture > 1.5 ? vec4(normalize(CAPN) * .5 + .5, 1.) : vec4(diffuseColor.rgb * CAPAO, 1.); return; }`;
+  if (uCapture > .5) { gl_FragColor = uCapture > 1.5 ? vec4(normalize(CAPN) * .5 + .5, 1.) : vec4(sqrt(max(diffuseColor.rgb * CAPAO, 0.)), 1.); return; }`;
 
 const share = (sh, extra) => { for (const k in U) sh.uniforms[k] = U[k]; if (extra) Object.assign(sh.uniforms, extra); };
 const defs = o => Object.entries(o).map(([k, v]) => `#define ${k} ${v === true ? "" : v}`).join("\n") + "\n";

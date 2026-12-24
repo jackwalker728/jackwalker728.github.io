@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1224">
+<link rel="stylesheet" href="assets/css/style.css?v=1225">
 <style>
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{background:#bfe4f2;-webkit-user-select:none;user-select:none;touch-action:none}
@@ -76,7 +76,7 @@ kbd{font:600 12px var(--mono);background:var(--ink);color:#fffdf6;border-radius:
 body:not(.playing) .quests,body:not(.playing) .tr canvas,body:not(.playing) .prompt{visibility:hidden}
 #fade{position:fixed;inset:0;background:#fff6ee;opacity:0;pointer-events:none;transition:opacity .28s;z-index:15}#fade.on{opacity:1}
 #mini{cursor:pointer}
-#map{width:max-content;padding:10px;border:3px solid #1a1218;border-radius:20px;background:#fffaf0;color:#1a1218;max-width:none;max-height:none;overflow:visible}#map::backdrop{background:rgba(20,14,24,.6)}#map .dlg-close{position:absolute;float:none;margin:0;top:-16px;right:-16px;z-index:6;color:#fffaf0}
+#map{width:max-content;padding:10px;border:3px solid #1a1218;border-radius:20px;background:#fffaf0;color:#1a1218;max-width:none;max-height:none;overflow:visible}#map::backdrop{background:rgba(20,14,24,.6)}#map .dlg-close{position:absolute;float:none;margin:0;top:-16px;right:-16px;z-index:6;color:var(--ink);background:var(--card)}
 .mapbox{position:relative;margin:0 auto;width:min(calc(100vw - 40px),calc(100dvh - 90px),860px);aspect-ratio:1}.mapbox canvas{width:100%;height:100%;display:block;border-radius:12px;border:2px solid #1a1218}
 .maphint{margin:8px 0 0;text-align:center;font:700 14px var(--fb,system-ui);color:#1a1218}
 .mdot{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2.5px solid #1a1218;background:var(--c);display:grid;place-items:center;font-size:17px;padding:0;cursor:pointer;transition:transform .12s}.mdot.vista{width:28px;height:28px;background:#fffaf0;font-size:15px}.mdot.seen{box-shadow:0 0 0 3px #fff}
@@ -137,8 +137,8 @@ body:not(.playing) .quests,body:not(.playing) .tr canvas,body:not(.playing) .pro
 <div class="overlay" id="end" hidden><div class="panel" id="endpanel"></div></div>
 <dialog id="card" aria-labelledby="card-title"><button class="dlg-close" id="card-x" aria-label="Close">✕</button><div id="card-in"></div></dialog>
 
-<script src="data/content.js?v=1224"></script>
-<script src="assets/js/common.js?v=1224"></script>
-<script type="module" src="assets/js/world.js?v=1224"></script>
+<script src="data/content.js?v=1225"></script>
+<script src="assets/js/common.js?v=1225"></script>
+<script type="module" src="assets/js/world.js?v=1225"></script>
 </body>
 </html>

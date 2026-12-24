@@ -54,7 +54,8 @@ html.no-motion{scroll-behavior:auto}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--velvet);border:2px solid var(--ink);flex:none;animation:blinkdot 1.6s steps(2) infinite}
 @keyframes blinkdot{50%{background:var(--card)}}
 .kana{display:block;font:400 clamp(13px,1.4vw,16px)/1 var(--fd);letter-spacing:.32em;color:var(--velvet);margin:18px 0 -4px}
-.big{font:400 clamp(44px,7.4vw,96px)/.98 var(--fd);letter-spacing:-.01em;margin:10px 0 18px;color:var(--ink)}
+.big{font:400 clamp(40px,5.9vw,78px)/1.02 var(--fd);letter-spacing:-.01em;margin:10px 0 18px;color:var(--ink)}
+.big .nw{white-space:nowrap}
 .big em{font-style:normal;color:var(--card);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--velvet);display:inline-block;transform:rotate(-2deg)}
 .tagline{color:var(--soft);font-size:clamp(16px,1.6vw,19px);max-width:34em;font-weight:500}
 .doors{display:grid;gap:16px;margin-top:30px}

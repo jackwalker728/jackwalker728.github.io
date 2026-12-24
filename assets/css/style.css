@@ -1,5 +1,5 @@
 /* Manga / screentone theme — ink on paper, halftone dots, panel borders, speed lines.
-   Same class names as before, so every page picks it up. The world page keeps its own dark HUD (body.world-page). */
+   Same class names as before, so every page picks it up. */
 :root{
   --paper:#f3ede1;--paper2:#e9e1cf;--ink:#141113;--ink2:#2c2729;
   --bg:var(--paper);--bg2:#faf6ec;--card:#fffdf6;--card2:#f6efdf;--line:var(--ink);
@@ -277,10 +277,7 @@ dialog .cover{aspect-ratio:21/9}
 @media(max-width:560px){.chat{right:0;bottom:0;width:100vw;height:85vh;height:85dvh;border-width:4px 0 0}.chat-fab-t{display:none}.chat-fab{padding:5px}}
 
 /* the open world keeps its own dark, see-through HUD */
-body.world-page{--bg:#0e0b12;--bg2:#15111b;--card:#1b1623;--card2:#231d2d;--line:#2e2639;--text:#f5f0e8;--muted:#a99fb4;--soft:#d6cede;--ink:#0e0b12;--paper:#15111b;--shadow:4px 4px 0 rgba(0,0,0,.45);--shadow-lg:6px 6px 0 rgba(0,0,0,.45)}
 body.world-page::before{display:none}
-body.world-page .btn,body.world-page .chip,body.world-page .icon-btn{border-color:#f5f0e8}
-body.world-page dialog{border-color:#f5f0e8}
 body.world-page .toast{background:#f5f0e8;color:#141113;border-color:#141113;box-shadow:4px 4px 0 var(--velvet)}
 
 .gfxsel{font:700 14px var(--fb,system-ui);color:inherit;background:var(--card,#fff);border:2px solid var(--line,#1a1218);border-radius:10px;padding:6px 10px}.gfxsel option{color:#1a1218;background:#fff}

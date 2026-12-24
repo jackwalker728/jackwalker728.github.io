@@ -216,7 +216,7 @@ const pitchLocal = (x, z) => { const c = Math.cos(pitch.yaw), s = Math.sin(pitch
 /* ---------- the player ---------- */
 const look = randomLook(W), player = new THREE.Group(); scene.add(player); const { g: jg, P: JP } = buildJack(W, look), JS = .58; cast.bakeJack(jg, JP); jg.scale.setScalar(JS); jg.position.y = 3.1 * JS; player.add(jg);
 const spawn = PL.loc(home, 0, 11), me = { x: spawn.x, z: spawn.z, y: groundAt(spawn.x, spawn.z), vy: 0, prevG: 0, gr: true };
-let camYaw = home.yaw, camPitch = .3, camT = -9, camK = 1; const camFocus = new THREE.Vector3(me.x, me.y + 1.75, me.z), camPos = new THREE.Vector3();
+let camYaw = home.yaw, camPitch = .3, camT = -9, camK = 1; const camFocus = new THREE.Vector3(me.x, me.y + 1.75, me.z), camPos = new THREE.Vector3(), aim = new THREE.Vector3(home.x, home.y + 6.2, home.z);
 let vx = 0, vz = 0, yaw = home.yaw, phase = 0, lastStep = 0, edgeT = 0, zoom = 1, driving = null, buffT = 0, airStart = 0, relax = null, lift = null, tod = +(url.searchParams.get("hour") || 8.4), started = false, t0 = 0, elapsed = 0, intro = 1, crashCool = 0, splashT = 0;
 player.position.set(me.x, me.y, me.z);
 
@@ -525,14 +525,14 @@ function clearView(p, y, a) { for (let i = 1; i <= 6; i++) { const d = i * 1.55,
 function camera(dt, mover, mag) {
   const v = driving, spd = Math.abs(mover.speed || 0), kz = Math.min(1, spd / 26);
   if (!started && intro > 0) { // slow flight around HQ behind the title
-    const a = home.yaw + .5 + Math.sin(clock * .06) * .75, d = 27 + Math.sin(clock * .11) * 4, x = home.x + Math.sin(a) * d, z = home.z + Math.cos(a) * d; camPos.set(x, Math.max(home.y + 6.5 + Math.sin(clock * .09) * 2.2, h(x, z) + 1.6), z); cam.position.copy(camPos); cam.lookAt(home.x, home.y + 6.2, home.z); return;
+    const a = home.yaw + .5 + Math.sin(clock * .06) * .75, d = 27 + Math.sin(clock * .11) * 4, x = home.x + Math.sin(a) * d, z = home.z + Math.cos(a) * d; camPos.set(x, Math.max(home.y + 6.5 + Math.sin(clock * .09) * 2.2, h(x, z) + 1.6), z); cam.position.copy(camPos); const sh = innerWidth > 900 ? 7 : 0; aim.set(home.x - Math.cos(a) * sh, home.y + 6.2, home.z + Math.sin(a) * sh); cam.lookAt(aim); return;      // on wide screens the title sits on the left, so HQ moves to the right
   }
   const manual = clock - camT < (v ? 1.2 : 2.2), sp2 = Math.hypot(vx, vz), away = sp2 > .5 ? Math.max(0, -(vx * Math.sin(camYaw) + vz * Math.cos(camYaw)) / sp2) : 0;
   if (relax) { if (clock - relax.free > 3) { const want = relax.s.yaw + Math.PI + Math.sin(relax.t * .07) * .75; camYaw = lerpA(camYaw, want, 1 - Math.exp(-dt * .8)); camPitch += (.13 + Math.sin(relax.t * .05) * .06 - camPitch) * (1 - Math.exp(-dt * .7)); } }
   else { const follow = manual || !started || lift ? 0 : v ? 2.8 * Math.min(1, spd / 4) : 1.6 * away * away * Math.min(1, sp2 / 8.5); camYaw = lerpA(camYaw, (v ? v.yaw : yaw) + Math.PI, 1 - Math.exp(-dt * follow)); if (!manual) camPitch += ((lift ? .12 : v ? .24 : .27) - camPitch) * (1 - Math.exp(-dt * 1.2)); }
   const fy = (relax ? relax.s.y + 1.1 : me.y + (v ? 2 : 1.75)), la = v ? clamp(v.speed * .1, -1.5, 3.5) : 0, kf = 1 - Math.exp(-dt * (lift ? 5 : 10)), kv = 1 - Math.exp(-dt * (me.gr || v ? 9 : 14)); camFocus.x += (me.x + Math.sin(v ? v.yaw : yaw) * la - camFocus.x) * kf; camFocus.z += (me.z + Math.cos(v ? v.yaw : yaw) * la - camFocus.z) * kf; camFocus.y += (fy - camFocus.y) * kv;
   const dist = ((touch ? 10 : 8.6) + (v ? 3.5 + kz * 4 : 0) + (relax ? 1.6 : 0) + (lift || me.glide ? 6 : 0)) * zoom, cp = Math.cos(camPitch), ox = Math.sin(camYaw) * cp * dist, oy = Math.sin(camPitch) * dist, oz = Math.cos(camYaw) * cp * dist, clear = camClear(camFocus.x, camFocus.y + .4, camFocus.z, ox, oy, oz); camK += (clear - camK) * (1 - Math.exp(-dt * (clear < camK ? (camK - clear > .3 ? 14 : 6) : 1.8)));
-  const x = camFocus.x + ox * camK, z = camFocus.z + oz * camK, y = Math.max(camFocus.y + oy * camK, (camFocus.y < 34 ? Math.max(h(x, z), 0) : -99) + .55); if (intro > 0) { intro = Math.max(0, intro - dt / 2.2); const k = 1 - sstep(0, 1, intro); cam.position.set(lerp(camPos.x, x, k), lerp(camPos.y, y, k), lerp(camPos.z, z, k)); cam.lookAt(lerp(home.x, camFocus.x, k), lerp(home.y + 6.2, camFocus.y + 1.1, k), lerp(home.z, camFocus.z, k)); } else { cam.position.set(x, y, z); cam.lookAt(camFocus.x, camFocus.y + (v ? 1.3 : relax ? .9 : 1.1), camFocus.z); }
+  const x = camFocus.x + ox * camK, z = camFocus.z + oz * camK, y = Math.max(camFocus.y + oy * camK, (camFocus.y < 34 ? Math.max(h(x, z), 0) : -99) + .55); if (intro > 0) { intro = Math.max(0, intro - dt / 2.2); const k = 1 - sstep(0, 1, intro); cam.position.set(lerp(camPos.x, x, k), lerp(camPos.y, y, k), lerp(camPos.z, z, k)); cam.lookAt(lerp(aim.x, camFocus.x, k), lerp(aim.y, camFocus.y + 1.1, k), lerp(aim.z, camFocus.z, k)); } else { cam.position.set(x, y, z); cam.lookAt(camFocus.x, camFocus.y + (v ? 1.3 : relax ? .9 : 1.1), camFocus.z); }
   const fov = (touch ? 58 : 52) + kz * 9 - (relax ? 5 : 0); if (Math.abs(cam.fov - fov) > .05) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 3); cam.updateProjectionMatrix(); }
 }
 

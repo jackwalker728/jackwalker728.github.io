@@ -10,7 +10,9 @@ import { buildPlaces, tex, rrect } from "./world/places.js";
 import { makeSound } from "./world/sound.js";
 
 const { C, A, S: SET, $, esc, pick, toast } = window.Jack, WD = C.world || {}, P = C.profile, W = C.wardrobe;
-const touch = matchMedia("(pointer: coarse)").matches; if (touch) document.body.classList.add("is-touch");
+/* phones get on-screen controls; laptops with a touch screen switch to whatever you used last */
+const UA = navigator.userAgent, PC = /Windows NT|X11; (Linux|CrOS)/.test(UA) && !/Android|Mobile/.test(UA) || /Macintosh/.test(UA) && (navigator.maxTouchPoints || 0) < 2; let touch = !PC && matchMedia("(pointer: coarse)").matches; const setTouch = v => { if (v === touch) return; touch = v; document.body.classList.toggle("is-touch", v); }; document.body.classList.toggle("is-touch", touch);
+if (PC) { addEventListener("pointerdown", e => setTouch(e.pointerType === "touch"), true); addEventListener("pointermove", e => { if (touch && e.pointerType === "mouse" && Math.hypot(e.movementX, e.movementY) > 3) setTouch(false); }, { passive: true }); addEventListener("keydown", () => setTouch(false), true); }
 const angDiff = (a, b) => ((a - b + Math.PI) % TAU + TAU) % TAU - Math.PI, lerpA = (a, b, t) => a + angDiff(b, a) * t, store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
 
 /* ---------- seed: visitors of the same day share a world; ?solo is private, ?seed= joins a specific one ---------- */
@@ -32,9 +34,9 @@ function TIERS_OK(t) { return ["high", "medium", "low"].includes(t) ? t : null; 
 if (!tier) { gpu = gpuTest(); tier = pickTier(gpu); }
 function pickTier(g) { // the name decides for well-known chips, the test for everything else (an idle graphics card can look slow for a moment)
   if (!g || g.ms === 999) return "low"; const n = g.name, m = g.ms, mem = navigator.deviceMemory || 8;
-  if (touch) return m < 14 && mem >= 6 && /Adreno\D{0,6}[78]\d\d|Immortalis|Mali-G(7[1-9]\d|9)|Xclipse|Apple/i.test(n) ? "medium" : "low";
-  if (/RTX|GTX (9[78]0|10[678]0|16\d0)|RX (5[67]00|[6-9]\d00)|Radeon (Pro|VII)|Apple M\d|Arc\W{0,5}[AB]\d/i.test(n)) return "high"; if (/UHD|HD Graphics|Basic|Mali|Adreno/i.test(n)) return m < 14 ? "medium" : "low";
-  return m < 5 ? "high" : m < 45 ? "medium" : "low";
+  if (!PC) return m < 14 && mem >= 6 && /Adreno\D{0,6}[78]\d\d|Immortalis|Mali-G(7[1-9]\d|9)|Xclipse|Apple/i.test(n) ? "medium" : "low";
+  if (/RTX|GTX (9[78]0|10[678]0|16\d0)|RX (5[67]00|[6-9]\d00)|Radeon (Pro|VII)|Apple M\d|Arc(\(TM\))? ?[AB]\d/i.test(n)) return "high"; if (/UHD|HD Graphics|Basic|Mali|Adreno/i.test(n)) return m < 14 ? "medium" : "low";
+  if (/Radeon(\(TM\))? (\d{3}M|Graphics|Vega|R\d)|Iris|Intel/i.test(n)) return m < 30 ? "medium" : "low"; return m < 1.4 ? "high" : m < 45 ? "medium" : "low";      // chips built into laptops run Medium smoothly
 }
 const LOW = tier === "low";
 

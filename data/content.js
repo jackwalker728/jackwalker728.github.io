@@ -126,12 +126,12 @@ window.CONTENT = {
   /* Open world ("Enter Jagadeesan's World"). Every visitor gets a different procedurally generated map. */
   world: {
     intro: [
-      "Welcome to my world! It's generated just for you — nobody else will ever walk this exact map.",
+      "Welcome to my world! Seven regions, one river, a few floating islands and a cow with right of way.",
       "Missions are top-left. Talk to every place, squash some bugs, and by the end you'll know me better than my compiler does."
     ],
     home: [
       "This is Singleton Games HQ. Population: one instance. Rent: also one instance.",
-      "My projects are scattered around — just follow the sandy paths. The map in the corner helps too."
+      "My projects are scattered across seven regions — just follow the cobbled roads. Tap the map in the corner to travel anywhere."
     ],
     quips: {
       "sector404": "Behold Sector404 — the only game where you're a slime with admin rights.",
@@ -168,6 +168,10 @@ window.CONTENT = {
       "Those golden tokens? Singleton tokens. Collect them. Don't ask what they buy.",
       "There's a pitch somewhere. Cars are allowed. Referees are not.",
       "Ramps on the roads are for jumping. The physics engine said yes.",
+      "There's a stone ring where the wind blows straight up. It leads to a garden in the sky.",
+      "Sit on the deck at Whispering Falls. Your standup meeting can wait.",
+      "Glow Hollow never really gets bright. The mushrooms prefer it that way.",
+      "If you look up at the right moment, you'll see the sky whale. Nobody planned it.",
       "I've walked this exact path 400 times. Please tell my dev I'm tired."
     ],
     signs: [
@@ -178,7 +182,7 @@ window.CONTENT = {
       "Bangalore traffic simulation: coming in a future update.",
       "Warning: cows have right of way. Always.",
       "Respawn point: not here. Drive carefully.",
-      "Fun fact: this whole world is under 1 MB of code."
+      "Fun fact: every tree, rock and roof here was modelled by code in Blender."
     ],
     coffee: ["Filter coffee acquired! Speed +40% for 20 seconds.", "Strong, sweet, frothy. You can now outrun a compile.", "Kaapi power! Your legs are now Unity's fixed timestep."],
     cow: ["Moo. (Translation: 'nice portfolio')", "The cow stares into your soul. Respect.", "Moo. The cow has right of way and it knows it."],
@@ -205,7 +209,7 @@ window.CONTENT = {
   lines: {
     greet: [
       "Hi! Yes, the hair is real. No, it doesn't have physics. Yet.",
-      "Welcome! Pick a door. Any door. Except 03 — that one's still compiling.",
+      "Welcome! Pick a door. Any door. Door 03 has waterfalls now.",
       "I'm Jagadeesan. I make games, and occasionally they make sense.",
       "Poke me. I dare you."
     ],

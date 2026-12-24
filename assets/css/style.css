@@ -1,5 +1,5 @@
 /* Manga / screentone theme — ink on paper, halftone dots, panel borders, speed lines.
-   Same class names as before, so every page picks it up. The world page keeps its own dark HUD (body.world-page). */
+   Same class names as before, so every page picks it up. */
 :root{
   --paper:#f3ede1;--paper2:#e9e1cf;--ink:#141113;--ink2:#2c2729;
   --bg:var(--paper);--bg2:#faf6ec;--card:#fffdf6;--card2:#f6efdf;--line:var(--ink);
@@ -70,6 +70,15 @@ html.no-motion{scroll-behavior:auto}
 .door-world::before{content:"";position:absolute;inset:0;background-image:var(--dots);background-size:7px 7px;opacity:.28;pointer-events:none;
   -webkit-mask-image:linear-gradient(100deg,transparent 30%,#000);mask-image:linear-gradient(100deg,transparent 30%,#000)}
 .door-world>*{position:relative}
+/* door 03 is a manga panel with the real world inside */
+.door-world:has(.view){min-height:148px;grid-template-columns:auto minmax(0,1fr) 46%}
+.door-world .view{position:absolute;inset:0 0 0 48%;background:var(--ink);clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+.door-world .view i{position:absolute;inset:0;clip-path:polygon(calc(15% + 4px) 0,100% 0,100% 100%,4px 100%)}
+.door-world .view i::before{content:"";position:absolute;inset:0;background:url(../media/world/door.webp) 52% 40%/cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.door-world:hover .view i::before,.door-world:focus-visible .view i::before{transform:scale(1.07)}
+.door-world small{color:#3b2a10}
+.door-world .time{position:absolute;right:12px;bottom:10px;background:var(--card);border-style:solid}
+@media(prefers-reduced-motion:reduce){.door-world .view i::before{transition:none}}
 .badge{display:inline-block;font:700 10.5px var(--mono);padding:2px 7px;background:var(--velvet);color:#fff;border:2px solid var(--ink);text-transform:uppercase;letter-spacing:.06em;vertical-align:3px;margin-left:6px;transform:rotate(-4deg)}
 .stage{position:relative;display:grid;justify-items:center;text-align:center;isolation:isolate}
 /* speed lines + halftone halo behind the character */
@@ -106,6 +115,7 @@ html.no-motion{scroll-behavior:auto}
   .stage{order:-1}.jack-wrap{width:min(200px,52vw)}.jack-wrap.is-3d{width:min(260px,64vw)}
   .door .time{display:none}.door{grid-template-columns:auto 1fr}.vkana{display:none}
 }
+@media(max-width:560px){.door-world:has(.view){grid-template-columns:auto 1fr;padding-top:146px}.door-world .view{inset:0 0 auto;height:134px;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}.door-world .view i{clip-path:polygon(0 0,100% 0,100% calc(84% - 4px),0 calc(100% - 4px))}}
 
 /* cartoon character (SVG fallback) */
 .jk{display:block;width:100%;height:auto;overflow:visible}
@@ -267,8 +277,7 @@ dialog .cover{aspect-ratio:21/9}
 @media(max-width:560px){.chat{right:0;bottom:0;width:100vw;height:85vh;height:85dvh;border-width:4px 0 0}.chat-fab-t{display:none}.chat-fab{padding:5px}}
 
 /* the open world keeps its own dark, see-through HUD */
-body.world-page{--bg:#0e0b12;--bg2:#15111b;--card:#1b1623;--card2:#231d2d;--line:#2e2639;--text:#f5f0e8;--muted:#a99fb4;--soft:#d6cede;--ink:#0e0b12;--paper:#15111b;--shadow:4px 4px 0 rgba(0,0,0,.45);--shadow-lg:6px 6px 0 rgba(0,0,0,.45)}
 body.world-page::before{display:none}
-body.world-page .btn,body.world-page .chip,body.world-page .icon-btn{border-color:#f5f0e8}
-body.world-page dialog{border-color:#f5f0e8}
 body.world-page .toast{background:#f5f0e8;color:#141113;border-color:#141113;box-shadow:4px 4px 0 var(--velvet)}
+
+.gfxsel{font:700 14px var(--fb,system-ui);color:inherit;background:var(--card,#fff);border:2px solid var(--line,#1a1218);border-radius:10px;padding:6px 10px}.gfxsel option{color:#1a1218;background:#fff}

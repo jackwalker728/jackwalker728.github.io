@@ -2,7 +2,7 @@
 (() => {
   const C = window.CONTENT || {};
   const KEY = "jack.settings.v1";
-  const S = { music: false, sfx: true, master: 0.8, musicVol: 0.5, sfxVol: 0.7,
+  const S = { music: false, sfx: true, master: 0.8, musicVol: 0.5, sfxVol: 0.7, gfx: "auto",
               motion: !matchMedia("(prefers-reduced-motion: reduce)").matches };
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
@@ -173,13 +173,15 @@
     d.innerHTML = `<div class="drawer-head"><h2>Settings</h2><button class="icon-btn x" aria-label="Close settings">✕</button></div>
       <p class="drawer-sec">Audio</p>${row("music", "Music", "toggle")}${row("musicVol", "Music volume", "range")}${row("sfx", "Sound effects", "toggle")}${row("sfxVol", "SFX volume", "range")}${row("master", "Master volume", "range")}
       <p class="drawer-sec">Display</p>${row("motion", "Animations", "toggle")}
-      <p class="drawer-note">Saved on this device. Graphics quality and the phone controller arrive with the World.</p>`;
+      <label class="row"><span>World graphics</span><select class="gfxsel" data-gfx aria-label="World graphics quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+      <p class="drawer-note">Saved on this device. World graphics: High is for gaming PCs, Medium for laptops and strong phones, Low for everything else.</p>`;
     const scrim = document.createElement("div"); scrim.className = "scrim";
     document.body.append(scrim, d);
     const open = v => { d.classList.toggle("open", v); scrim.classList.toggle("open", v); if (v) { A.sfx("open"); $(".x", d).focus(); } else btn.focus(); };
     btn.addEventListener("click", () => open(true));
     scrim.onclick = $(".x", d).onclick = () => open(false);
     addEventListener("keydown", e => { if (e.key === "Escape" && d.classList.contains("open")) open(false); });
+    const gs = $("[data-gfx]", d); gs.value = S.gfx || "auto"; gs.onchange = () => { S.gfx = gs.value; save(); try { localStorage.removeItem("jack.world.tier"); } catch (e) {} if (document.body.classList.contains("world-page")) location.reload(); };
     $$("[data-k]", d).forEach(inp => {
       const k = inp.dataset.k;
       if (inp.type === "checkbox") { inp.checked = !!S[k]; inp.onchange = () => { S[k] = inp.checked; commit(k); }; }

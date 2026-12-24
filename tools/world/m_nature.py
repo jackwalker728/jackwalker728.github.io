@@ -42,7 +42,7 @@ def bush(name, seed, cells=("bush",), R=.95, n=26, col=(1, 1, 1), size=1.05, fla
         z = 1 - (i + .5) / n * 1.05; q = math.sqrt(max(0, 1 - z * z)); a = i * GOLD
         o = np.array([math.cos(a) * q, z * flat, math.sin(a) * q]); at = o * R * r.uniform(.55, .85) + np.array([0, R * flat * .55, 0])
         fc = norm(o + np.array([r.gauss(0, .4), r.gauss(0, .3), r.gauss(0, .4)])); ax = norm(np.cross(fc, [r.gauss(0, 1), .2, r.gauss(0, 1)])); s = size * r.uniform(.8, 1.2)
-        b.card(r.choice(cells), at, ax, np.cross(fc, ax), s, s, nrm=norm(o + [0, .45, 0]), col=[c * r.uniform(.85, 1.12) for c in col], ao=clamp(.45 + at[1] / R * .5), wind=(.2,) * 4)
+        b.puff(r.choice(cells), at, ax, np.cross(fc, ax), s, norm(o + [0, .45, 0]), col=[c * r.uniform(.85, 1.12) for c in col], ao=clamp(.45 + at[1] / R * .5), wind=.2)
     if dots:
         for i in range(16): a, z = r.random() * TAU, r.uniform(.25, 1); q = math.sqrt(1 - z * z); b.sph(.075, (math.cos(a) * q * R * 1.05, z * flat * R + R * flat * .5, math.sin(a) * q * R * 1.05), Mt("gloss", dots), seg=5, rings=3)
     b.done(ao=None)

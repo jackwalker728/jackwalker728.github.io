@@ -89,7 +89,7 @@ class Tree:
                 ao = clamp(.3 + .34 * sstep(.2, 1.0, ro) + .2 * sstep(-.8, .7, rel[1]) + .3 * sstep(-.7, .9, loc[1] / sc + ln / sc * .5), .28, 1)
                 w = clamp(max(0, at[1] / s.H) ** 1.3 * .62 * s.wind + .16)
                 tint = lv.get("tint", (1, 1, 1)); j = s.r.uniform(.86, 1.12)
-                s.b.card(s.r.choice(lv["cells"]), at, ax, ay, sz, sz, nrm=nr, col=[min(1, t * j) for t in tint], ao=float(ao), wind=(w, w, w, w), flip=s.r.random() < .5)
+                s.b.puff(s.r.choice(lv["cells"]), at, ax, ay, sz, nr, col=[min(1, t * j) for t in tint], ao=float(ao), wind=w, flip=s.r.random() < .5)
 
     def done(s, **k): return s.b.done(smooth=70, ao=None if s.lod else (16, 1.6), **k)
 
@@ -209,7 +209,7 @@ def willow(name, lod, seed=51, H=11.5, r0=.62):
             a = r.random() * TAU; x = np.array([math.cos(a), 0, math.sin(a)]); at = p + np.array([r.gauss(0, .7), .25, r.gauss(0, .7)])
             if q == 0:
                 out = norm([at[0], 2.2, at[2]]); ax = norm(np.cross(out, [r.gauss(0, 1), .3, r.gauss(0, 1)])); sz = 1.9 if not lod else 2.6
-                b.card("bush", at + [0, .15, 0], ax, np.cross(out, ax), sz, sz, nrm=out, col=(.42, .95, .9), ao=.95, wind=(.4,) * 4)
+                j = r.uniform(.8, 1.02); b.puff(r.choice(("cherryA", "cherryB")), at + [0, .15, 0], ax, np.cross(out, ax), sz, out, col=(.4 * j, .98 * j, .93 * j), ao=.95, wind=.4)
             h = min(at[1] - 1.7, r.uniform(3.2, 5.6))
             if h < 1: continue
             wy = .34

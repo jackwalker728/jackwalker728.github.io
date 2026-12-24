@@ -188,6 +188,14 @@ const vertBody = (kind) => `#include <begin_vertex>
     wo = windAt(iw[3].xyz, aMat.w, wph) * WIND_AMP * sqrt(s2);
   #endif` : `
     wo = windAt(iw[3].xyz, aMat.w, wph) * WIND_AMP * sqrt(s2);
+    if (aMat.z > .004) {                                    // leaf clusters turn towards the camera, each with its own roll and tilt
+      vec2 k = aMat.xy - .5; float r0 = fract(sin(dot(position, vec3(12.9898, 78.233, 37.719))) * 4375.85), r1 = r0 * 6.2831 * 3., ca = cos(r1), sa = sin(r1);
+      vec2 kk = mat2(ca, -sa, sa, ca) * k; vec3 vo = vec3(kk, dot(k, vec2(cos(r1 * 1.7), sin(r1 * 1.7))) * .8);
+      vec3 w2 = vo * mat3(viewMatrix); wo += w2 * aMat.z * 8. * sqrt(s2); vTint.a *= .86 + w2.y * .34;
+      #ifdef PUFF_N
+        vNormal = normalize(vNormal + vec3(kk, .12) * .95);
+      #endif
+    }
     float fl = sin(uTime * 3.1 + dot(wp0, vec3(1.3, 1.9, 1.1)) * 1.4 + wph) + .5 * sin(uTime * 5.7 + dot(wp0, vec3(2.1, .7, 1.7)));
     wo += vec3(.6, .5, -.6) * fl * FLUTTER * uWind.z;
     #ifdef PUSH
@@ -230,8 +238,8 @@ const SOLID_MAP = `
   }
   // moss, snow or sand gathers on whatever faces up
   { float nz = texture2D(uNoise, vWP.xz * .083 + vWP.y * .03).r * .62 + texture2D(uNoise, vWP.xz * .39 + vWP.yy * .11).g * .38, am = vMatl.z * vTop.y;
-    float mk = smoothstep(.6, .8, Nw.y * .72 + (nz - .5) * .85 + am * .34) * step(.02, am);
-    vec3 tc = texture(uTexC, vec3(vWP.xz * .4, vTop.x)).rgb; alb = mix(alb, tc, mk); rgh = mix(rgh, .95, mk); emi *= 1. - mk; mtl *= 1. - mk;
+    float th = mix(1.18, .36, am), mk = smoothstep(th, th + .16, Nw.y * .8 + (nz - .5) * 1.05) * step(.02, am);
+    vec3 tc = texture(uTexC, vec3(vWP.xz * .4, vTop.x)).rgb * mix(vec3(1.), vec3(.8, .84, .78), step(vTop.x, 12.5)); alb = mix(alb, tc, mk); rgh = mix(rgh, .95, mk); emi *= 1. - mk; mtl *= 1. - mk;
     #ifndef TRIPLANAR
       nt.xy = mix(nt.xy, vec2(.5), mk * .6);
     #endif
@@ -266,7 +274,7 @@ export function solidMat(T, opt = {}) {
 /* the leaf material: alpha-masked cards, wrapped + translucent light, wind flutter, fades when it would hide the player */
 export function leafMat(T, opt = {}) {
   const m = new THREE.MeshLambertMaterial({ color: "#fff", side: THREE.DoubleSide }); const a2c = T.msaa > 0; m.alphaToCoverage = a2c;
-  const D = { WIND_AMP: (opt.wind ?? .55).toFixed(3), FLUTTER: (opt.flutter ?? .035).toFixed(3), SHADOW_LITE: true, GLOW: (opt.glow || 0).toFixed(2), TRANS: (opt.trans ?? .9).toFixed(2) }; if (opt.push) D.PUSH = true; if (a2c) D.A2C = true; if (opt.see) D.SEE = true;
+  const D = { WIND_AMP: (opt.wind ?? .55).toFixed(3), FLUTTER: (opt.flutter ?? .035).toFixed(3), SHADOW_LITE: true, PUFF_N: true, GLOW: (opt.glow || 0).toFixed(2), TRANS: (opt.trans ?? .9).toFixed(2) }; if (opt.push) D.PUSH = true; if (a2c) D.A2C = true; if (opt.see) D.SEE = true;
   m.onBeforeCompile = sh => {
     share(sh, opt.uniforms); const d = defs(D);
     sh.vertexShader = d + sh.vertexShader.replace("#include <common>", "#include <common>\n" + VERT_PARS).replace("#include <begin_vertex>", vertBody("leaf"));

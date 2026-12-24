@@ -91,6 +91,7 @@ class Build:
         s.V, s.F, s.UV, s.FM, s.VC, s.VW = [], [], [], [], [], []       # verts, faces, per-corner uv, per-face material, vertex colour multiplier + ao, wind
         s.n = 0
         s.L = []                                                         # leaf cards: (4+ verts, uvs, normals, colour, wind)
+        s.PF = {}                                                        # which cards are camera-facing clusters
         s.meta = {}
         s.stack = [(np.eye(3), np.zeros(3), 1.)]
 
@@ -113,12 +114,13 @@ class Build:
         s.n += len(v)
 
     # ---- primitives
-    def box(s, size, at=(0, 0, 0), mt=None, r=(0, 0, 0), bevel=None, taper=1., seg=2, sub=0, wob=0.):
+    def box(s, size, at=(0, 0, 0), mt=None, r=(0, 0, 0), bevel=None, taper=1., seg=0, sub=0, wob=0.):
         """bevelled box; wood grain follows the longest side. taper scales the top."""
         w, h, d = size
         bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1)
         for v in bm.verts: v.co = Vector((v.co.x * w, v.co.y * h, v.co.z * d))
         b = min(size) * .16 if bevel is None else bevel
+        seg = seg or (2 if min(size) > .5 else 1)
         if sub: bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > max(size) * .8], cuts=sub, use_grid_fill=True)
         if b > 0: bmesh.ops.bevel(bm, geom=[e for e in bm.edges if e.is_manifold and e.calc_face_angle(0) > .5], offset=b, segments=seg, profile=.6, affect="EDGES")
         if taper != 1:
@@ -275,6 +277,11 @@ class Build:
         nn = np.tile(R @ norm(n0 if nrm is None else nrm), (len(P), 1)) if nrm is None or np.ndim(nrm) == 1 else np.array([R @ norm(q) for q in nrm])
         s.L.append((P, F, UV, nn, np.ones((len(P), 3)) * col, np.ones(len(P)) * ao, W)); return s
 
+    def puff(s, cell, c, ux, uy, size, nrm, col=(1, 1, 1), ao=1., wind=0., flip=False):
+        """leaf cluster that turns towards the camera in the game (soft, fluffy crowns). In Blender it is a normal card spanned by ux, uy."""
+        s.card(cell, c, ux, uy, size, size, nrm=nrm, col=col, ao=ao, wind=(wind,) * 4, flip=flip)
+        R, T, K = s.stack[-1]; ctr = R @ (np.asarray(c, float) * K) + T; s.PF[len(s.L) - 1] = (ctr, size * K); return s
+
     def frond(s, cell, path, w, up=(0, 1, 0), col=(1, 1, 1), ao=(.7, 1.), wind=(0, 1), vfold=.0, alongv=False):
         """long leaf card following a path (palm, fern, vine). The texture runs along u, or along v when alongv."""
         R, T, K = s.stack[-1]
@@ -322,8 +329,9 @@ class Build:
             attr(me, "layer", "INT", "FACE", layer, "value"); attr(me, "emit", "FLOAT", "FACE", emit, "value"); attr(me, "moss", "FLOAT", "FACE", moss, "value"); attr(me, "wind", "FLOAT", "POINT", W, "value")
             objs.append(place(me, s.name)); PACK.append((s.name, me, None, s.meta))
         if s.L:
-            V, F, UV, N, C, A, W, n = [], [], [], [], [], [], [], 0
-            for (v, f, uv, nn, c, a, w) in s.L:
+            V, F, UV, N, C, A, W, n = [], [], [], [], [], [], [], 0; PC, PS = [], []
+            for k, (v, f, uv, nn, c, a, w) in enumerate(s.L):
+                q = s.PF.get(k); PC.append(np.tile(q[0], (4, 1)) if q else np.zeros((len(v), 3))); PS.append(np.array([(0, 0, q[1]), (1, 0, q[1]), (0, 1, q[1]), (1, 1, q[1])]) if q else np.zeros((len(v), 3)))
                 V.append(v); F += [[i + n for i in q] for q in f]; UV.append(uv); N.append(nn); C.append(c); A.append(a); W.append(w); n += len(v)
             V, UV, N, C, A, W = map(np.concatenate, (V, UV, N, C, A, W))
             me = bpy.data.meshes.new(s.name + ".leaf")
@@ -331,6 +339,7 @@ class Build:
             vi = np.empty(len(me.loops), np.int32); me.loops.foreach_get("vertex_index", vi)
             me.uv_layers.new(name="UVMap").data.foreach_set("uv", UV[vi].astype(np.float32).ravel())
             attr(me, "tint", "FLOAT_COLOR", "CORNER", np.concatenate([np.clip(C, 0, 1), A[:, None]], 1)[vi], "color"); attr(me, "wind", "FLOAT", "POINT", W, "value")
+            if s.PF: attr(me, "puff_c", "FLOAT_VECTOR", "POINT", np.concatenate(PC), "vector"); attr(me, "puff_s", "FLOAT_VECTOR", "POINT", np.concatenate(PS), "vector")
             me.update()
             objs.append(place(me, s.name + ".leaf")); PACK.append((s.name + ".leaf", me, N, s.meta))
         t = sum(len(o.data.loops) - 2 * len(o.data.polygons) for o in objs)
@@ -407,6 +416,10 @@ def export(path):
         def face(a):
             if a not in me.attributes: return np.zeros(nt * 3)
             q = np.empty(len(me.polygons), np.int32 if a == "layer" else np.float32); me.attributes[a].data.foreach_get("value", q); return np.repeat(q[tp], 3)
+        m8x = None
+        if "puff_s" in me.attributes:          # camera-facing clusters: store the centre, the corner and the size
+            pc, ps = np.empty(len(me.vertices) * 3, np.float32), np.empty(len(me.vertices) * 3, np.float32); me.attributes["puff_c"].data.foreach_get("vector", pc); me.attributes["puff_s"].data.foreach_get("vector", ps)
+            pc, ps = pc.reshape(-1, 3), ps.reshape(-1, 3); co = np.where(ps[:, 2:] > 0, pc, co); m8x = np.clip(ps * [255, 255, 255 / 8], 0, 255)[vi[tl]]
         p = co[vi[tl]]
         lo, sz = p.min(0), np.maximum(p.max(0) - p.min(0), 1e-5)
         ul, us = uv.min(0), np.maximum(uv.max(0) - uv.min(0), 1e-5)
@@ -414,6 +427,7 @@ def export(path):
         n8 = np.round(np.clip(nn, -1, 1) * 127).astype(np.int8).view(np.uint8)
         c8 = np.round(np.clip(c, 0, 1) * 255).astype(np.uint8)
         m8 = np.stack([face("layer"), np.clip(face("emit"), 0, 1) * 255, np.clip(face("moss"), 0, 1) * 255, np.clip(w, 0, 1) * 255], 1).round().astype(np.uint8)
+        if m8x is not None: m8[:, :3] = m8x.round().astype(np.uint8)
         row = np.concatenate([q16.view(np.uint8).reshape(-1, 6), n8.reshape(-1, 3), u16.view(np.uint8).reshape(-1, 4), c8, m8], 1)
         key = np.ascontiguousarray(row).view(np.dtype((np.void, row.shape[1]))).ravel()
         _, first, inv = np.unique(key, return_index=True, return_inverse=True)
@@ -432,3 +446,27 @@ def export(path):
     z = zlib.compress(struct.pack("<I", len(hj)) + hj + raw, 9)
     open(path, "wb").write(z)
     print(f"{os.path.basename(path)}: {len(head)} meshes, {tot} triangles, {len(raw) // 1024} KB raw, {len(z) // 1024} KB packed")
+
+
+def save_blend(path):
+    """the same models as a browsable Blender file: one material per texture, foliage atlas on the leaf cards, everything packed inside"""
+    import cv2, tempfile
+    tmp = tempfile.mkdtemp(); meta = json.load(open(os.path.join(OUT, "tex.json"))); S, C = meta["size"], meta["cols"]
+    col = cv2.imread(os.path.join(OUT, "tex_color.webp")); fol = cv2.imread(os.path.join(OUT, "foliage.webp"), cv2.IMREAD_UNCHANGED); inv = {v: k for k, v in LAYER.items()}; mats = {}
+    def img(n, a): f = os.path.join(tmp, n + ".png"); cv2.imwrite(f, a); i = bpy.data.images.load(f); i.pack(); return i
+    def mat(l):
+        if l in mats: return mats[l]
+        n = "Foliage" if l < 0 else inv.get(l, str(l)).capitalize(); m = mats[l] = bpy.data.materials.new(n); m.use_nodes = True; nt = m.node_tree; b = next(q for q in nt.nodes if q.type == "BSDF_PRINCIPLED")
+        vc = nt.nodes.new("ShaderNodeVertexColor"); vc.layer_name = "tint"; mx = nt.nodes.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1.; nt.links.new(vc.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (1, 1, 1, 1)
+        if l < 30:
+            t = nt.nodes.new("ShaderNodeTexImage"); t.image = img(n, fol if l < 0 else col[l // C * S:(l // C + 1) * S, l % C * S:(l % C + 1) * S]); nt.links.new(t.outputs[0], mx.inputs[7])
+            if l < 0: nt.links.new(t.outputs[1], b.inputs["Alpha"])
+        nt.links.new(mx.outputs[2], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = .8 if l < 30 else .35; b.inputs["Metallic"].default_value = 1. if n in ("Chrome", "Gold") else 0.
+        if n in ("Lantern", "Window", "Glow", "Crystal"): nt.links.new(mx.outputs[2], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 2.
+        return m
+    for name, me, N, _ in PACK:
+        if name.endswith(".leaf"): me.materials.append(mat(-1)); continue
+        L = np.zeros(len(me.polygons), np.int32)
+        if "layer" in me.attributes: me.attributes["layer"].data.foreach_get("value", L)
+        u = sorted(set(L.tolist())); [me.materials.append(mat(k)) for k in u]; me.polygons.foreach_set("material_index", np.searchsorted(u, L).astype(np.int32)); me.update()
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(path), compress=True); print("saved", path, os.path.getsize(path) // 1024, "KB")

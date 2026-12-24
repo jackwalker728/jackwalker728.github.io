@@ -195,7 +195,7 @@ export function makeLand(seed, items, padList = []) {
     reg(x, z, W); let g = 0, a = 0; for (; g < 6; g++) { a += W[g]; if (q1 < a) break; }
     const grove = N.f(x * .021 + 70, z * .021 - 30, 2), den = DEN[g] * clamp(.55 + grove * 2.3, g === 1 ? .35 : .05, 1.5) * (g === 2 ? 1 - sstep(8, 26, shoreDist(x, z)) + .15 : 1); if (q2 > den || inFalls(x, z)) continue;
     const y = h(x, z), big = q3; if (y < (g === 2 ? .45 : .75) || !clear(x, z, 1.4) || shoreDist(x, z) < 1.4) continue; normal(x, z, nrm); if (nrm.y < .8) continue;
-    const T = TR[g][Math.floor(q4 * TR[g].length)], m = T === "oakA" ? "oak2" : T === "birchA" ? "birch1" : T, s = .82 + big * .45, r = (TRAD[T] || .6) * s; if (zoneDist(x, z) < (m === "oak3" || m === "glowtree2" ? 7 : 3.5)) continue;
+    const T = TR[g][Math.floor(q4 * TR[g].length)], m = T === "oakA" ? "oak2" : T === "birchA" ? "birch1" : T, s = .82 + big * .45, r = (TRAD[T] || .6) * s; if (zoneDist(x, z) < ({ oak3: 7, glowtree2: 7, willow1: 9, cherry3: 5 }[m] || 3.5) || (m === "willow1" && roadDist(x, z) < 8.5)) continue;
     const v = rv(.88, 1.06), t = T === "oakA" ? pk([[1.5, .62, .2], [1.45, .85, .25], [1.4, .45, .22]]) : T === "birchA" ? [1.5, 1.05, .28] : g === 1 ? [v, v * rv(.95, 1.05), v * rv(.85, 1.1)] : [v, v, v];
     put(m, x, z, { s, ry: RV() * TAU, sink: .12 + (1 - nrm.y) * .8, t, top: g === 5 ? 20 : g === 6 ? 22 : 12, ta: g === 5 ? 1 : .8, sn: g === 5 ? .16 : 0 }); col(x, z, r, 20); trees.push({ x, z, r: { cherry1: 4.6, cherry2: 4, cherry3: 6, oak1: 4.4, oak2: 3.6, oak3: 7.6, palm1: 2.6, palm2: 2.6, glowtree1: 4, glowtree2: 5, glowtree3: 3 }[m] * s || 3 * s, g });
   }

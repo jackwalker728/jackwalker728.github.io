@@ -40,7 +40,7 @@ const TERR_FRAG = `
   float kb = smoothstep(-.12, .12, m2 - m1 + .1 + (dot(cB - cA, vec3(.33))) * .35) * step(.02, m2); kb = min(kb, .5 + .5 * smoothstep(-.05, 0., m2 - m1));
   vec3 alb = mix(cA, cB, kb), nt = mix(nA, nB, kb); float rgh = nt.b;
   // region colour moods
-  float ds = ra.a; alb *= mix(vec3(1.), vec3(1.1, .84, .6), ds) ; alb *= mix(vec3(1.), vec3(1.08, 1.2, 1.55), sL); alb *= mix(vec3(1.), vec3(.93, 1.06, .85), g0 * .8);
+  float ds = ra.a; alb *= mix(vec3(1.), vec3(1.1, .84, .6), ds) ; alb *= mix(vec3(1.), vec3(1.08, 1.2, 1.55), sL); alb *= mix(vec3(1.), vec3(.96, 1.02, .92), g0 * .8); alb = mix(alb, vec3(dot(alb, vec3(.3, .59, .11))), .13 * (g0 + g1));
   float mac = n1.r * .7 + n1.b * .3; alb *= mix(.8, 1.16, mac); alb = mix(alb, alb * vec3(1.18, 1.08, .72), (g0 + g1) * smoothstep(.5, .8, n1.g) * .5);
   // overlays: shore, slope rock, path edge, cobbles. The strongest one wins, so only one extra lookup is needed
   float wob = (n2.r - .5) * 2.2 + (n1.b - .5) * 1.4, road = 1. - smoothstep(2.9, 3.9, rd + wob * .55), edge = 1. - smoothstep(3.6, 6.2, rd + wob), plz = 1. - smoothstep(-.4, .5, pd + wob * .5), plE = 1. - smoothstep(.2, 2.6, pd + wob);

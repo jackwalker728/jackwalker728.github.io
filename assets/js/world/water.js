@@ -75,7 +75,7 @@ void main(){
   #ifdef MIRROR
     vec2 mu = vMir.xy / vMir.w; vec2 off = N.xz * vec2(.055, .1) * smoothstep(0., .5, dep + ice); vec3 refl = texture2D(uMir, clamp(mu + off, .002, .998)).rgb;
   #else
-    vec3 refl = mix(airColor(R), uSkyCol * .8, smoothstep(0., .7, R.y)); fr *= .85;
+    vec3 refl = mix(uSkyCol * vec3(.17, .25, .2) + uSunCol * vec3(.025, .035, .02), mix(airColor(R), uSkyCol * .8, smoothstep(0., .7, R.y)), max(sea, smoothstep(.2, .62, R.y + (big.z - .5) * .5))) * mix(vec3(1.), vec3(.5, .74, .88), sea); fr *= .85;      // no mirror here: the banks' trees are only suggested
   #endif
   vec3 H = normalize(V + uSun); float gl = pow(max(dot(N, H), 0.), 620.) * 9. + pow(max(dot(N, H), 0.), 90.) * .22; vec3 spec = uSunCol * gl * sh * (1. - ice * .6);
   // foam: lace along the banks, streaks in the current, boiling at the falls

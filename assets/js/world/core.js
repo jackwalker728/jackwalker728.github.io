@@ -219,8 +219,8 @@ vec3 bumpN(vec3 N, vec2 xy, vec3 p, vec2 uv){ vec3 q0 = dFdx(p), q1 = dFdy(p); v
 
 const SOLID_MAP = `
   lodFade(vInst.a, gl_FragCoord.xy);
-  float Lr = floor(vMatl.x * 255. + .5), virt = step(29.5, Lr), Ls = Lr * (1. - virt); vec3 Nw = normalize(vWN), alb, nt; float rgh, mtl = 0., aoV = vTint.a; vec3 emi = vec3(0.);
-  vec3 tintL = pow(vTint.rgb, vec3(2.2));
+  float Lr = floor(vMatl.x * 255. + .5), virt = step(29.5, Lr), Ls = Lr * (1. - virt); vec3 Nw = normalize(vWN), alb, nt; float rgh, mtl = 0., aoV = clamp(vTint.a, 0., 1.); vec3 emi = vec3(0.);
+  vec3 tintL = pow(clamp(vTint.rgb, 0., 1.), vec3(2.2));
   #ifdef TRIPLANAR
     vec3 bw = pow(abs(Nw), vec3(7.)); bw /= bw.x + bw.y + bw.z; vec3 tp = vWP * TRI_SCALE;
     #ifdef TRI_LOCAL
@@ -292,7 +292,7 @@ export function leafMat(T, opt = {}) {
         float al = tx.a * (1. + mip * .24), fd = vInst.a, vd = length(vViewPosition);
         al *= smoothstep(.06, .3, abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), vViewPosition / vd)));   // cards seen edge-on melt away instead of showing as streaks
         #ifdef SEE
-          float nearK = smoothstep(1.4, 3.6, vd); vec2 sp = vViewPosition.xy / vViewPosition.z + uEye.xy / uEye.z; if (vViewPosition.z < -uEye.z - 1.2) nearK *= mix(.16, 1., smoothstep(.1, .26, length(sp)));
+          float nearK = smoothstep(1.5, 4.8, vd); vec2 sp = vViewPosition.xy / vViewPosition.z + uEye.xy / uEye.z; if (vViewPosition.z < -uEye.z - 1.2) nearK *= mix(.16, 1., smoothstep(.1, .26, length(sp)));
           if (uCapture < .5 && ign(gl_FragCoord.xy + 3.7) > nearK) discard;
         #endif
         #ifdef A2C
@@ -301,7 +301,7 @@ export function leafMat(T, opt = {}) {
           if (al < .42) discard; al = 1.;
         #endif
         lodFade(fd, gl_FragCoord.xy);
-        diffuseColor.rgb = tx.rgb * pow(vTint.rgb, vec3(2.2)) * vInst.rgb; float aoV = vTint.a; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .92, 1.), smoothstep(-.1, .55, normalize(vWN).y + (texture2D(uNoise, vWP.xz * .31 + vWP.y * .2).r - .5) * .9) * vTop.w * .92);`)
+        diffuseColor.rgb = tx.rgb * pow(clamp(vTint.rgb, 0., 1.), vec3(2.2)) * vInst.rgb; float aoV = clamp(vTint.a, 0., 1.); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .92, 1.), smoothstep(-.1, .55, normalize(vWN).y + (texture2D(uNoise, vWP.xz * .31 + vWP.y * .2).r - .5) * .9) * vTop.w * .92);`)
       .replace("#include <normal_fragment_maps>", "normal = normalize(vNormal);")
       .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * GLOW * (.35 + uNight * 1.6) + lampLight(vWP, diffuseColor.rgb);")
       .replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= aoV * .92 + .22; reflectedLight.indirectDiffuse += diffuseColor.rgb * diffuseColor.rgb * uSunCol * .16; reflectedLight.directDiffuse *= mix(.5, 1., aoV);")

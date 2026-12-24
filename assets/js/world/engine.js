@@ -8,7 +8,7 @@ import { makeSky, makePuffs, makeAir } from "./sky.js";
 import { makePost } from "./post.js";
 export { THREE, WR, REG, LAY };
 
-export async function createWorld({ host, tier, seed, items, pads, base, onStep, onBuild, fov = 52, keep = false }) {
+export async function createWorld({ host, tier, seed, items, pads, base, onStep, onBuild, fov = 52, keep = false, dev = false }) {
   const T = TIERS[tier] || TIERS.medium; patchShaders(T); const step = async (p, t) => { onStep?.(p, t); await new Promise(r => setTimeout(r, 0)); };
   const renderer = new THREE.WebGLRenderer({ antialias: !T.post, powerPreference: "high-performance", preserveDrawingBuffer: keep, stencil: false }); renderer.toneMapping = THREE.CustomToneMapping; renderer.toneMappingExposure = 1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.shadowMap.autoUpdate = false; renderer.info.autoReset = false; host.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1, .3, 1400); scene.matrixWorldAutoUpdate = true;
@@ -42,8 +42,16 @@ export async function createWorld({ host, tier, seed, items, pads, base, onStep,
   const S = { w: 1, h: 1, scale: 1 }, regW = new Float32Array(7);
   const W = { T, env, renderer, scene, cam, land, pack, field, sky, water, mirror, falls, grass, flowers, air, puffs, terr, isles, model, place, edgeOf, S, U, LAY, M, THREE, regions: (x, z) => land.reg(x, z, regW) };
   if (onBuild) { await step(.86, "Building villages"); await onBuild(W); }
-  await step(.9, "Taking tree portraits"); field.update(cam, shC, T.shadowR, true); sky.follow(new THREE.Vector3()); shadows(); field.shoot();
   let post = null; if (T.post) post = makePost(T, renderer, sky);
+  /* shader programs: ask for all of them at once, so the browser can prepare them side by side while the loading bar keeps moving */
+  renderer.debug.checkShaderErrors = !!dev; {
+    const t0 = performance.now(), bag = mats => { const s = new THREE.Scene(); for (const m of mats) s.add(new THREE.InstancedMesh(new THREE.BufferGeometry(), m, 1)); return s; }, screen = post ? post.hdr : null;
+    const jobs = [[scene, null, screen], [bag(Object.values(field.deps)), scene, dummy], ...(post ? [[post.warm(false), null, screen], [post.warm(true), null, null]] : [[bag([field.mats.leaf, field.mats.bark]), scene, dummy]])];
+    for (const k in field.deps) field.deps[k].side = field.mats[k].shadowSide ?? { 0: THREE.BackSide, 1: THREE.FrontSide, 2: THREE.DoubleSide }[field.mats[k].side];
+    const wait = jobs.map(([s, lights, rt], i) => { const fog = scene.fog; if (i === 1) scene.fog = null; renderer.setRenderTarget(rt); const p = renderer.compileAsync(s, cam, lights).catch(e => console.warn(e)); renderer.setRenderTarget(null); scene.fog = fog; return p; }); let run = true; const all = Promise.all(wait).then(() => { run = false; });
+    while (run && performance.now() - t0 < 60000) { await step(.88 + .06 * (1 - Math.exp(-(performance.now() - t0) / 6000)), "Mixing the colours"); await Promise.race([all, new Promise(r => setTimeout(r, 120))]); }
+  }
+  await step(.95, "Taking tree portraits"); field.update(cam, shC, T.shadowR, true); sky.follow(new THREE.Vector3()); shadows(); field.shoot();
 
   const eye = new THREE.Vector3(), tmp = new THREE.Vector3();
   function resize(w = host.clientWidth || innerWidth, h = host.clientHeight || innerHeight) { S.w = w; S.h = h; const pr = Math.min(devicePixelRatio || 1, T.pr) * S.scale; renderer.setPixelRatio(pr); renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); post?.setSize(Math.round(w * pr), Math.round(h * pr)); mirror.resize(w * pr, h * pr); field.update(cam, shC, T.shadowR, true); }
@@ -57,6 +65,6 @@ export async function createWorld({ host, tier, seed, items, pads, base, onStep,
     if (mirror.rt && water.visible(cam) && fr % T.reflEvery === 0) { const g = grass.mesh.visible; mirror.render(cam); }
     if (post) { renderer.setRenderTarget(post.hdr); renderer.clear(); renderer.render(scene, cam); post.render(cam, (.8 + sky.mood.forest * .5 + sky.mood.glow * .8) * (sky.st?.haze || sky.haze)); } else { renderer.toneMappingExposure = sky.expo; renderer.setRenderTarget(null); renderer.render(scene, cam); }
   }
-  await step(.96, "Opening the gate"); resize();
+  await step(.98, "Opening the gate"); resize();
   return Object.assign(W, { resize, render, post, shadows, info: () => { const i = renderer.info.render, r = { calls: i.calls, tris: i.triangles, programs: renderer.info.programs.length }; renderer.info.reset(); return r; } });
 }

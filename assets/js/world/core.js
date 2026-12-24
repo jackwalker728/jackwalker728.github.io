@@ -129,13 +129,14 @@ async function loadArray(url, meta, size, srgb, aniso, onP) {
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; t.needsUpdate = true; return t;
 }
 
+const flatArray = (n, onP) => { const t = new THREE.DataArrayTexture(new Uint8Array(n * 4).map((_, i) => [128, 128, 200, 255][i & 3]), 1, 1, n); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.needsUpdate = true; onP?.(1); return t; };      // phones skip the 2 MB of surface detail
 export const LAYER = {}, ATLAS = {};
 export async function loadAssets(renderer, T, base, onP) {
   const prog = {}, W = { c: .2, n: .28, f: .16, p: .36 }, up = k => v => { prog[k] = v; onP?.(Object.keys(W).reduce((s, q) => s + W[q] * (prog[q] || 0), 0)); };
   const an = Math.min(T.name === "low" ? 2 : 6, renderer.capabilities.getMaxAnisotropy());
   const [meta, atl] = await Promise.all(["tex.json", "foliage.json"].map(f => fetch(base + f).then(r => r.json())));
   meta.layers.forEach((n, i) => LAYER[n] = i); Object.assign(ATLAS, atl);
-  const [tc, tn, fi, pk] = await Promise.all([loadArray(base + "tex_color.webp", meta, T.tex, true, an, up("c")), loadArray(base + "tex_normal.webp", meta, T.tex, false, an, up("n")), loadImg(base + "foliage.webp", up("f")), loadPack(base + "world.pack", up("p"))]);
+  const [tc, tn, fi, pk] = await Promise.all([loadArray(base + "tex_color.webp", meta, T.tex, true, an, up("c")), T.normals ? loadArray(base + "tex_normal.webp", meta, T.tex, false, an, up("n")) : flatArray(meta.layers.length, up("n")), loadImg(base + "foliage.webp", up("f")), loadPack(base + "world.pack", up("p"))]);
   const at = new THREE.Texture(fi); at.colorSpace = THREE.SRGBColorSpace; at.premultiplyAlpha = false; at.anisotropy = Math.min(4, an); at.needsUpdate = true;
   U.uTexC.value = tc; U.uTexN.value = tn; U.uAtlas.value = at; U.uNoise.value = makeNoise();
   return pk;

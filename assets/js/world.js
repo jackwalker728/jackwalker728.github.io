@@ -39,7 +39,7 @@ const PADS = [{ id: "stall", r: 4.5, near: 24 }, { id: "dance", r: 5, reg: 0 }, 
 try {
   if (!document.createElement("canvas").getContext("webgl2")) throw new Error("no webgl2");
   await Promise.allSettled([document.fonts?.load("40px 'Dela Gothic One'"), document.fonts?.load("700 20px 'Zen Kaku Gothic New'")]);
-  E = await createWorld({ host: $("#game"), tier, seed, items, pads: PADS, base: "assets/world/", fov: touch ? 58 : 52, onStep: (p, t) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; loadTxt.textContent = t; }, onBuild: async w => { PL = buildPlaces(w, C, WD, G); cast = makeCast(w.T, w.pack, w); } });
+  E = await createWorld({ host: $("#game"), tier, seed, items, pads: PADS, base: "assets/world/", fov: touch ? 58 : 52, dev: url.searchParams.has("debug"), onStep: (p, t) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; loadTxt.textContent = t; }, onBuild: async w => { PL = buildPlaces(w, C, WD, G); cast = makeCast(w.T, w.pack, w); } });
 } catch (e) { console.error(e); $load.innerHTML = `<div class="loadbox"><b>This device can't draw the 3D world</b><p>It needs WebGL 2 (any recent Chrome, Edge, Firefox or Safari). Everything about me is in the portfolio too.</p><a class="btn primary" href="portfolio.html">Open the portfolio</a></div>`; throw e; }
 const { scene, cam, land, renderer, sky, T } = E, { zones, segs, onRoad } = land, h = land.h, AU = makeSound(A);
 const home = zones[0], projZones = zones.filter(z => z.kind === "project"), placeZones = zones.filter(z => ["skills", "hobbies", "journey"].includes(z.kind)), vistas = zones.filter(z => z.kind === "vista"), pitch = zones.find(z => z.kind === "pitch"), stall = PL.stall;

@@ -272,3 +272,5 @@ body.world-page::before{display:none}
 body.world-page .btn,body.world-page .chip,body.world-page .icon-btn{border-color:#f5f0e8}
 body.world-page dialog{border-color:#f5f0e8}
 body.world-page .toast{background:#f5f0e8;color:#141113;border-color:#141113;box-shadow:4px 4px 0 var(--velvet)}
+
+.gfxsel{font:700 14px var(--fb,system-ui);color:inherit;background:var(--card,#fff);border:2px solid var(--line,#1a1218);border-radius:10px;padding:6px 10px}.gfxsel option{color:#1a1218;background:#fff}

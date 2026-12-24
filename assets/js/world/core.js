@@ -182,6 +182,9 @@ const vertBody = (kind) => `#include <begin_vertex>
     iw = modelMatrix * instanceMatrix; vInst = iA; vTop = iB;
   #endif
   vTint = aTint; vMatl = aMat; vTUv = uv;
+  #ifdef MOVE
+    MOVE
+  #endif
   vec3 wp0 = (iw * vec4(transformed, 1.)).xyz, wo = vec3(0.);
   float s2 = dot(iw[0].xyz, iw[0].xyz), wph = dot(iw[3].xz, vec2(.37, .51)) + vTop.z;
   ${kind === "solid" ? `#ifdef WIND
@@ -206,9 +209,10 @@ const vertBody = (kind) => `#include <begin_vertex>
   vWP = wp0 + wo; vWN = normalize(mat3(iw) * objectNormal);`;
 
 const FRAG_PARS = `
-precision highp sampler2DArray;
+precision highp sampler2DArray; uniform float uNight; uniform sampler2D uRegB; uniform sampler2D uHgt;
+vec3 lampLight(vec3 p, vec3 alb){ if (uNight < .03) return vec3(0.); vec2 q = p.xz + 321.; float l = textureLod(uRegB, q / 642., 0.).a, g = textureLod(uHgt, (p.xz + 320.5) / 641., 0.).r; return alb * vec3(1., .6, .26) * l * uNight * 1.15 * exp(-max(p.y - max(g, 0.) - 2.5, 0.) * .3); }
 varying vec4 vTint; varying vec4 vMatl; varying vec3 vWP; varying vec3 vWN; varying vec4 vInst; varying vec4 vTop; varying vec2 vTUv;
-uniform sampler2DArray uTexC; uniform sampler2DArray uTexN; uniform sampler2D uNoise; uniform sampler2D uAtlas; uniform float uNight; uniform float uCapture; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uEye;
+uniform sampler2DArray uTexC; uniform sampler2DArray uTexN; uniform sampler2D uNoise; uniform sampler2D uAtlas; uniform float uCapture; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uEye;
 ${NOISE_GLSL}
 void lodFade(float f, vec2 fc){ if (f < .999) { float d = ign(fc); if (f >= 0. ? d >= f : d < 1. + f) discard; } }
 vec3 bumpN(vec3 N, vec2 xy, vec3 p, vec2 uv){ vec3 q0 = dFdx(p), q1 = dFdy(p); vec2 a = dFdx(uv), b = dFdy(uv); vec3 u = cross(q1, N), v = cross(N, q0), T = u * a.x + v * b.x, B = u * a.y + v * b.y; float d = max(dot(T, T), dot(B, B)); float s = d == 0. ? 0. : inversesqrt(d); return normalize(T * s * xy.x + B * s * xy.y + N); }`;
@@ -228,7 +232,7 @@ const SOLID_MAP = `
   #else
     alb = texture(uTexC, vec3(vTUv, Ls)).rgb; nt = texture(uTexN, vec3(vTUv, Ls)).rgb; rgh = nt.b;
   #endif
-  alb *= tintL * vInst.rgb;
+  alb *= tintL * (vTop.w > 1.5 && Lr != 30. && Lr < 38.5 ? vec3(1.) : vInst.rgb);
   float em = vMatl.y;
   if (virt > .5) {
     if (Lr < 30.5) rgh = .3; else if (Lr < 31.5) { mtl = 1.; rgh = .24; } else if (Lr < 32.5) { mtl = .85; rgh = .3; }
@@ -253,18 +257,20 @@ const share = (sh, extra) => { for (const k in U) sh.uniforms[k] = U[k]; if (ext
 const defs = o => Object.entries(o).map(([k, v]) => `#define ${k} ${v === true ? "" : v}`).join("\n") + "\n";
 
 /* the solid material. opt: tri (triplanar rock), wind (amplitude), cheap */
+export const ENVM = [];      // materials that mirror the sky; the night dims them
 export function solidMat(T, opt = {}) {
-  const std = T.name !== "low", m = std ? new THREE.MeshStandardMaterial({ color: "#fff", roughness: 1, metalness: 1, envMap: opt.env || null, envMapIntensity: .55 }) : new THREE.MeshLambertMaterial({ color: "#fff" });
-  if (opt.side) m.side = opt.side;
-  const D = { WIND_AMP: (opt.wind || 0).toFixed(3) }; if (opt.wind) D.WIND = true; if (opt.tri) { D.TRIPLANAR = true; D.TRI_SCALE = (opt.scale || .2).toFixed(4); }
+  const std = T.name !== "low", m = std ? new THREE.MeshStandardMaterial({ color: "#fff", roughness: 1, metalness: 1, envMap: opt.env || null, envMapIntensity: .9 }) : new THREE.MeshLambertMaterial({ color: "#fff" });
+  if (opt.side) m.side = opt.side; if (std && opt.env) ENVM.push(m);
+  const D = { WIND_AMP: (opt.wind || 0).toFixed(3) }; if (opt.wind) D.WIND = true; if (opt.tri) { D.TRIPLANAR = true; D.TRI_SCALE = (opt.scale || .2).toFixed(4); } if (opt.move) D.MOVE = opt.move;
   m.onBeforeCompile = sh => {
     share(sh, opt.uniforms); const d = defs(D);
     sh.vertexShader = d + sh.vertexShader.replace("#include <common>", "#include <common>\n" + VERT_PARS).replace("#include <begin_vertex>", vertBody("solid"));
     let f = d + sh.fragmentShader.replace("#include <common>", "#include <common>\n" + FRAG_PARS).replace("#include <map_fragment>", SOLID_MAP + (opt.frag || ""))
       .replace("#include <normal_fragment_maps>", T.normals ? (opt.tri ? `{ vec3 a = vec3(0., (nX.yx - .5) * 2.), b = vec3((nY.x - .5) * 2., 0., (nY.y - .5) * 2.), c = vec3((nZ.xy - .5) * 2., 0.); a.yz = a.yz; vec3 wn = normalize(Nw + a * bw.x * .9 + b * bw.y * .9 + c * bw.z * .9); normal = normalize((viewMatrix * vec4(wn, 0.)).xyz); }` : `normal = bumpN(normal, (nt.xy - .5) * 1.7 * (1. - virt), -vViewPosition, vTUv);`) : "")
-      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += emi;")
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += emi + lampLight(vWP, diffuseColor.rgb);")
       .replace("#include <aomap_fragment>", `reflectedLight.indirectDiffuse *= aoV; reflectedLight.directDiffuse *= mix(1., aoV, .38); ${std ? "reflectedLight.indirectSpecular *= aoV * aoV;" : ""}`)
       .replace("#include <opaque_fragment>", TAIL.replace("CAPN", "Nw").replace("CAPAO", "mix(.55, 1., aoV)") + "\n#include <opaque_fragment>");
+    f = f.replace("#include <lights_fragment_maps>", THREE.ShaderChunk.lights_fragment_maps.replace("iblIrradiance += getIBLIrradiance( geometryNormal );", ""));      // the sky dome already lights the matte parts
     if (std) f = f.replace("#include <roughnessmap_fragment>", "float roughnessFactor = clamp(rgh, .05, 1.);").replace("#include <metalnessmap_fragment>", "float metalnessFactor = mtl;");
     sh.fragmentShader = f;
   };
@@ -274,7 +280,7 @@ export function solidMat(T, opt = {}) {
 /* the leaf material: alpha-masked cards, wrapped + translucent light, wind flutter, fades when it would hide the player */
 export function leafMat(T, opt = {}) {
   const m = new THREE.MeshLambertMaterial({ color: "#fff", side: THREE.DoubleSide }); const a2c = T.msaa > 0; m.alphaToCoverage = a2c;
-  const D = { WIND_AMP: (opt.wind ?? .55).toFixed(3), FLUTTER: (opt.flutter ?? .035).toFixed(3), SHADOW_LITE: true, PUFF_N: true, GLOW: (opt.glow || 0).toFixed(2), TRANS: (opt.trans ?? .9).toFixed(2) }; if (opt.push) D.PUSH = true; if (a2c) D.A2C = true; if (opt.see) D.SEE = true;
+  const D = { WIND_AMP: (opt.wind ?? .55).toFixed(3), FLUTTER: (opt.flutter ?? .035).toFixed(3), SHADOW_LITE: true, PUFF_N: true, GLOW: (opt.glow || 0).toFixed(2), TRANS: (opt.trans ?? .9).toFixed(2) }; if (opt.push) D.PUSH = true; if (opt.move) D.MOVE = opt.move; if (a2c) D.A2C = true; if (opt.see) D.SEE = true;
   m.onBeforeCompile = sh => {
     share(sh, opt.uniforms); const d = defs(D);
     sh.vertexShader = d + sh.vertexShader.replace("#include <common>", "#include <common>\n" + VERT_PARS).replace("#include <begin_vertex>", vertBody("leaf"));
@@ -297,7 +303,7 @@ export function leafMat(T, opt = {}) {
         lodFade(fd, gl_FragCoord.xy);
         diffuseColor.rgb = tx.rgb * pow(vTint.rgb, vec3(2.2)) * vInst.rgb; float aoV = vTint.a; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .92, 1.), smoothstep(-.1, .55, normalize(vWN).y + (texture2D(uNoise, vWP.xz * .31 + vWP.y * .2).r - .5) * .9) * vTop.w * .92);`)
       .replace("#include <normal_fragment_maps>", "normal = normalize(vNormal);")
-      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * GLOW * (.35 + uNight * 1.6);")
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * GLOW * (.35 + uNight * 1.6) + lampLight(vWP, diffuseColor.rgb);")
       .replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= aoV * .92 + .22; reflectedLight.indirectDiffuse += diffuseColor.rgb * diffuseColor.rgb * uSunCol * .16; reflectedLight.directDiffuse *= mix(.5, 1., aoV);")
       .replace("#include <opaque_fragment>", TAIL.replace("CAPN", "normalize(vWN)").replace("CAPAO", "mix(.5, 1., aoV)") + "\ngl_FragColor = vec4(outgoingLight, al);");
   };

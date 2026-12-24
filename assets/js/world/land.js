@@ -27,7 +27,7 @@ function noise2(seed) {
   return { n, f };
 }
 
-export function makeLand(seed, items) {
+export function makeLand(seed, items, padList = []) {
   const S = k => rng(hash(seed + "|" + k)), R = S("plan"), rr = (a, b) => a + R() * (b - a);
   const N = noise2(hash(seed + "|noise")), phi = R() * TAU, SEC = TAU / 6, ang = i => phi + (i - 1) * SEC, pol = (a, d) => ({ x: Math.cos(a) * d, z: Math.sin(a) * d });
 
@@ -110,6 +110,14 @@ export function makeLand(seed, items) {
   const f1 = { x: Math.sin(zones[0].yaw), z: Math.cos(zones[0].yaw) }, f2 = { x: -Math.cos(ang(1)), z: -Math.sin(ang(1)) }, sunYaw = Math.atan2(f1.x * 1.15 + f2.x, f1.z * 1.15 + f2.z);      // the sun travels on the side that both HQ and the falls face
   const heart = { x: -Math.sin(zones[0].yaw) * 17.5, z: -Math.cos(zones[0].yaw) * 17.5 };
 
+  /* ---------- clearings beside the roads (hangouts, coffee stall) ---------- */
+  const pads = []; {
+    const RP = S("pads"), W = new Float32Array(7), rdist = (x, z) => { let m = 1e9; for (const s of segs) for (let i = 0; i < s.P.length; i += 2) m = Math.min(m, (s.P[i].x - x) ** 2 + (s.P[i].z - z) ** 2); return Math.sqrt(m); };
+    for (const o of padList) { let best = null, bs = -1e9; for (let t = 0; t < 260; t++) { const s = segs[Math.floor(RP() * segs.length)], p = onRoad(s, .12 + RP() * .76), sd = RP() < .5 ? 1 : -1, off = o.r + 6.2 + RP() * 5, x = p.x + Math.cos(p.a) * off * sd, z = p.z - Math.sin(p.a) * off * sd, d = Math.hypot(x, z); if (d > WR - 26) continue; let q = 0; if (o.near) q -= Math.abs(d - o.near) * 1.2; else q += Math.min(0, reg(x, z, W)[o.reg] - .85) * 90;
+        for (const n of zones) q += Math.min(0, Math.hypot(n.x - x, n.z - z) - n.r - o.r - 7) * 3; for (const n of pads) q += Math.min(0, Math.hypot(n.x - x, n.z - z) - n.r - o.r - 14) * 3; for (const l of lakes) q += Math.min(0, Math.hypot(l.x - x, l.z - z) - l.R * 1.18 - o.r - 5) * 5; q += Math.min(0, riverD(x, z)[0] - o.r - 9) * 5; const [fx, fz] = toFalls(x, z); q += Math.min(0, Math.hypot(fx, fz) - 62) * 3; q += Math.min(0, Math.hypot(heart.x - x, heart.z - z) - o.r - 13) * 4; q += Math.min(0, rdist(x, z) - o.r - 5) * 6;
+        if (q > bs) { bs = q; best = { x, z, yaw: Math.atan2(p.x - x, p.z - z) }; } if (q > -.01) break; } pads.push({ ...o, ...best }); }
+  }
+
   /* ---------- heights ---------- */
   const W = new Float32Array(7), dune = (x, z) => { const a = phi * 1.7, u = x * Math.cos(a) + z * Math.sin(a), v = -x * Math.sin(a) + z * Math.cos(a), w = u * .027 + N.n(v * .011, u * .009) * 1.5 + N.n(v * .03 + 7, u * .012) * .35, f = w - Math.floor(w), m = clamp(.5 + N.n(x * .013 + 9, z * .013) * 1.25, .06, 1.1); return (f < .68 ? sstep(0, .68, f) : 1 - sstep(.68, 1, f)) * m; };
   const ridge = (x, y, o = 3) => { let s = 0, a = .6, k = 1; for (let i = 0; i < o; i++) { s += (1 - Math.abs(N.n(x * k + i * 31, y * k)) * 1.6) * a; a *= .46; k *= 2.1; } return s; };
@@ -147,6 +155,7 @@ export function makeLand(seed, items) {
     for (const s of segs) for (const p of s.P) { const ci = p.x + HS, cj = p.z + HS; for (let j = Math.max(0, Math.ceil(cj - RR)); j <= Math.min(HN - 1, cj + RR); j++) for (let i = Math.max(0, Math.ceil(ci - RR)); i <= Math.min(HN - 1, ci + RR); i++) { const d2 = (i - ci) ** 2 + (j - cj) ** 2; if (d2 > RR * RR) continue; const d = Math.sqrt(d2), k = at(i, j), w = Math.exp(-d2 / 9) + 1e-5; if (d < RD[k]) RD[k] = d; wS[k] += w; hS[k] += w * p.y; } }
     for (let k = 0; k < H.length; k++) if (wS[k]) H[k] = lerp(hS[k] / wS[k], H[k], sstep(4.4, 14.5, RD[k]));
     for (const z of zones) { const q = z.r + 18, ci = z.x + HS, cj = z.z + HS; for (let j = Math.max(0, Math.ceil(cj - q)); j <= Math.min(HN - 1, cj + q); j++) for (let i = Math.max(0, Math.ceil(ci - q)); i <= Math.min(HN - 1, ci + q); i++) { const d = Math.hypot(i - ci, j - cj) - z.r, k = at(i, j); if (d < ZD[k]) ZD[k] = d; if (d < 17) H[k] = lerp(z.y, H[k], sstep(3, 17, d) * (1 - .0 * (RD[k] < 5))); } }
+    for (const z of pads) { const q = z.r + 11, ci = z.x + HS, cj = z.z + HS; let a = 0; for (let k = 0; k < 8; k++) a += Hraw(z.x + Math.cos(k * .785) * z.r * .7, z.z + Math.sin(k * .785) * z.r * .7); z.y = Math.max(1.4, a / 8); for (let j = Math.max(0, Math.ceil(cj - q)); j <= Math.min(HN - 1, cj + q); j++) for (let i = Math.max(0, Math.ceil(ci - q)); i <= Math.min(HN - 1, ci + q); i++) { const d = Math.hypot(i - ci, j - cj) - z.r, k = at(i, j); if (d < 10) H[k] = lerp(z.y, H[k], Math.max(sstep(.5, 10, d), 1 - sstep(4, 9, RD[k]))); } }
     { const q = 15, ci = heart.x + HS, cj = heart.z + HS, y = zones[0].y; for (let j = Math.ceil(cj - q); j <= cj + q; j++) for (let i = Math.ceil(ci - q); i <= ci + q; i++) { const d = Math.hypot(i - ci, j - cj), k = at(i, j); H[k] = lerp(y + .35 * (1 - sstep(3, 10, d)), H[k], sstep(7, 15, d)); } }
   }
   /* water carves last: river bed, lakes, falls pool */
@@ -176,7 +185,7 @@ export function makeLand(seed, items) {
   /* ---------- everything that grows or stands around ---------- */
   const veg = {}, cols = [], put = (type, x, z, o = {}) => { (veg[type] ||= []).push({ x, z, y: o.y ?? h(x, z) - (o.sink || 0), ry: o.ry ?? 0, s: o.s ?? 1, sy: o.sy, t: o.t, top: o.top, ta: o.ta, n: o.n, gl: o.gl, sn: o.sn }); }, col = (x, z, r, hgt) => cols.push({ x, z, r, h: hgt });
   const RV = S("veg"), rv = (a, b) => a + RV() * (b - a), pk = a => a[Math.floor(RV() * a.length)], nrm = {};
-  const clear = (x, z, c) => roadDist(x, z) > 4.4 + c && zoneDist(x, z) > 1.6 + c && Math.hypot(x - heart.x, z - heart.z) > 11 + c && Math.hypot(x, z) > 13;
+  const clear = (x, z, c) => roadDist(x, z) > 4.4 + c && zoneDist(x, z) > 1.6 + c && Math.hypot(x - heart.x, z - heart.z) > 11 + c && Math.hypot(x, z) > 13 && pads.every(p => Math.hypot(p.x - x, p.z - z) > p.r + c * .6 + .3);
   const TR = [["cherry1", "cherry2", "cherry3", "cherry1", "cherry3", "oak2", "birch1"], ["oak1", "oak2", "oak3", "pine1", "pine2", "oak1", "birch1", "oak3"], ["palm1", "palm2", "palm1"], ["gnarl1"], ["maple1", "maple2", "maple1", "maple2", "oakA", "birchA"], ["snowpine1", "snowpine2", "snowpine1", "bare1"], ["glowtree1", "glowtree2", "glowtree3", "willow1", "willow1", "glowtree3"]];
   const DEN = [.17, .62, .2, .075, .46, .42, .3], TRAD = { oak3: 1.15, oak1: .95, heart: 3, glowtree1: .8, glowtree2: 1.1, glowtree3: .55, palm1: .4, palm2: .4, birch1: .45, birchA: .45, bare1: .5, gnarl1: .55 }, trees = [];
   const inFalls = (x, z) => { const [lx, lz] = toFalls(x, z), r = Math.hypot(lx, lz), a = Math.abs(Math.atan2(lx, -lz)); return (r < 33 && a < 2.4) || r < 26 || (Math.abs(lx) < 13 && lz > 0 && lz < 50); };
@@ -227,8 +236,8 @@ export function makeLand(seed, items) {
 
   /* ---------- colliders in a grid ---------- */
   const cg = new Map(), CC = 10, ckey = (a, b) => a * 1000 + b, addCell = (c, x0, x1, z0, z1) => { for (let a = Math.floor(x0 / CC); a <= Math.floor(x1 / CC); a++) for (let b = Math.floor(z0 / CC); b <= Math.floor(z1 / CC); b++) { const k = ckey(a, b); (cg.get(k) || cg.set(k, []).get(k)).push(c); } };
-  const addCol = (x, z, r, hgt = 99, y) => addCell({ x, z, r, h: (y ?? h(x, z)) + hgt }, x - r, x + r, z - r, z + r), addBox = (x, z, hw, hd, yaw = 0, hgt = 99, y) => { const R1 = Math.hypot(hw, hd); addCell({ x, z, hw, hd, box: true, c: Math.cos(yaw), s: Math.sin(yaw), h: (y ?? h(x, z)) + hgt }, x - R1, x + R1, z - R1, z + R1); };
+  const addCol = (x, z, r, hgt = 14, y) => addCell({ x, z, r, h: (y ?? h(x, z)) + hgt, lo: (y ?? h(x, z)) - 4 }, x - r, x + r, z - r, z + r), addBox = (x, z, hw, hd, yaw = 0, hgt = 14, y) => { const R1 = Math.hypot(hw, hd); addCell({ x, z, hw, hd, box: true, c: Math.cos(yaw), s: Math.sin(yaw), h: (y ?? h(x, z)) + hgt, lo: (y ?? h(x, z)) - 4 }, x - R1, x + R1, z - R1, z + R1); };
   cols.forEach(c => addCol(c.x, c.z, c.r, c.h));
 
-  return { seed, phi, ang, reg, regAt: (x, z) => { const w = reg(x, z, new Float32Array(7)); let b = 0; for (let i = 1; i < 7; i++) if (w[i] > w[b]) b = i; return b; }, zones, segs, onRoad, river, lakes, lakeR, sunYaw, falls, toFalls, fromFalls, pool, bridges, isles, sky, heart, trees, veg, H, RD, ZD, WD, flowV, foam, h, baseH: (x, z) => baseH(x, z), normal, roadDist, zoneDist, shoreDist, cg, addCol, addBox, noise: N, rimA, put };
+  return { seed, phi, ang, reg, pads, regAt: (x, z) => { const w = reg(x, z, new Float32Array(7)); let b = 0; for (let i = 1; i < 7; i++) if (w[i] > w[b]) b = i; return b; }, zones, segs, onRoad, river, lakes, lakeR, sunYaw, falls, toFalls, fromFalls, pool, bridges, isles, sky, heart, trees, veg, H, RD, ZD, WD, flowV, foam, h, baseH: (x, z) => baseH(x, z), normal, roadDist, zoneDist, shoreDist, cg, addCol, addBox, noise: N, rimA, put };
 }

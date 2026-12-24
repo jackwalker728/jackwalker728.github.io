@@ -1,5 +1,5 @@
 /* Ties the world together: renderer, quality level, land, plants, water, sky and finishing passes. The game only talks to this. */
-import { THREE, TIERS, U, FOG, SHAD, patchShaders, loadAssets, solidMat, leafMat, leafDepth, solidDepth, clamp, lerp, sstep, TAU } from "./core.js";
+import { THREE, TIERS, ENVM, U, FOG, SHAD, patchShaders, loadAssets, solidMat, leafMat, leafDepth, solidDepth, clamp, lerp, sstep, TAU } from "./core.js";
 import { makeLand, WR, HS, REG } from "./land.js";
 import { makeMaps, makeTerrain, makeGrass, makeFlowers } from "./terrain.js";
 import { makeField, LAY } from "./field.js";
@@ -8,15 +8,16 @@ import { makeSky, makePuffs, makeAir } from "./sky.js";
 import { makePost } from "./post.js";
 export { THREE, WR, REG, LAY };
 
-export async function createWorld({ host, tier, seed, items, base, onStep, fov = 52, keep = false }) {
+export async function createWorld({ host, tier, seed, items, pads, base, onStep, onBuild, fov = 52, keep = false }) {
   const T = TIERS[tier] || TIERS.medium; patchShaders(T); const step = async (p, t) => { onStep?.(p, t); await new Promise(r => setTimeout(r, 0)); };
   const renderer = new THREE.WebGLRenderer({ antialias: !T.post, powerPreference: "high-performance", preserveDrawingBuffer: keep, stencil: false }); renderer.toneMapping = THREE.CustomToneMapping; renderer.toneMappingExposure = 1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.shadowMap.autoUpdate = false; renderer.info.autoReset = false; host.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1, .3, 1400); scene.matrixWorldAutoUpdate = true;
-  await step(.02, "Drawing the map"); const land = makeLand(seed, items);
+  await step(.02, "Drawing the map"); const land = makeLand(seed, items, pads);
   await step(.08, "Painting textures"); const pack = await loadAssets(renderer, T, base, p => onStep?.(.08 + p * .6, "Unpacking the models"));
   await step(.7, "Growing the land"); makeMaps(land); const terr = makeTerrain(T, land); scene.add(terr.group); terr.group.traverse(o => o.layers.enable(LAY.mirror));
   const sky = makeSky(T, scene, land.sunYaw); await step(.78, "Planting trees");
-  const field = makeField(T, pack, land, { scene, renderer }); const grass = makeGrass(T), flowers = makeFlowers(T); scene.add(grass.mesh, flowers.mesh);
+  let env = null; if (T.name !== "low") { sky.set(10, {}); const es = new THREE.Scene(), d = sky.dome.clone(); d.layers.enableAll(); es.add(d); const gnd = new THREE.Mesh(new THREE.CircleGeometry(60, 24), new THREE.MeshBasicMaterial({ color: "#8f9a68" })); gnd.rotation.x = -Math.PI / 2; gnd.position.y = -6; es.add(gnd); const pm = new THREE.PMREMGenerator(renderer), tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; env = pm.fromScene(es, .015, .1, 200).texture; pm.dispose(); renderer.toneMapping = tm; }
+  const field = makeField(T, pack, land, { scene, renderer, env }); const grass = makeGrass(T), flowers = makeFlowers(T); scene.add(grass.mesh, flowers.mesh);
   await step(.84, "Pouring the water"); const mirror = makeMirror(T, renderer, scene), water = makeWater(T, land, mirror, new THREE.Color(.42, .92, .9)); scene.add(water.group);
   const edgeOf = (i, a) => { const m = pack[i.model].userData, p = m.ph, q = a + (i.yaw || 0); return m.R * (1 + .13 * Math.sin(q * 2 + p[0]) + .09 * Math.sin(q * 3 + p[1]) + .06 * Math.sin(q * 5 + p[2]) + .03 * Math.sin(q * 9 + p[3])); };
   const falls = makeFalls(T, land, pack.falls_cliff, edgeOf); scene.add(falls.group); for (const m of ["vine1", "vine2", "vine3"]) field.addType(m, falls.ledges.filter(l => l.m === m)); const spray = makeSpray(T, falls.feet); scene.add(spray.group); const puffs = makePuffs(T, scene, land.isles), air = makeAir(T, scene);
@@ -38,14 +39,17 @@ export async function createWorld({ host, tier, seed, items, base, onStep, fov =
   /* ---------- light and shadow ---------- */
   sky.set(9, {}); const shC = new THREE.Vector3(1e9, 0, 0), shCam = new THREE.PerspectiveCamera(1, 1, .1, .2), dummy = new THREE.WebGLRenderTarget(1, 1); shCam.position.set(0, -900, 0); shCam.rotation.x = -1.57; shCam.updateMatrixWorld(); shCam.layers.set(LAY.shadow); let fr = 0;
   const shadows = () => { renderer.shadowMap.needsUpdate = true; const rt = renderer.getRenderTarget(); renderer.setRenderTarget(dummy); renderer.render(scene, shCam); renderer.setRenderTarget(rt); };
-  await step(.88, "Taking tree portraits"); field.update(cam, shC, T.shadowR, true); sky.follow(new THREE.Vector3()); shadows(); field.shoot();
+  const S = { w: 1, h: 1, scale: 1 }, regW = new Float32Array(7);
+  const W = { T, env, renderer, scene, cam, land, pack, field, sky, water, mirror, falls, grass, flowers, air, puffs, terr, isles, model, place, edgeOf, S, U, LAY, M, THREE, regions: (x, z) => land.reg(x, z, regW) };
+  if (onBuild) { await step(.86, "Building villages"); await onBuild(W); }
+  await step(.9, "Taking tree portraits"); field.update(cam, shC, T.shadowR, true); sky.follow(new THREE.Vector3()); shadows(); field.shoot();
   let post = null; if (T.post) post = makePost(T, renderer, sky);
 
-  const S = { w: 1, h: 1, scale: 1 }, regW = new Float32Array(7), eye = new THREE.Vector3(), tmp = new THREE.Vector3();
+  const eye = new THREE.Vector3(), tmp = new THREE.Vector3();
   function resize(w = host.clientWidth || innerWidth, h = host.clientHeight || innerHeight) { S.w = w; S.h = h; const pr = Math.min(devicePixelRatio || 1, T.pr) * S.scale; renderer.setPixelRatio(pr); renderer.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); post?.setSize(Math.round(w * pr), Math.round(h * pr)); mirror.resize(w * pr, h * pr); field.update(cam, shC, T.shadowR, true); }
   /* one frame. focus: the player (shadow centre, grass centre); see: fade leaves that hide the player */
   function render(t, focus, o = {}) {
-    U.uTime.value = t; fr++; cam.updateMatrixWorld(); FOG.c.y = cam.position.y; U.uPlayer.value.set(focus.x, focus.y, focus.z, o.push || 1.5); if (o.see !== false) { eye.set(focus.x, focus.y + 1.7, focus.z).applyMatrix4(cam.matrixWorldInverse); U.uEye.value.copy(eye); } else U.uEye.value.set(0, 0, 0);
+    U.uTime.value = t; fr++; for (const m of ENVM) m.envMapIntensity = .9 * (1 - sky.night * .82); cam.updateMatrixWorld(); FOG.c.y = cam.position.y; U.uPlayer.value.set(focus.x, focus.y, focus.z, o.push || 1.5); if (o.see !== false) { eye.set(focus.x, focus.y + 1.7, focus.z).applyMatrix4(cam.matrixWorldInverse); U.uEye.value.copy(eye); } else U.uEye.value.set(0, 0, 0);
     // shadows sit a little ahead of the camera so more of what you see is covered
     cam.getWorldDirection(tmp); const k = T.shadowR * .42; tmp.y = 0; tmp.normalize().multiplyScalar(k).add(focus); tmp.y = focus.y; const mv = Math.hypot(tmp.x - shC.x, tmp.z - shC.z, tmp.y - shC.y) > T.shadowR * .06; if (mv) shC.copy(tmp);
     sky.follow(shC); if (field.update(cam, shC, T.shadowR, mv) || fr % T.shEvery === 0) shadows(); terr.update(cam.position.x, cam.position.z); const gx = focus.x + (tmp.x - focus.x) * .5, gz = focus.z + (tmp.z - focus.z) * .5; grass.update(gx, gz, cam, land); flowers.update(gx, gz); air.update(tmp.set(lerp(cam.position.x, focus.x, .5), lerp(cam.position.y, focus.y, .6) + 1, lerp(cam.position.z, focus.z, .5)));
@@ -54,5 +58,5 @@ export async function createWorld({ host, tier, seed, items, base, onStep, fov =
     if (post) { renderer.setRenderTarget(post.hdr); renderer.clear(); renderer.render(scene, cam); post.render(cam, (.8 + sky.mood.forest * .5 + sky.mood.glow * .8) * (sky.st?.haze || sky.haze)); } else { renderer.toneMappingExposure = sky.expo; renderer.setRenderTarget(null); renderer.render(scene, cam); }
   }
   await step(.96, "Opening the gate"); resize();
-  return { T, renderer, scene, cam, land, pack, field, sky, water, mirror, falls, grass, flowers, air, puffs, terr, isles, model, place, edgeOf, resize, render, S, U, LAY, M, post, regions: (x, z) => land.reg(x, z, regW), info: () => { const i = renderer.info.render, r = { calls: i.calls, tris: i.triangles, programs: renderer.info.programs.length }; renderer.info.reset(); return r; } };
+  return Object.assign(W, { resize, render, post, shadows, info: () => { const i = renderer.info.render, r = { calls: i.calls, tris: i.triangles, programs: renderer.info.programs.length }; renderer.info.reset(); return r; } });
 }

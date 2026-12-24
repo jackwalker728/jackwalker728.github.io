@@ -15,11 +15,13 @@ export function makeMaps(land) {
     S[o] = clamp(land.RD[k] / 16, 0, 1) * 255; S[o + 1] = clamp((land.ZD[k] + 4) / 16, 0, 1) * 255; S[o + 2] = clamp((land.WD[k] + 6) / 18, 0, 1) * 255; S[o + 3] = 255 * clamp(1 - Math.min(.55, shade[k]) - clamp((av - land.H[k] - .1) * .16, -.05, .4), 0, 1);
   }
   const W = new Float32Array(7);
-  for (let j = 0; j < RN; j++) for (let i = 0; i < RN; i++) { const x = i * 2 - HS, z = j * 2 - HS, o = (j * RN + i) * 4, k = (j * 2) * HN + i * 2; land.reg(x, z, W); for (let q = 0; q < 4; q++) A[o + q] = W[q] * 255; for (let q = 0; q < 3; q++) B[o + q] = W[q + 4] * 255; B[o + 3] = clamp(.5 + land.noise.f(x * .03, z * .03, 2) * .8, 0, 1) * 255; F[o] = clamp(land.flowV[k * 2] * .5 + .5, 0, 1) * 255; F[o + 1] = clamp(land.flowV[k * 2 + 1] * .5 + .5, 0, 1) * 255; F[o + 2] = clamp(land.foam[k], 0, 1) * 255; F[o + 3] = 0; }
+  for (let j = 0; j < RN; j++) for (let i = 0; i < RN; i++) { const x = i * 2 - HS, z = j * 2 - HS, o = (j * RN + i) * 4, k = (j * 2) * HN + i * 2; land.reg(x, z, W); for (let q = 0; q < 4; q++) A[o + q] = W[q] * 255; for (let q = 0; q < 3; q++) B[o + q] = W[q + 4] * 255; B[o + 3] = 0; F[o] = clamp(land.flowV[k * 2] * .5 + .5, 0, 1) * 255; F[o + 1] = clamp(land.flowV[k * 2 + 1] * .5 + .5, 0, 1) * 255; F[o + 2] = clamp(land.foam[k], 0, 1) * 255; F[o + 3] = 0; }
   const fz = land.lakes.find(l => l.id === "frozen"); for (let j = 0; j < RN; j++) for (let i = 0; i < RN; i++) if (Math.hypot(i * 2 - HS - fz.x, j * 2 - HS - fz.z) < fz.R * 1.35) F[(j * RN + i) * 4 + 3] = 255;
   U.uHgt = { value: dt(H, HN, HN, THREE.RedFormat, THREE.HalfFloatType) }; U.uSite = { value: dt(S, HN, HN, THREE.RGBAFormat, THREE.UnsignedByteType) };
   U.uRegA = { value: dt(A, RN, RN, THREE.RGBAFormat, THREE.UnsignedByteType) }; U.uRegB = { value: dt(B, RN, RN, THREE.RGBAFormat, THREE.UnsignedByteType) }; U.uFlow = { value: dt(F, RN, RN, THREE.RGBAFormat, THREE.UnsignedByteType) };
 }
+/* lanterns light the ground and whatever stands on it: baked into the region map, switched on by the night */
+export function bakeLamps(list) { const t = U.uRegB.value, d = t.image.data, N = 321; for (const l of list) { const r = l.r || 11, ci = (l.x + HS) / 2, cj = (l.z + HS) / 2, q = r / 2; for (let j = Math.max(0, Math.ceil(cj - q)); j <= Math.min(N - 1, cj + q); j++) for (let i = Math.max(0, Math.ceil(ci - q)); i <= Math.min(N - 1, ci + q); i++) { const k = 1 - Math.hypot(i - ci, j - cj) / q, o = (j * N + i) * 4 + 3; if (k > 0) d[o] = Math.min(255, d[o] + k * k * (l.k || 1) * 235); } } t.needsUpdate = true; }
 export const MAPS_GLSL = `
 uniform sampler2D uHgt; uniform sampler2D uSite; uniform sampler2D uRegA; uniform sampler2D uRegB; uniform sampler2D uFlow;
 vec2 mapUv(vec2 p){ return (p + ${(HS + .5).toFixed(1)}) / ${HN.toFixed(1)}; }
@@ -66,7 +68,7 @@ export function terrainMat(T) {
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;").replace("#include <begin_vertex>", "#include <begin_vertex>\n vWP = (modelMatrix * vec4(position, 1.)).xyz; vWN = normal;");
     let f = sh.fragmentShader.replace("#include <common>", `#include <common>\nprecision highp sampler2DArray; varying vec3 vWP; varying vec3 vWN; uniform sampler2DArray uTexC; uniform sampler2DArray uTexN; uniform sampler2D uNoise; uniform float uTime; uniform float uNight;\n${MAPS_GLSL}`).replace("#include <map_fragment>", fr)
       .replace("#include <normal_fragment_maps>", T.normals ? "{ vec2 q = (nt.xy - .5) * 1.5; vec3 wn = normalize(Nw + vec3(q.x, 0., -q.y)); normal = normalize((viewMatrix * vec4(wn, 0.)).xyz); }" : "")
-      .replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= aoV * aoV; reflectedLight.directDiffuse *= mix(1., aoV, .35);");
+      .replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= aoV * aoV; reflectedLight.directDiffuse *= mix(1., aoV, .35);").replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .6, .26) * rb.a * uNight * 1.25;");
     if (std) f = f.replace("#include <roughnessmap_fragment>", "float roughnessFactor = clamp(rgh * 1.08, .2, 1.);");
     sh.fragmentShader = f;
   };
@@ -106,7 +108,7 @@ export function makeGrass(T) {
   const mat = new THREE.MeshLambertMaterial({ color: "#fff", side: THREE.DoubleSide });
   mat.onBeforeCompile = sh => {
     for (const k in U) sh.uniforms[k] = U[k]; sh.uniforms.uCen = uC;
-    sh.vertexShader = "#define SHADOW_LITE\n" + sh.vertexShader.replace("#include <common>", `#include <common>\n${MAPS_GLSL}\n${WIND_GLSL}\nattribute vec2 aTile; uniform vec4 uCen; uniform sampler2D uNoise; varying vec3 vGC; varying float vGT; varying float vGE;
+    sh.vertexShader = "#define SHADOW_LITE\n" + sh.vertexShader.replace("#include <common>", `#include <common>\n${MAPS_GLSL}\n${WIND_GLSL}\nattribute vec2 aTile; uniform vec4 uCen; uniform sampler2D uNoise; varying vec3 vGC; varying float vGT; varying float vGE; varying float vGL;
       vec4 h4(vec3 p){ vec4 q = fract(p.xyxz * vec4(.1031, .1030, .0973, .1099)); q += dot(q, q.wzxy + 33.33); return fract((q.xxyz + q.yzzw) * q.zywx); }`)
       .replace("#include <beginnormal_vertex>", `
         vec4 sd = h4(vec3(aTile + 700., float(gl_InstanceID % ${PER}))); vec2 gp = (aTile + sd.xy) * ${TS.toFixed(1)}; vec4 gs = textureLod(uSite, mapUv(gp), 0.), ga = textureLod(uRegA, regUv(gp), 0.), gb = textureLod(uRegB, regUv(gp), 0.), gn = textureLod(uNoise, gp * .043, 0.); float gy = hgt(gp);
@@ -121,10 +123,10 @@ export function makeGrass(T) {
         vec3 transformed = gw + q; vGT = uv.y;
         vec3 lo = (ga.b - lagG) * vec3(.34, .33, .12) + ga.r * vec3(.105, .235, .038) + ga.g * vec3(.05, .16, .035) + lagG * vec3(.13, .27, .05) + ga.a * vec3(.42, .3, .1) + gb.r * vec3(.3, .16, .04) + gb.g * vec3(.36, .45, .52) + gb.b * vec3(.05, .14, .2);
         vec3 hi = (ga.b - lagG) * vec3(.66, .66, .3) + ga.r * vec3(.42, .62, .13) + ga.g * vec3(.2, .46, .1) + lagG * vec3(.46, .64, .17) + ga.a * vec3(.82, .62, .26) + gb.r * vec3(.92, .52, .12) + gb.g * vec3(.85, .93, 1.) + gb.b * vec3(.22, .62, .68);
-        hi = mix(hi, hi * vec3(1.35, 1.1, .7), smoothstep(.45, .8, gn.b) * .7); vGC = mix(lo, hi, uv.y * uv.y * .55 + uv.y * .45) * (.82 + sd.z / max(dn, .1) * .3) * mix(.6, 1., gs.a); vGE = gb.b * uv.y * uv.y;`);
-    sh.fragmentShader = "#define SHADOW_LITE\n" + sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vGC; varying float vGT; varying float vGE; uniform float uNight;").replace("#include <map_fragment>", "diffuseColor.rgb = vGC;").replace("#include <normal_fragment_maps>", "normal = normalize(vNormal);")
+        hi = mix(hi, hi * vec3(1.35, 1.1, .7), smoothstep(.45, .8, gn.b) * .7); vGC = mix(lo, hi, uv.y * uv.y * .55 + uv.y * .45) * (.82 + sd.z / max(dn, .1) * .3) * mix(.6, 1., gs.a); vGE = gb.b * uv.y * uv.y; vGL = gb.a;`);
+    sh.fragmentShader = "#define SHADOW_LITE\n" + sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vGC; varying float vGT; varying float vGE; varying float vGL; uniform float uNight;").replace("#include <map_fragment>", "diffuseColor.rgb = vGC;").replace("#include <normal_fragment_maps>", "normal = normalize(vNormal);")
       .replace("#include <lights_lambert_pars_fragment>", THREE.ShaderChunk.lights_lambert_pars_fragment.replace("float dotNL = saturate( dot( geometryNormal, directLight.direction ) );", "float dotNL = saturate(dot(geometryNormal, directLight.direction) * .75 + .25); reflectedLight.directDiffuse += directLight.color * pow(saturate(dot(geometryViewDir, -directLight.direction)), 3.) * vGT * .55 * BRDF_Lambert(material.diffuseColor * vec3(1.3, 1.2, .7));"))
-      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vec3(.15, .75, .85) * vGE * (.06 + uNight * .5);").replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= .4 + .6 * vGT;");
+      .replace("#include <emissivemap_fragment>", "totalEmissiveRadiance += vec3(.15, .75, .85) * vGE * (.06 + uNight * .5) + vGC * vec3(1., .6, .26) * vGL * uNight * 1.2;").replace("#include <aomap_fragment>", "reflectedLight.indirectDiffuse *= .4 + .6 * vGT;");
   };
   mat.customProgramCacheKey = () => "grass" + T.name;
   const mk = ({ P, UV, I }, cap) => { const g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(UV, 2)); g.setAttribute("normal", new THREE.Float32BufferAttribute(P.map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.setIndex(I); const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * 2), 2, false, PER); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute("aTile", a); g._maxInstanceCount = 1e9; const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.receiveShadow = true; m.matrixAutoUpdate = false; group.add(m); return { g, a, m, n: 0, cap }; };

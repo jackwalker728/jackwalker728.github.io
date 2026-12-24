@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Model viewer</title>
+<style>html,body{margin:0;height:100%;background:#bcd;overflow:hidden}canvas{display:block}#l{position:fixed;left:8px;top:8px;font:600 13px system-ui;color:#123}</style><div id="l">loading…</div>
+<script type="module">
+/* Shows every Blender model with the game's own materials. ?m=oak1,oak2  ?s=spacing  ?sun=el  ?w=webgl tier */
+import { THREE, U, TIERS, patchShaders, loadAssets, solidMat, leafMat, leafDepth, solidDepth, FOG, LAYER } from "../../assets/js/world/core.js";
+const q = new URLSearchParams(location.search), T = { ...TIERS[q.get("w") || "high"], msaa: 0 }; patchShaders(T);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(innerWidth, innerHeight); document.body.append(r.domElement);
+r.toneMapping = THREE.CustomToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = THREE.BasicShadowMap;
+const sc = new THREE.Scene(); sc.background = new THREE.Color("#b9dcec"); sc.fog = new THREE.Fog("#b9dcec", 1, 100); FOG.c.x = 0;
+const cam = new THREE.PerspectiveCamera(+(q.get("fov") || 28), innerWidth / innerHeight, .5, 900);
+const sun = new THREE.DirectionalLight("#fff0d6", 3.1), hemi = new THREE.HemisphereLight("#cfe6ff", "#7d8a5a", 1.55); sc.add(sun, sun.target, hemi);
+const pack = await loadAssets(r, T, "../../assets/world/");
+const names = (q.get("m") || Object.keys(pack).filter(n => !n.endsWith(".leaf")).join()).split(","), sp = +(q.get("s") || 0), yaw = +(q.get("yaw") || 0);
+const mS = solidMat(T, { wind: .5 }), mR = solidMat(T, { tri: 1 }), mL = leafMat(T, {}), dL = leafDepth(), tri = new Set((q.get("tri") || "").split(","));
+let x = 0, H = 0, row = [];
+for (const n of names) {
+  const g = new THREE.Group(), a = pack[n], b = pack[n + ".leaf"]; if (!a && !b) { console.warn("missing", n); continue; }
+  const bb = new THREE.Box3(); [a, b].forEach(k => k && bb.union(k.boundingBox));
+  if (a) { const m = new THREE.Mesh(a, a.userData.rock || tri.has(n) ? mR : mS); g.add(m); } if (b) { const m = new THREE.Mesh(b, mL); m.customDepthMaterial = dL; g.add(m); }
+  g.traverse(o => { o.castShadow = o.receiveShadow = true; }); g.rotation.y = yaw;
+  const w = sp || Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) * 1.04; g.position.x = x + w / 2; x += w; H = Math.max(H, bb.max.y); sc.add(g); row.push(n);
+}
+const gm = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshStandardMaterial({ color: "#8fae63", roughness: 1 })); gm.rotation.x = -Math.PI / 2; gm.receiveShadow = true; if (!q.has("nog")) sc.add(gm);
+const el = +(q.get("el") || .2), W = x, tanH = Math.tan(cam.fov * Math.PI / 360), k = +(q.get("k") || 1), d = Math.max(H / 2 / tanH, W / 2 / (tanH * cam.aspect)) * 1.12 * k + 3, ty = +(q.get("ty") || H * .48);
+cam.position.set(W / 2, ty + Math.sin(el) * d, Math.cos(el) * d); cam.lookAt(W / 2, ty, 0);
+const sd = new THREE.Vector3(+(q.get("sx") || -.55), .75, .6).normalize(); U.uSun.value.copy(sd); sun.target.position.set(W / 2, 0, 0); sun.position.copy(sun.target.position).addScaledVector(sd, 90); const R = Math.max(W / 2, H) + 4; Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 200 }); sun.shadow.mapSize.set(2048, 2048); sun.castShadow = true; sun.shadow.normalBias = .04; sun.shadow.bias = -.0005;
+U.uTime.value = 1.3; U.uNight.value = +(q.get("night") || 0); if (q.get("night")) { sun.intensity = .35; sun.color.set("#9db8ff"); hemi.intensity = .5; sc.background.set("#232c4a"); }
+r.render(sc, cam); document.querySelector("#l").textContent = row.join("  ·  "); window.done = { tris: r.info.render.triangles, err: r.getContext().getError() };
+</script>

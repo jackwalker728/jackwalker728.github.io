@@ -158,6 +158,7 @@ window.CONTENT = {
       "Bug squashed. It's not a feature anymore."
     ],
     npcNames: ["Placeholder Pete", "QA Priya", "Intern Ishaan", "Bug Bounty Bala", "Shader Shreya", "Lag Lakshmi", "Patch Notes Prakash", "Respawn Ravi", "Hitbox Hema", "Tutorial Tara", "Loot Box Lokesh", "Frame Drop Farah", "Null Pointer Nikhil", "Cutscene Kavya"],
+    npcWomen: ["QA Priya", "Shader Shreya", "Lag Lakshmi", "Hitbox Hema", "Tutorial Tara", "Frame Drop Farah", "Cutscene Kavya"],      // the others are men, so faces fit the names
     npc: [
       "I'm an NPC. My whole personality is this sentence.",
       "Jagadeesan built me in an afternoon. I'm still waiting for my backstory DLC.",

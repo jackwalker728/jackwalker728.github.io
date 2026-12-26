@@ -20,7 +20,7 @@ export function makeCast(T, pack, W, people) {
   /* ---------- villagers: sculpted people (people.js), dressed for the region they live in ---------- */
   const folk = new CrowdKit(people.villagers, peopleMat(W, blankFaces(Object.keys(people.villagers.head.faces).length * 2))), CLIM = { 5: "cold", 3: "hot", 2: "sea" }, recent = [], LV = T.name === "low" ? [0, 13] : T.name === "medium" ? [11, 32] : [16, 44]; people.vfaces.then(t => folk.setFaces(t)).catch(e => console.warn("faces", e));
   function villager(R, name, reg = 0, o = {}) {
-    const p = o.who || somebody(R, folk.faces, CLIM[reg] || "any", recent, o.kids), f = folk.make(p); f.onFirst = () => show(f); f.g.scale.setScalar(MS * (.96 + R() * .09));
+    const p = o.who || somebody(R, folk.faces, CLIM[reg] || "any", recent, o.kids, o.sex), f = folk.make(p); f.onFirst = () => show(f); f.g.scale.setScalar(MS * (.96 + R() * .09));
     return { g: f.g, fig: f, body: f.body, legs: f.legs, knees: f.knees, arms: f.arms, elbows: f.elbows, hands: f.hands, head: f.head, kid: folk.faces[p.face].sk === "k", name, x: 0, y: 0, z: 0, vy: 0, yaw: 0, kv: null, ph: R() * 10, wait: 0, see(d, t, dt) { let l = d < LV[0] ? 0 : d < LV[1] ? 1 : 2; while (!f.detail(l) && l < 2) l++; if (f.mesh) f.mesh.castShadow = d < 60; if (d < 55) f.live(t, dt); } };
   }
   /* ---------- vehicles: modelled in Blender (vehicles.js) ---------- */

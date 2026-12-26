@@ -9,12 +9,12 @@ window.CONTENT = {
     fullName: "Jagadeesan",                       // your full name for the resume
     title: "Game Developer",
     location: "Bangalore, India",
-    status: "I'm open to game development roles, collaborations and game jams.",
-    tagline: "I design and build games in Unity, Unreal Engine and the browser, with a focus on unusual controls, procedural systems and characters that react.",
+    status: "I'm open to game development roles, collaborations and game jams. Insert email to continue.",
+    tagline: "I make games in Unity, Unreal Engine and the browser. The stranger the controller, the better.",
     about: [
       "I'm a game designer and developer from Bangalore, studying B.Sc Game Design & Development at ICAT College of Design & Media.",
-      "I work mainly in Unity and Unreal Engine, and I also build games that run directly in the browser. Most of my projects start from an unusual input or system: phones as motion controllers, soft-body characters, levels that generate themselves, and characters driven by language models.",
-      "I lead Singleton Games, a small indie team. Before game development I studied civil engineering and ran my family's construction business."
+      "I work mainly in Unity and Unreal Engine, and I also build games that run directly in the browser. Most of my projects start with an odd question: what if the controller is a phone, the hero is made of jelly, or the level writes itself?",
+      "I lead Singleton Games, a small indie team. Before that I studied civil engineering and ran my family's construction business, so my levels rarely collapse."
     ],
     email: "jagadeesanmello@gmail.com",
     phone: "+91 63826 80129",
@@ -274,6 +274,19 @@ window.CONTENT = {
       { id: "phone", name: "Phone", color: "#41d3c9" },
       { id: "sword", name: "Pixel sword", color: "#7fd4ff" }
     ]
+  },
+
+  /* The home page: the ride around the small planet and the lighter texts. */
+  home: {
+    ride: ["kaatru", "my-gecko", "chroma-crate-clear", "big-temple", "apple-verse", "heap", "dealloc", "magzzele"],      // one billboard each, in this order
+    tips: {
+      "kaatru": "The sail is not a hiding place.", "my-gecko": "The gecko has never judged anyone.", "chroma-crate-clear": "Every level can be solved. I checked, with maths.", "big-temple": "The giant Nandi does not move. We think.",
+      "apple-verse": "Avoid the rotten ones. Also good life advice.", "heap": "Have you tried turning your world off and on again?", "dealloc": "Helping costs pixels. Help anyway.", "magzzele": "Needs exactly two people. Arguing counts as co-op."
+    },
+    say: { start: "Scroll to ride. No licence needed.", fast: "Easy! You just skipped my best game.", back: "Reverse? Forgot your keys?", cow: "After you, madam.", jump: "Not a bug!", idle: ["Take your time, the battery is full.", "I can wait. I once compiled shaders.", "Is this a loading screen for you too?"], coins: "They buy nothing, by the way." },
+    quit: ["Quit? Really?", "Error: quit() is not implemented"],
+    bugs: ["Hair physics take up half the frame budget.", "Says \"one last feature\" at 3 a.m.", "Cannot walk past a filter coffee stall."],
+    notes: ["Known issue: there can only be one Singleton.", "Removed: sleep.", "Known issue: your face is in the game.", "Still downloading. Do not turn off your student.", "Real deadlines, real concrete.", "Still useful for levels that must not fall down.", "Initial release."]
   },
 
   /* category drives the filter chips. image: optional path/URL (16:9 looks best). */

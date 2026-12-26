@@ -45,17 +45,23 @@ A fantasy landscape around Singleton HQ: Spring Vale, Emerald Falls, Coral Lagoo
 
 ## 3D Jagadeesan
 - Sculpted in Blender ([`tools/people`](tools/people/README.md)) with a full wardrobe: 15 tops, 6 trousers, 6 pairs of shoes, hats, glasses, neck and hand items. Colours and names are in `content.js → wardrobe`.
-- `assets/js/jack3d.js` shows him in the opening, with light for day, evening and night; the outfit chosen there is worn in the 3D world too. `viewer.js` is the model viewer, `people.js` holds skeleton, material and facial expressions, `emotes.js` the twelve emotes and how villagers answer them.
+- `assets/js/jack3d.js` shows him in the opening, with light for day, evening and night; the outfit chosen there is worn in the 3D world too. `people.js` holds skeleton, material and facial expressions, `emotes.js` the twelve emotes and how villagers answer them.
 - The rough models load first, the fine ones follow. Phones only load the rough ones in the world.
 - Without WebGL a picture of him (`assets/media/me/velvet.webp`) is shown.
 - Rendering pauses when the tab is hidden or Jagadeesan is scrolled off screen (saves battery).
+
+## The ride (home page)
+- Scrolling flies through the opening picture to a small planet and drives the bike past eight billboards. `assets/js/ride.js` is the camera, bike, sky, signs and coins; `assets/js/planet.js` builds the planet; `home.js` moves the page elements on top.
+- Which projects stand on the planet, the loading tips and all jokes are in `data/content.js` under `home`.
+- The models come from the 3D world: `python3 tools/ride/pack.py` picks the ones it needs into `assets/ride/` (about 1.5 MB). Run it again after changing the world's models.
+- Without WebGL, or with animations switched off, the page skips the ride and shows the project list.
 
 ## Test locally
 Run `python -m http.server` in this folder, then open http://localhost:8000.
 (Double-clicking `index.html` works too, but browsers block the 3D module from disk, so you'll see the 2D Jagadeesan.)
 
 ## Look
-- Pictures from the 3D world carry the design, everything else is quiet: Marcellus for titles, Hanken Grotesk for text, evergreen and white. Colours are at the top of `assets/css/site.css`; `assets/css/world.css` holds the menus of the game.
+- Pictures from the 3D world carry the design, panels and buttons look like road signs: Anybody for titles, Hanken Grotesk for text; asphalt, sign red, sign blue and coin yellow. Colours are at the top of `assets/css/site.css`; `assets/css/world.css` holds the menus of the game.
 - **Living pictures** (`assets/js/living.js`): every picture in `assets/media/scenes/` comes with a second file `-d.webp` that says how near each pixel is. From that the browser draws the view a little from the side, so it shifts like a real space with the mouse, the phone or the page. His name stands inside the opening picture, behind everything that is nearer. Without WebGL the plain picture stays, and visitors who switched off animations see a still page.
 - The pictures were taken inside the game with [`tools/world/pictures`](tools/world/README.md#4-pictures-for-the-website), so they can be retaken after the world changes.
 - `assets/img/share.jpg` is the picture shown when somebody shares the link.

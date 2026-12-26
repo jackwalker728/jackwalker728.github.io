@@ -94,65 +94,10 @@
     const list = C.outfits || [];
     return (!id || id === "random") ? pick(list) : (list.find(o => o.id === id) || list[0]);
   }
-  const CURLS = [[100,20,22],[76,26,21],[124,26,21],[54,40,20],[146,40,20],[40,60,18],[160,60,18],[36,82,15],[164,82,15],
-                 [64,50,18],[136,50,18],[88,40,18],[112,40,18],[100,48,16],[78,57,14],[122,57,14],[60,70,12],[140,70,12]];
   function jackSVG(f) {
-    f = f || outfitFor();
-    const uid = Math.random().toString(36).slice(2, 7);
-    const skin = "#8b5a3c", shade = "#6b4128", hair = "#15100e", top = f.jacket || f.shirt;
-    const fill = f.style === "polo" ? `url(#p${uid})` : top;
-    let detail = "";
-    if (f.style === "bandhgala") detail =
-      `<rect x="89" y="150" width="22" height="66" fill="${f.shirt}"/><rect x="82" y="142" width="36" height="12" rx="5" fill="${f.jacket}"/>
-       <g fill="#e2b04a"><circle cx="86" cy="170" r="2.4"/><circle cx="86" cy="186" r="2.4"/><circle cx="86" cy="202" r="2.4"/></g>
-       <g fill="#a3283b"><circle cx="117" cy="172" r="2"/><circle cx="117" cy="188" r="2"/><circle cx="117" cy="204" r="2"/></g>`;
-    else if (f.style === "suit") detail =
-      `<polygon points="84,148 116,148 100,196" fill="${f.shirt}"/><polygon points="97,152 103,152 106,186 100,196 94,186" fill="${f.tie}"/>
-       <path d="M84 148L100 196M116 148L100 196" stroke="#000" stroke-opacity=".4" stroke-width="3"/><rect x="120" y="172" width="12" height="4" rx="1" fill="#2c3050"/>`;
-    else if (f.style === "polo") detail =
-      `<polygon points="82,146 100,160 118,146 112,139 88,139" fill="#232d46"/><path d="M100 160V178" stroke="#1b2336" stroke-width="2"/>`;
-    else detail =
-      `<circle cx="100" cy="184" r="11" fill="none" stroke="#2b2b2b" stroke-width="1.6"/><path d="M93 184q3.5-5 7 0t7 0M96 179h0M104 179h0" stroke="#2b2b2b" stroke-width="1.6" stroke-linecap="round" fill="none"/>`;
-    const watch = f.style === "suit" ? "" : `<rect x="43" y="199" width="18" height="5" rx="2" fill="#ebe8e2"/>`;
-    const curls = CURLS.map(([x, y, r]) =>
-      `<circle cx="${x}" cy="${y}" r="${r}"/><path d="M${x - r * .5} ${y + r * .1}a${r * .5} ${r * .5} 0 0 1 ${r * .85} -${r * .35}" stroke="#3a2a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>`).join("");
-    return `<svg class="jk" viewBox="0 0 200 270" role="img" aria-label="Cartoon Jagadeesan wearing ${esc(f.name)}">
-<defs><pattern id="p${uid}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${f.shirt}"/><path d="M0 0L10 10M10 0L0 10" stroke="#fff" stroke-opacity=".12"/><circle cx="5" cy="5" r="1.6" fill="${f.dots || "#fff"}"/></pattern></defs>
-<ellipse cx="100" cy="262" rx="48" ry="6" fill="#000" opacity=".28"/>
-<g class="jk-body">
- <rect x="74" y="208" width="22" height="44" rx="8" fill="${f.pants}"/><rect x="104" y="208" width="22" height="44" rx="8" fill="${f.pants}"/>
- <ellipse cx="85" cy="252" rx="15" ry="7" fill="${f.shoes}"/><ellipse cx="115" cy="252" rx="15" ry="7" fill="${f.shoes}"/>
- <rect x="42" y="156" width="20" height="50" rx="10" fill="${fill}"/><rect x="138" y="156" width="20" height="50" rx="10" fill="${fill}"/>
- <rect x="58" y="146" width="84" height="72" rx="24" fill="${fill}"/>${detail}
- <circle cx="52" cy="210" r="9" fill="${skin}"/><circle cx="148" cy="210" r="9" fill="${skin}"/>${watch}
- <rect x="88" y="132" width="24" height="18" fill="${shade}"/>
- <g class="jk-head">
-  <ellipse cx="54" cy="104" rx="8" ry="11" fill="${shade}"/><ellipse cx="146" cy="104" rx="8" ry="11" fill="${shade}"/>
-  <ellipse cx="100" cy="100" rx="46" ry="50" fill="${skin}"/>
-  <ellipse cx="70" cy="118" rx="6" ry="3" fill="#c46a55" opacity=".35"/><ellipse cx="130" cy="118" rx="6" ry="3" fill="#c46a55" opacity=".35"/>
-  <path d="M72 90Q82 84 92 89M108 89Q118 84 128 90" stroke="${hair}" stroke-width="5" stroke-linecap="round" fill="none"/>
-  <g class="jk-blink"><ellipse cx="82" cy="103" rx="7.5" ry="6.5" fill="#fff8f0"/><ellipse cx="118" cy="103" rx="7.5" ry="6.5" fill="#fff8f0"/>
-   <g class="jk-pupils"><circle cx="82" cy="104" r="3.8" fill="#1a1210"/><circle cx="118" cy="104" r="3.8" fill="#1a1210"/><circle cx="83.3" cy="102.6" r="1.1" fill="#fff"/><circle cx="119.3" cy="102.6" r="1.1" fill="#fff"/></g></g>
-  <path d="M100 106Q97 116 94 119Q100 123 106 119" stroke="${shade}" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <path d="M55 104C56 134 74 156 100 158C126 156 144 134 145 104C141 112 139 124 128 130C118 134 112 127 100 127C88 127 82 134 72 130C61 124 59 112 55 104Z" fill="${hair}" opacity=".93"/>
-  <path d="M84 129Q92 122 100 125Q108 122 116 129Q108 127 100 128Q92 127 84 129Z" fill="${hair}"/>
-  <path d="M89 133Q100 144 111 133Q100 137 89 133Z" fill="#fff" stroke="#3a1d16" stroke-width="1.5" stroke-linejoin="round"/>
-  <g class="jk-hair" fill="${hair}">${curls}</g>
- </g>
-</g></svg>`;
+    f = f || outfitFor(); return `<img class="jk" src="assets/media/me/${f.id}.webp" width="760" height="950" alt="Jagadeesan in his ${esc(f.name)} outfit">`;
   }
 
-  /* eyes follow the pointer (rAF-throttled) */
-  let mx = innerWidth / 2, my = innerHeight / 3, raf = 0;
-  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
-  function look() {
-    raf = 0;
-    $$(".jk-pupils").forEach(p => {
-      const r = p.ownerSVGElement.getBoundingClientRect(); if (!r.width) return;
-      const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height * .38), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 300) * 2.6;
-      p.setAttribute("transform", `translate(${(dx / d * k).toFixed(2)} ${(dy / d * k).toFixed(2)})`);
-    });
-  }
 
   /* ---------- Toast ---------- */
   let tt;

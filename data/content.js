@@ -241,41 +241,54 @@ window.CONTENT = {
   ],
 
   /* 3D wardrobe — visitors mix & match. First item in hats/glasses/neck/hand = "none".
-     top styles: bandhgala | tee | polo | suit | hoodie | kurta | jersey
+     top styles: bandhgala | hoodie | tee | campus | rider | denim | varsity | puffer | beach | suit | sherwani | kurta | veshti | polo | jersey
+     pants styles: chinos | jeans | joggers | cargo | shorts — shoe styles: sneakers | loafers | crocs | boots | sandals
      "word" is used to build funny outfit names like "Cowboy Nerdy Hoodie Hacker". */
   wardrobe: {
-    skin: "#8b5a3c", hair: "#1a1311",
+    skin: "#a0684d", skinTone: "#995f45", hair: "#1f1a1a",
     tops: [
-      { id: "velvet", name: "Velvet Boss",    style: "bandhgala", color: "#7d1526", shirt: "#f3efe7", accent: "#e2b04a" },
-      { id: "tee",    name: "Weekend Rider",  style: "tee",       color: "#f4f4f1", accent: "#2b2b2b" },
-      { id: "polo",   name: "Sofa Mode",      style: "polo",      color: "#2f3b59", accent: "#f0a04b" },
-      { id: "suit",   name: "Interview Mode", style: "suit",      color: "#1f1e26", shirt: "#f2c6c4", accent: "#111015" },
-      { id: "hoodie", name: "Hoodie Hacker",  style: "hoodie",    color: "#2fb3a9", accent: "#ffffff" },
-      { id: "kurta",  name: "Festival Kurta", style: "kurta",     color: "#f2b84b", accent: "#b52f46" },
-      { id: "jersey", name: "Team Singleton", style: "jersey",    color: "#d43c55", accent: "#ffffff", number: "404" }
+      { id: "velvet",   name: "Velvet Boss",     style: "bandhgala", color: "#7d1526", shirt: "#f3efe7", accent: "#e2b04a" },
+      { id: "hoodie",   name: "Hoodie Hacker",   style: "hoodie",    color: "#c8321f", shirt: "#17383d", accent: "#c39a6b" },
+      { id: "tee",      name: "Weekend Rider",   style: "tee",       color: "#e9e7e1", accent: "#26262e" },
+      { id: "maroon",   name: "Campus Maroon",   style: "campus",    color: "#5e2230", accent: "#ffffff" },
+      { id: "rider",    name: "Night Rider",     style: "rider",     color: "#26252c", accent: "#d3283a" },
+      { id: "denimj",   name: "Denim Days",      style: "denim",     color: "#4a74ad", shirt: "#f1efe9", accent: "#ffffff" },
+      { id: "varsity",  name: "Varsity Dev",     style: "varsity",   color: "#8f1f33", shirt: "#f1e6cf", accent: "#20202a" },
+      { id: "puffer",   name: "Snow Puffer",     style: "puffer",    color: "#ef7d2f", accent: "#23242c" },
+      { id: "beach",    name: "Marina Breeze",   style: "beach",     color: "#1fa3a0", accent: "#ffffff" },
+      { id: "suit",     name: "Interview Mode",  style: "suit",      color: "#2b2b38", shirt: "#f2b9b8", accent: "#17161d" },
+      { id: "sherwani", name: "Wedding Star",    style: "sherwani",  color: "#f0e4c8", accent: "#c9973a" },
+      { id: "kurta",    name: "Festival Kurta",  style: "kurta",     color: "#f2b84b", accent: "#b52f46" },
+      { id: "veshti",   name: "Pongal Morning",  style: "veshti",    color: "#f4f2ec", accent: "#ffffff" },
+      { id: "polo",     name: "Sofa Mode",       style: "polo",      color: "#2f3b59", accent: "#f0a04b" },
+      { id: "jersey",   name: "Team Singleton",  style: "jersey",    color: "#d43c55", accent: "#ffffff" }
     ],
     pants: [
-      { id: "beige", name: "Chinos", color: "#c9b38c" }, { id: "black", name: "Black jeans", color: "#1d1d24" },
-      { id: "denim", name: "Denim", color: "#3b5a8a" },  { id: "joggers", name: "Joggers", color: "#5a5a66" }
+      { id: "beige", name: "Chinos", style: "chinos", color: "#c9b38c" }, { id: "black", name: "Black jeans", style: "jeans", color: "#24262f" },
+      { id: "denim", name: "Denim", style: "jeans", color: "#3b5a8a" },   { id: "joggers", name: "Joggers", style: "joggers", color: "#5a5a66" },
+      { id: "cargo", name: "Cargo pants", style: "cargo", color: "#6d7350" }, { id: "shorts", name: "Shorts", style: "shorts", color: "#2f6f73" }
     ],
     shoes: [
-      { id: "white", name: "Sneakers", color: "#eeeae2" }, { id: "brown", name: "Loafers", color: "#3a2a20" },
-      { id: "red", name: "Red kicks", color: "#d43c55" },  { id: "crocs", name: "Crocs", color: "#8d8b86" }
+      { id: "white", name: "Sneakers", style: "sneakers", color: "#efe9df" }, { id: "brown", name: "Loafers", style: "loafers", color: "#4a2c1c" },
+      { id: "red", name: "Red kicks", style: "sneakers", color: "#d43c55" },  { id: "crocs", name: "Crocs", style: "crocs", color: "#8d8b86" },
+      { id: "boots", name: "Boots", style: "boots", color: "#a8713e" },       { id: "sandals", name: "Sandals", style: "sandals", color: "#7a4a2a" }
     ],
     hats: [
       { id: "none", name: "No hat" },
       { id: "cap", name: "Cap", word: "Sporty", color: "#d43c55" },
-      { id: "beanie", name: "Beanie", word: "Cozy", color: "#41d3c9" },
+      { id: "beanie", name: "Beanie", word: "Cozy", color: "#41b8b0" },
       { id: "cowboy", name: "Cowboy hat", word: "Cowboy", color: "#9a6532" },
+      { id: "helmet", name: "Riding helmet", word: "Fearless", color: "#d3283a" },
       { id: "crown", name: "Crown", word: "Royal", color: "#f3b94d" },
       { id: "headphones", name: "Headphones", word: "Lo-fi", color: "#d43c55" },
-      { id: "party", name: "Party hat", word: "Party", color: "#7b5cff" }
+      { id: "party", name: "Party hat", word: "Party", color: "#7b5cff" },
+      { id: "santa", name: "Santa hat", word: "Jolly", color: "#d3283a" }
     ],
     glasses: [
       { id: "none", name: "No glasses" },
       { id: "round", name: "Round", word: "Scholarly", color: "#c9a14a" },
-      { id: "shades", name: "Shades", word: "Cool", color: "#111111" },
-      { id: "nerd", name: "Nerd frames", word: "Nerdy", color: "#111111" },
+      { id: "shades", name: "Shades", word: "Cool", color: "#1b1b1f" },
+      { id: "nerd", name: "Nerd frames", word: "Nerdy", color: "#1b1b1f" },
       { id: "3d", name: "3D glasses", word: "Retro", color: "#f4f4f1" },
       { id: "vr", name: "VR headset", word: "Virtual", color: "#41d3c9" }
     ],
@@ -284,14 +297,14 @@ window.CONTENT = {
       { id: "chain", name: "Gold chain", word: "Bling", color: "#f3b94d" },
       { id: "scarf", name: "Scarf", word: "Windy", color: "#d43c55" },
       { id: "bowtie", name: "Bow tie", word: "Fancy", color: "#7b5cff" },
-      { id: "lanyard", name: "Jam badge", word: "Jam-ready", color: "#41d3c9" }
+      { id: "lanyard", name: "College ID", word: "Jam-ready", color: "#22356a" }
     ],
     hand: [
       { id: "none", name: "Empty" },
       { id: "controller", name: "Controller", color: "#d43c55" },
       { id: "coffee", name: "Filter coffee", color: "#9a6532" },
       { id: "phone", name: "Phone", color: "#41d3c9" },
-      { id: "sword", name: "Pixel sword", color: "#dfe8f2" }
+      { id: "sword", name: "Pixel sword", color: "#7fd4ff" }
     ]
   },
 

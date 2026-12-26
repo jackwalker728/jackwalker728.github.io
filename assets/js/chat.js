@@ -1,6 +1,6 @@
 /* "Ask Jagadeesan" chat — instant built-in answers + optional real AI (Cloudflare Worker). */
 (() => {
-  const { C, A, $, esc, jackSVG, outfitFor } = window.Jack;
+  const { C, A, $, esc } = window.Jack;
   const CH = C.chat || {}, P = C.profile;
   const STORE = "jack.chat.v1", AI_CAP = 25;
 
@@ -54,7 +54,7 @@
   try { const s = JSON.parse(sessionStorage.getItem(STORE) || "{}"); hist = s.hist || []; aiUsed = s.aiUsed || 0; } catch (e) {}
   const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify({ hist: hist.slice(-30), aiUsed })); } catch (e) {} };
 
-  const face = jackSVG(outfitFor("velvet")).replace('viewBox="0 0 200 270"', 'viewBox="24 0 152 152"');
+  const face = `<img src="assets/media/me/face.webp" width="192" height="192" alt="">`;
   const fab = document.createElement("button");
   fab.className = "chat-fab"; fab.setAttribute("aria-label", "Ask Jagadeesan a question"); fab.setAttribute("aria-expanded", "false");
   fab.innerHTML = `<span class="chat-face">${face}</span><span class="chat-fab-t">Ask Jagadeesan</span>`;

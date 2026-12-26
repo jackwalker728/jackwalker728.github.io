@@ -1,0 +1,20 @@
+/* Bikes and cars, modelled in Blender (tools/people): one mesh with a few bones (body, wheels, steering), one sheet of glass. */
+import { THREE } from "./people.js";
+const rgb = h => { const v = parseInt(h.slice(1), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; };
+export class Garage {
+  /* mat = the soft material; glass = a see-through one */
+  constructor(pack, mat, glass) { this.pack = pack; this.mat = mat; this.glass = glass; this.cache = new Map(); }
+  geometry(name, color, lod) {
+    const key = name + color + lod; let g = this.cache.get(key); if (g) return g; const q = this.pack.pick(name, lod); if (!this.pack.want(q)) return null; const d = this.pack.done.get(q), c = color ? rgb(color) : [255, 255, 255], col = d.col.slice(); for (let i = 0; i < d.n; i++) { if (d.slot[i]) for (let k = 0; k < 3; k++) col[i * 4 + k] = col[i * 4 + k] * c[k] / 255; col[i * 4 + 3] = 0; }
+    g = new THREE.BufferGeometry(); const A = (q, a, s, z) => g.setAttribute(q, new THREE.BufferAttribute(a, s, z)); A("position", d.pos, 3); A("normal", d.nrm, 4, true); A("aUv", d.uv, 2, true); A("aCol", col, 4, true); A("aMat", d.mat, 4, true); A("aTan", d.tan, 4, true); A("skinIndex", d.si, 4); A("skinWeight", d.sw, 4, true); g.setIndex(new THREE.BufferAttribute(d.n > 65535 ? d.ix : new Uint16Array(d.ix), 1)); g.computeBoundingSphere(); this.cache.set(key, g); return g;
+  }
+  /* scale = world units per metre. g stands on the road; body is what leans and carries people (in world units) */
+  make(name, color, lod = 0, scale = 1) {
+    const H = this.pack.head.vehicles[name], g = new THREE.Group(), body = new THREE.Group(), floor = new THREE.Group(), cab = new THREE.Group(), loose = n => name !== "bike" && /^(wheel\d|steer)/.test(n); g.add(floor, body); body.add(cab); floor.scale.setScalar(scale); cab.scale.setScalar(scale);
+    const B = H.bones.map((n, i) => { const b = new THREE.Bone(); b.name = n; return b; }), at = n => H.joint[H.bones.indexOf(n)]; B.forEach((b, i) => { const j = H.joint[i], p = H.parent[i], par = p < 0 || (loose(b.name) && !loose(H.bones[p])) ? null : B[p], q = par ? H.joint[p] : [0, 0, 0]; b.position.set(j[0] - q[0], j[1] - q[1], j[2] - q[2]); (par || (loose(b.name) ? floor : cab)).add(b); }); const b = Object.fromEntries(B.map(k => [k.name, k]));
+    const inv = H.joint.map(j => new THREE.Matrix4().makeTranslation(-j[0], -j[1], -j[2])), geo = this.geometry(name, color, lod), m = new THREE.SkinnedMesh(geo, this.mat); floor.add(m); g.updateMatrixWorld(true); m.bind(new THREE.Skeleton(B, inv), new THREE.Matrix4()); m.boundingSphere = geo.boundingSphere.clone(); m.boundingSphere.radius *= 1.25; m.computeBoundingSphere = () => { };
+    let gl = null; const e = this.pack.done.get(name + ".glass"); if (e && this.glass) { const k = name + ".glass"; let q = this.cache.get(k); if (!q) { q = new THREE.BufferGeometry(); q.setAttribute("position", new THREE.BufferAttribute(e.pos, 3)); q.setAttribute("normal", new THREE.BufferAttribute(e.nrm, 4, true)); q.setIndex(new THREE.BufferAttribute(new Uint32Array(e.ix), 1)); this.cache.set(k, q); } gl = new THREE.Mesh(q, this.glass); gl.renderOrder = 2; cab.add(gl); }
+    const ax = {}; for (const [n, a] of Object.entries(H.axis || {})) ax[n] = new THREE.Vector3(...a); const spot = (p, on) => { const o = new THREE.Object3D(), j = on ? at(on) : [0, 0, 0]; o.position.set(p[0] - j[0], p[1] - j[1], p[2] - j[2]); (on ? b[on] : cab).add(o); return o; }, grip = b.fork ? "fork" : "wheelHand", holds = { hands: H.hands.map(p => spot(p, grip)), feet: H.feet.map(p => spot(p)), foot: H.foot };
+    const v = { g, body, mesh: m, glassMesh: gl, info: H, wheels: B.filter(k => /^wheel\d/.test(k.name)), lod, holds, seat: H.seat.map(q => q * scale), wr: H.wr * scale, st: 0, steer(a) { v.st = a; for (const n in ax) b[n].quaternion.setFromAxisAngle(ax[n], n === "wheelHand" ? -a * 2.3 : a); }, detail: l => { if (v.lod === l) return; const q = this.geometry(name, color, l); if (q) { v.lod = l; m.geometry = q; } } }; return v;
+  }
+}

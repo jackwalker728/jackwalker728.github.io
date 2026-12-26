@@ -9,7 +9,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1225">
+<script type="importmap">{"imports":{"./assets/js/jack3d.js":"./assets/js/jack3d.js?v=1227","./assets/js/people.js":"./assets/js/people.js?v=1227","./assets/js/emotes.js":"./assets/js/emotes.js?v=1227"}}</script>
+<link rel="stylesheet" href="assets/css/style.css?v=1227">
 </head>
 <body class="landing">
 <div class="bg" aria-hidden="true"></div>
@@ -40,15 +41,16 @@
     <p class="hint" id="oname"></p>
     <div class="wd-btns">
       <button class="chip" id="shuffle">🎲 Shuffle</button>
+      <button class="chip" id="emote" hidden>😄 Emote</button>
       <button class="chip" id="wd-toggle" hidden aria-expanded="false">👕 Wardrobe</button>
     </div>
     <div class="wardrobe" id="wardrobe" hidden></div>
   </section>
 </main>
 
-<script src="data/content.js?v=1225"></script>
-<script src="assets/js/common.js?v=1225"></script>
-<script src="assets/js/chat.js" defer></script>
+<script src="data/content.js?v=1227"></script>
+<script src="assets/js/common.js?v=1227"></script>
+<script src="assets/js/chat.js?v=1227" defer></script>
 <script>
 (() => {
   const { C, A, $, pick, jackSVG, toast } = Jack, P = C.profile;
@@ -60,11 +62,11 @@
   const stage = $("#jack"), bubble = $("#bubble");
   let oi = Math.floor(Math.random() * C.outfits.length);
   const draw = () => { const f = C.outfits[oi]; stage.innerHTML = jackSVG(f); $("#oname").textContent = `Outfit: ${f.name} · tap me`; };
-  const say = t => { bubble.textContent = t; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop"); };
+  let j3d = null, lookName = null;
+  const say = t => { j3d?.say(t); bubble.textContent = t; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop"); };
   draw(); say(pick(C.lines.greet));
 
   // 2D fallback shows instantly; the 3D Jagadeesan replaces it once loaded
-  let j3d = null, lookName = null;
   const poke = () => {
     if (j3d) return j3d.poke();
     oi = (oi + 1) % C.outfits.length; draw(); stage.firstElementChild.classList.add("poked"); A.sfx("boing"); say(pick(C.lines.poke));
@@ -77,13 +79,13 @@
   const SLOTS = [["top", "Top", W.tops], ["hat", "Hat", W.hats], ["glasses", "Glasses", W.glasses], ["neck", "Neck", W.neck], ["hand", "Holding", W.hand], ["pants", "Pants", W.pants], ["shoes", "Shoes", W.shoes]];
   const label = l => { $("#oname").textContent = `${lookName(W, l)} · tap me`; };
   const syncChips = () => { const l = j3d.look; wd.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", l[c.dataset.slot] === c.dataset.id)); };
-  import("./assets/js/jack3d.js").then(m => {
+  import("./assets/js/jack3d.js").then(async m => {
     lookName = m.lookName;
-    j3d = m.mountJack3D(stage, { wardrobe: W, look: m.randomLook(W), onPoke: l => { A.sfx("boing"); say(pick(C.lines.poke)); label(l); setTimeout(syncChips, 400); } });
+    j3d = await m.mountJack3D(stage, { wardrobe: W, look: m.randomLook(W), onPoke: l => { A.sfx("boing"); say(pick(C.lines.poke)); label(l); setTimeout(syncChips, 400); } });
     stage.classList.add("is-3d"); label(j3d.look);
-    wd.innerHTML = SLOTS.map(([k, t, list]) => `<div class="wd-row"><span>${t}</span><div class="wd-chips">${list.map(i => `<button class="chip" data-slot="${k}" data-id="${i.id}">${Jagadeesan.esc(i.name)}</button>`).join("")}</div></div>`).join("");
+    wd.innerHTML = SLOTS.map(([k, t, list]) => `<div class="wd-row"><span>${t}</span><div class="wd-chips">${list.map(i => `<button class="chip" data-slot="${k}" data-id="${i.id}">${Jack.esc(i.name)}</button>`).join("")}</div></div>`).join("");
     syncChips();
-    $("#wd-toggle").hidden = false;
+    $("#wd-toggle").hidden = $("#emote").hidden = false; $("#emote").onclick = () => { const e = j3d.emote(); $("#emote").textContent = `${e[0]} ${e[2]}`; A.sfx("pop"); };
     $("#wd-toggle").onclick = () => { const open = wd.hidden; wd.hidden = !open; $("#wd-toggle").setAttribute("aria-expanded", open); A.sfx(open ? "open" : "click"); };
     wd.addEventListener("click", e => { const c = e.target.closest(".chip"); if (!c) return; j3d.setLook({ [c.dataset.slot]: c.dataset.id }); A.sfx("click"); label(j3d.look); syncChips(); });
   }).catch(err => console.warn("3D Jagadeesan unavailable, using 2D", err));

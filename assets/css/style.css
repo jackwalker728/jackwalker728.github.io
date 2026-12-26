@@ -95,15 +95,15 @@ html.no-motion{scroll-behavior:auto}
 .sfx.a{top:8%;right:4%;transform:rotate(12deg);color:var(--gold)}
 .sfx.b{bottom:22%;left:2%;transform:rotate(-10deg);color:var(--velvet)}
 .vkana{position:absolute;right:-6px;top:6%;writing-mode:vertical-rl;font:400 13px/1 var(--fd);letter-spacing:.35em;color:var(--ink);opacity:.75;background:var(--card);border:2px solid var(--ink);padding:10px 4px}
-.jack-wrap{width:min(330px,70vw);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.jack-wrap{aspect-ratio:4/5;width:min(380px,78vw);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bubble{position:relative;background:var(--card);color:var(--ink);padding:11px 16px;border:3px solid var(--ink);border-radius:50% / 40%;font-weight:700;font-size:15px;line-height:1.4;max-width:300px;min-height:50px;margin-bottom:12px;box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center}
 .bubble::after{content:"";position:absolute;left:46%;bottom:-17px;width:22px;height:18px;background:var(--ink);clip-path:polygon(0 0,100% 0,25% 100%)}
 .bubble::before{content:"";position:absolute;left:calc(46% + 3px);bottom:-11px;width:15px;height:12px;background:var(--card);clip-path:polygon(0 0,100% 0,25% 100%);z-index:1}
 .bubble.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:.4}}
 .hint{font:600 12px var(--mono);color:var(--ink);margin-top:6px;background:var(--card);border:2px solid var(--ink);padding:2px 8px}
-.jack-wrap.is-3d{aspect-ratio:4/5;width:min(380px,78vw)}
-.wd-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.wd-btns{display:flex;gap:7px;justify-content:center;margin-top:12px}.wd-btns .chip{padding:8px 11px;white-space:nowrap}#emote{min-width:112px}
+@media(min-width:861px){.wd-btns{transform:translateX(-34px)}}
 .wardrobe{width:min(440px,92vw);margin-top:14px;padding:12px;background:var(--card);border:3px solid var(--ink);box-shadow:var(--shadow);text-align:left}
 .wd-row{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;padding:5px 0;border-bottom:1.5px dashed rgba(20,17,19,.25)}
 .wd-row:last-child{border:0}
@@ -113,19 +113,14 @@ html.no-motion{scroll-behavior:auto}
 .wd-chips .chip{white-space:nowrap;padding:4px 10px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
 @media(max-width:860px){
   .hero{grid-template-columns:1fr;min-height:0;gap:8px}
-  .stage{order:-1}.jack-wrap{width:min(200px,52vw)}.jack-wrap.is-3d{width:min(260px,64vw)}
+  .stage{order:-1}.jack-wrap{width:min(260px,64vw)}
   .door .time{display:none}.door{grid-template-columns:auto 1fr}.vkana{display:none}
 }
 @media(max-width:560px){.door-world:has(.view){grid-template-columns:auto 1fr;padding-top:146px}.door-world .view{inset:0 0 auto;height:134px;clip-path:polygon(0 0,100% 0,100% 84%,0 100%)}.door-world .view i{clip-path:polygon(0 0,100% 0,100% calc(84% - 4px),0 calc(100% - 4px))}}
 
-/* cartoon character (SVG fallback) */
-.jk{display:block;width:100%;height:auto;overflow:visible}
-.jk-body{animation:bob 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:100px 262px}
-.jk-hair{animation:hair 2.8s ease-in-out infinite;transform-box:view-box;transform-origin:100px 70px}
-.jk-blink{animation:blink 4.6s infinite;transform-box:view-box;transform-origin:100px 103px}
-@keyframes bob{50%{transform:translateY(-4px) scaleY(1.012)}}
-@keyframes hair{50%{transform:translateY(-1.5px) scale(1.025)}}
-@keyframes blink{0%,94%,100%{transform:scaleY(1)}96.5%{transform:scaleY(.1)}}
+/* pictures of the avatar: shown until the 3D one is ready, and on the portfolio page */
+.jk{display:block;width:100%;height:auto}
+.mini-jack .jk{aspect-ratio:3/5;object-fit:cover}
 .jk.poked{animation:squash .4s cubic-bezier(.3,1.6,.5,1)}
 @keyframes squash{0%{transform:scale(1.12,.86)}100%{transform:none}}
 
@@ -249,8 +244,7 @@ dialog .cover{aspect-ratio:21/9}
 .chat-fab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
 .chat-fab.hide{transform:scale(0);pointer-events:none}
 .chat-face{width:38px;height:38px;border-radius:50%;background:#f3e3cf;border:2.5px solid var(--ink);overflow:hidden;flex:none;display:block}
-.chat-face svg{width:100%;height:100%;display:block}
-.chat-face .jk-body,.chat-face .jk-hair{animation:none}
+.chat-face img{width:100%;height:100%;display:block}
 .chat{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:31;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 32px));height:min(560px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--paper);border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden;animation:chatIn .25s ease-out}
 .chat[hidden]{display:none}
 @keyframes chatIn{from{transform:translateY(16px) scale(.97);opacity:0}}

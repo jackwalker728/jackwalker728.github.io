@@ -24,13 +24,13 @@ Every edit you commit goes live automatically.
 
 ## Jagadeesan's World (open world)
 A fantasy landscape around Singleton HQ: Spring Vale, Emerald Falls, Coral Lagoon, Amber Desert, Maple Woods, Frost Peaks and Glow Hollow. One river, lakes, waterfalls, floating islands, and a new map every day.
-- All 255 models are made in Blender by the scripts in [`tools/world`](tools/world/README.md). Bark, moss, wood grain, rock and leaves are painted by code too.
+- The 214 landscape models are made in Blender by the scripts in [`tools/world`](tools/world/README.md), the people, animals and vehicles by [`tools/people`](tools/people/README.md). Bark, moss, wood grain, rock and leaves are painted by code too.
 - Real-time look: displaced ground and cliffs, soft shadows, ambient occlusion, water that mirrors the land and flows around rocks, mist under the falls, light shafts, glowing lanterns, day and night, aurora over the snow.
 - Every project has its own plaza, and the missions lead from one to the next. Zones, texts and quips come from `content.js`, so a new project gets a place by itself.
 - Things to do: ride bikes and drive cars, jump the ramps, glide down from the Cloud Garden, sit on a bench and listen, score a goal, join 7 hangouts, find tokens and bugs, play six 30-second mini-games at the arcade cabinets.
-- Controls: WASD or arrows, Shift to run, Space to jump, E to talk, sit or use, F for vehicles, M map, T time of day, H honk, 1 to 6 emotes. Drag to look around, wheel to zoom. Phones: left thumb walks, right thumb looks, pinch to zoom.
+- Controls: WASD or arrows, Shift to run, Space to jump, E to talk, sit or use, F for vehicles, M map, T time of day, H honk, emotes on 1 to 9, 0, - and =. Drag to look around, wheel to zoom. Phones: left thumb walks, right thumb looks, pinch to zoom.
 - Three quality levels are picked from the graphics chip; the resolution adapts while you play. Visitors can choose one under Settings.
-- After changing a file in `assets/js` or `assets/css`, raise the number in every `?v=` in `world.html` and `index.html`, so visitors get the new version right away.
+- After changing a file in `assets/js` or `assets/css`, raise the number in every `?v=` in the four HTML files, so visitors get the new version right away.
 
 ## Multiplayer (live world)
 - `world.html` with no `?seed` = today's shared live world: everyone who opens it that day is on the same map and sees each other.
@@ -45,8 +45,10 @@ A fantasy landscape around Singleton HQ: Spring Vale, Emerald Falls, Coral Lagoo
 - For real AI on any question, set up the free Cloudflare Worker: see `worker/README.md`, then paste its URL into `chat.workerUrl`.
 
 ## 3D Jagadeesan
-- `assets/js/jack3d.js`: cute chibi Jagadeesan built from code (no model files), toon-shaded. The world around him uses PBR materials, soft shadows and textured props (grass, asphalt, tiles, wood, stone).
-- The 2D Jagadeesan shows instantly and the 3D one swaps in once loaded. On very old devices without WebGL, the 2D one stays.
+- Sculpted in Blender ([`tools/people`](tools/people/README.md)) with a full wardrobe: 15 tops, 6 trousers, 6 pairs of shoes, hats, glasses, neck and hand items. Colours and names are in `content.js → wardrobe`.
+- `assets/js/jack3d.js` shows him on the home page, `people.js` holds skeleton, material and facial expressions, `emotes.js` the twelve emotes and how villagers answer them.
+- The rough models load first, the fine ones follow. Phones only load the rough ones in the world.
+- A picture of him (`assets/media/me/`) shows instantly and the 3D one swaps in once loaded. Without WebGL the picture stays.
 - Rendering pauses when the tab is hidden or Jagadeesan is scrolled off screen (saves battery).
 
 ## Test locally

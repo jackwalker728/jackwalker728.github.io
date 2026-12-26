@@ -113,7 +113,7 @@ def vehicle(f): V_ALL[f.__name__] = f; return f
 RED, DK, GR = "#ffffff", "#25252b", "#8b8e98"
 @vehicle
 def bike():
-    """Minnal: my own electric street bike"""
+    """my own electric street bike"""
     B = Veh("bike"); R = .318; zf, zr = .690, -.650; B.bone("body", (0, .55, 0)); sa = np.array([0, .945, .435]); ax = nrm([0, .945 - R, .435 - zf]); B.bone("fork", sa, "body"); B.axis["fork"] = np.round(ax, 4).tolist(); B.bone("wheel0", (0, R, zf), "fork"); B.bone("wheel1", (0, R, zr), "body")
     B.wheel("wheel0", (0, R, zf), R, .128, 0, 5, rim="#33333b", accent="#d2222f", split=True, rr=.74); B.wheel("wheel1", (0, R, zr), R, .188, 0, 5, rim="#33333b", accent="#d2222f", split=True, rr=.74)
     for z, b, x, rd in ((zf, "wheel0", .072, .155), (zr, "wheel1", .092, .115)):
@@ -166,7 +166,7 @@ def bike():
     for s in (1, -1): B.bar([(.040 * s, 1.000, -.690), (.098 * s, .985, -.715)], [.006, .010], "#ff9a2c", "lamp", "body", 6); B.bar([(.118 * s, .455, -.150), (.128 * s, .400, -.150), (.205 * s, .392, -.150)], [.012, .012, .0125], "#8b8e98", "metal", "body", 7); B.bar([(.150 * s, .392, -.150), (.212 * s, .392, -.150)], .0165, "#1a1a1e", "tyre", "body", 8)
     B.bar([(0, .990, -.640), (0, .900, -.740), (0, .850, -.775)], [.016, .013, .011], "#1f1f24", "flat", "body", 6); pM = rot(math.pi, .30); pc = np.array([0, .842, -.788]); B.solid(lambda q: rbox(q, pc, (.088, .042, .0045), .004, pM), pc - .11, pc + .11, .006, 60, "#f7f7f2", "gloss"); B.text("KA 03 JD", .040, pc + pM[:, 2] * .0055, pM, "#16161a", "flat", "body", .0008)
     B.bar([(-.110, .335, .020), (-.150, .190, -.090), (-.158, .150, -.120)], [.0105, .0090, .0110], "#2c2c33", "metal", "body", 6)
-    B.text("minnal", .052, (.166, .905, .085), np.stack([[0, -.05, -1.], [.16, .985, -.05], [.985, -.16, 0.]], 1), "#ffffff", "gloss", "body", .0010); B.text("minnal", .052, (-.166, .905, .085), np.stack([[0, .05, 1.], [-.16, .985, -.05], [-.985, -.16, 0.]], 1), "#ffffff", "gloss", "body", .0010)
+    B.text("sg", .052, (.166, .905, .085), np.stack([[0, -.05, -1.], [.16, .985, -.05], [.985, -.16, 0.]], 1), "#ffffff", "gloss", "body", .0010); B.text("sg", .052, (-.166, .905, .085), np.stack([[0, .05, 1.], [-.16, .985, -.05], [-.985, -.16, 0.]], 1), "#ffffff", "gloss", "body", .0010)
     K = .885; B.warp(lambda V: V * [1.12 * K, K, K]); B.shade(n=14, far=.20); B.info = dict(seat=[0, .985 * K, -.250 * K], hands=[[-.358 * K, 1.063 * K, .345 * K], [.358 * K, 1.063 * K, .345 * K]], feet=[[-.208 * K, .492 * K, -.215 * K], [.208 * K, .492 * K, -.215 * K]], foot=.28, wr=R * K, r=.8); return B
 
 def build_car(name, S):

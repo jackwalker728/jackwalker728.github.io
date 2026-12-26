@@ -88,7 +88,7 @@ for title, f, y, dx in (("Animals", "animals_items.pkl", -2.2, 1.1), ("Vehicles"
     for i, (n, h) in enumerate(heads.items()):
         at = ((i - (k - 1) / 2) * dx, y, 0); cc = coll(n.capitalize(), c); a = armature(n + " rig", h["bones"], h["parent"], h["joint"], cc, at); tint = {"*": dict(bike="#d8232f", suv="#3f7fd0", hatch="#3fb99a", roadster="#2f78d8").get(n, "#ffffff")}
         for p in (n, n + ".glass"):
-            if p in D: mesh(("Minnal bike" if p == "bike" else p), *D[p], h["bones"], a, cc, tint)
+            if p in D: mesh(("Electric bike" if p == "bike" else p), *D[p], h["bones"], a, cc, tint)
 # ---- light, camera, view
 w = bpy.data.worlds.new("Soft sky"); S.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (.72, .80, .95, 1); w.node_tree.nodes["Background"].inputs[1].default_value = .65; l = bpy.data.lights.new("Sun", "SUN"); l.energy = 3.2; l.angle = .15; o = bpy.data.objects.new("Sun", l); o.rotation_euler = (math.radians(48), math.radians(-18), math.radians(-28)); S.collection.objects.link(o)
 c = bpy.data.cameras.new("Camera"); c.lens = 70; o = bpy.data.objects.new("Camera", c); o.location = (0, -7.0, 1.25); o.rotation_euler = (math.radians(88), 0, 0); S.collection.objects.link(o); S.camera = o; S.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items] else "BLENDER_EEVEE"; S.view_settings.view_transform = "Standard"

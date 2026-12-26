@@ -7,8 +7,8 @@
   --text:var(--pine);--muted:#4d655c;--soft:#2b4a41;
   --velvet:var(--blossom);--gold:var(--lantern);--teal:#1b7a74;--blue:#2c6fb3;--r:14px;
   --shadow:0 5px 0 var(--timber2),0 14px 26px rgba(30,40,20,.2);--shadow-lg:0 7px 0 var(--timber2),0 22px 36px rgba(30,40,20,.26);--press:0 3px 0 var(--timber2);
-  --fd:"Caprasimo","Baloo Thambi 2",Georgia,serif;
-  --fb:"Alegreya Sans","Baloo Thambi 2",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fd:"Caprasimo",Georgia,serif;
+  --fb:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:var(--fb);
   /* planks: long grain, a lighter upper edge */
   --wood:linear-gradient(180deg,rgba(255,226,170,.38),transparent 14%,transparent 82%,rgba(40,18,6,.3)),repeating-linear-gradient(178.6deg,rgba(60,28,10,.16) 0 1px,transparent 1px 7px,rgba(255,214,150,.10) 7px 8px,transparent 8px 13px),linear-gradient(90deg,#94603a,#a56d43 38%,#8e5a35 71%,#9b653d);
@@ -50,7 +50,7 @@ html.no-motion{scroll-behavior:auto}
 .hero>section:first-child{align-self:center}
 .hello{color:#fff;text-shadow:0 2px 0 rgba(9,38,66,.55),0 0 24px rgba(9,38,66,.35)}
 .kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;font-weight:700;font-size:18px}
-.kicker b{font:700 27px/1.2 "Baloo Thambi 2",var(--fd);color:var(--lantern)}
+.kicker b{font:700 27px/1.2 var(--fd);color:var(--lantern)}
 .big{font:400 clamp(44px,6.1vw,82px)/1 var(--fd);margin:4px 0 14px;text-shadow:0 5px 0 rgba(9,38,66,.6),0 0 30px rgba(9,38,66,.35)}
 .big .nw{white-space:nowrap}.big em{font-style:normal}
 .tagline{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:31em;font-weight:700}

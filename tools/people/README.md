@@ -9,7 +9,7 @@ Needs `pip install bpy numpy scipy scikit-image opencv-python`, a full Blender a
 | `export_avatar.py` | Jagadeesan with his whole wardrobe → `assets/people/avatar.pack` |
 | `export_villagers.py` | 18 invented faces and their outfits → `villagers.pack`, `villagers_face.webp` |
 | `animals.py` | cow, deer, rabbit, ducks, penguin, crab, birds, koi, butterflies, sky whale → `animals.pack` |
-| `veh.py` | the Minnal electric bike and three cars → `vehicles.pack` |
+| `veh.py` | an electric bike and three cars → `vehicles.pack` |
 | `make_blend.py` | all of it as one Blender file with working skeletons |
 
 - `clay.py` builds a head as soft clay, `strokes.py` and `clay_ui.py` go over it with Blender's sculpt brushes, `heads.py` describes each villager.

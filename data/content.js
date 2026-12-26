@@ -185,7 +185,7 @@ window.CONTENT = {
       "Respawn point: not here. Drive carefully.",
       "Fun fact: every tree, rock and roof here was modelled by code in Blender."
     ],
-    coffee: ["Filter coffee acquired! Speed +40% for 20 seconds.", "Strong, sweet, frothy. You can now outrun a compile.", "Kaapi power! Your legs are now Unity's fixed timestep."],
+    coffee: ["Filter coffee acquired! Speed +40% for 20 seconds.", "Strong, sweet, frothy. You can now outrun a compile.", "Coffee power! Your legs are now Unity's fixed timestep."],
     cow: ["Moo. (Translation: 'nice portfolio')", "The cow stares into your soul. Respect.", "Moo. The cow has right of way and it knows it."],
     crash: ["Oops! Physics says hi.", "That tree was there first.", "Insurance does not cover procedural trees."],
     /* When two visitors' Jagadeesans meet in the live world. A = the Jagadeesan who walked up, B = the other one.

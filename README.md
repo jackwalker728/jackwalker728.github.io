@@ -56,5 +56,5 @@ Run `python -m http.server` in this folder, then open http://localhost:8000.
 (Double-clicking `index.html` works too, but browsers block the 3D module from disk, so you'll see the 2D Jagadeesan.)
 
 ## Look & resume
-- Storybook theme that matches the open world: wooden signs, lantern light, and one region of the world behind every section, from blossom morning to glowing night. The pictures in `assets/media/lands/` were taken inside the game. Fonts: Caprasimo, Alegreya Sans, Baloo Thambi 2 (Tamil). Colours are at the top of `assets/css/style.css`.
+- Storybook theme that matches the open world: wooden signs, lantern light, and one region of the world behind every section, from blossom morning to glowing night. The pictures in `assets/media/lands/` were taken inside the game. Fonts: Caprasimo, Alegreya Sans. Colours are at the top of `assets/css/style.css`.
 - `resume.html` is a one-page A4 resume driven by `CONTENT.resume` in `data/content.js`; the Download PDF button prints exactly one page. The QR code (`assets/img/qr-portfolio.svg`) opens the portfolio.

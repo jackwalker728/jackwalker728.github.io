@@ -54,6 +54,7 @@ A fantasy landscape around Singleton HQ: Spring Vale, Emerald Falls, Coral Lagoo
 - Scrolling flies through the opening picture to a small planet and drives the bike past eight billboards. `assets/js/ride.js` is the camera, bike, sky, signs and coins; `assets/js/planet.js` builds the planet; `home.js` moves the page elements on top.
 - Which projects stand on the planet, the loading tips and all jokes are in `data/content.js` under `home`.
 - The models come from the 3D world: `python3 tools/ride/pack.py` picks the ones it needs into `assets/ride/` (about 1.5 MB). Run it again after changing the world's models.
+- Behind the project list and the About part stands a sky with floating islands and clouds (`assets/media/sky`). They are rendered from the world's models by `tools/ride/sky.html`; their places and distances are the lists `DAY` and `NIGHT` in `home.js`.
 - Without WebGL, or with animations switched off, the page skips the ride and shows the project list.
 
 ## Test locally

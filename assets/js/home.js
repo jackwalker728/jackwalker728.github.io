@@ -1,7 +1,7 @@
 /* The portfolio page. Texts come from data/content.js, pictures from the world (assets/media/scenes), the moving pictures from living.js. */
 import { Living, calm } from "./living.js";
 const { C, A, $, $$, esc } = Jack, P = C.profile, tall = matchMedia("(max-aspect-ratio: 3/5)"), hover = matchMedia("(hover:hover)").matches, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
-const LOOK = { top: "velvet", pants: "beige", shoes: "brown", hat: "none", glasses: "none", neck: "none", hand: "none" };
+const NEAT = { top: "velvet", pants: "beige", shoes: "brown", hat: "none", glasses: "none", neck: "none", hand: "none" }, LOOK = (() => { try { return { ...NEAT, ...JSON.parse(localStorage.getItem("jack.look") || "{}") }; } catch (e) { return NEAT; } })();      // the outfit chosen here is worn in the 3D world too
 /* run f once, shortly before the element scrolls into view */
 const soon = (el, f, m = "700px") => { const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: m }); o.observe(el); };
 
@@ -25,11 +25,11 @@ tools.addEventListener("click", e => {
 });
 import("./jack3d.js").then(async m => {
   const W = C.wardrobe, closet = $("#closet"), cb = $("#closet-btn"), eb = $("#emote"); let later;
-  jack = await m.mountJack3D(me, { wardrobe: W, look: LOOK, light: time, onPoke: () => { A.sfx("boing"); clearTimeout(later); later = setTimeout(mark, 500); } }); me.classList.add("is-3d");
+  jack = await m.mountJack3D(me, { wardrobe: W, look: LOOK, light: time, room: .3, onPoke: () => { A.sfx("boing"); clearTimeout(later); later = setTimeout(mark, 500); } }); me.classList.add("is-3d");
   const hit = document.createElement("button"); hit.className = "hit"; hit.setAttribute("aria-label", "Change Jagadeesan's outfit"); hit.onclick = () => jack.poke(); me.append(hit);
   const SLOTS = [["top", "Top", W.tops], ["pants", "Trousers", W.pants], ["shoes", "Shoes", W.shoes], ["hat", "Hat", W.hats], ["glasses", "Glasses", W.glasses], ["neck", "Neck", W.neck], ["hand", "Holding", W.hand]];
   closet.innerHTML = `<dl>${SLOTS.map(([k, t, l]) => `<dt>${t}</dt><dd>${l.map(i => `<button data-slot="${k}" data-id="${i.id}">${esc(i.name)}</button>`).join("")}</dd>`).join("")}</dl>`;
-  const mark = () => { const l = jack.look; $$("button", closet).forEach(b => b.setAttribute("aria-pressed", l[b.dataset.slot] === b.dataset.id)); }; mark();
+  const mark = () => { const l = jack.look; try { localStorage.setItem("jack.look", JSON.stringify(l)); } catch (e) { } $$("button", closet).forEach(b => b.setAttribute("aria-pressed", l[b.dataset.slot] === b.dataset.id)); }; mark();
   const open = v => { closet.hidden = !v; cb.setAttribute("aria-expanded", v); }; cb.hidden = eb.hidden = false; cb.onclick = () => { open(closet.hidden); A.sfx("click"); }; addEventListener("keydown", e => { if (e.key === "Escape") open(false); }); hero.addEventListener("pointerdown", e => { if (!closet.hidden && !e.target.closest("#closet, #closet-btn, .hit")) open(false); });
   closet.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; jack.setLook({ [b.dataset.slot]: b.dataset.id }); A.sfx("click"); mark(); });
   eb.onclick = () => { jack.emote(); A.sfx("pop"); }; addEventListener("jack:say", e => jack.say(e.detail));

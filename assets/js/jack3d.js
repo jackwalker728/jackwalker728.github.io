@@ -24,11 +24,11 @@ export function randomLook(W, rnd = Math.random) {
   return { top: any(W.tops), pants: any(W.pants), shoes: any(W.shoes), hat: p(W.hats, .5), glasses: p(W.glasses, .6), neck: p(W.neck, .65), hand: p(W.hand, .6) };
 }
 
-export async function mountJack3D(el, { wardrobe: W, look, onPoke, light = "studio" } = {}) {
+export async function mountJack3D(el, { wardrobe: W, look, onPoke, light = "studio", room = 0 } = {}) {
   const phone = matchMedia("(max-width:760px)").matches, [pack, face] = await Promise.all([Pack.load(BASE + "avatar.pack"), loadFaces(BASE + "avatar_face.webp", phone ? 512 : 1024, 8)]);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" }); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
   const mat = softMat({ face, env: getEnv(renderer), envI: .5 }), kit = new AvatarKit(pack, mat, W); let L = { ...(look || randomLook(W)) }; await kit.ready(L, 1);      // the rough version shows first, the fine one follows
-  const cv = renderer.domElement; cv.style.cssText = "width:100%;height:100%;display:block;touch-action:manipulation";
+  const cv = renderer.domElement; cv.style.cssText = `position:absolute;left:0;bottom:0;width:100%;height:${100 * (1 + room)}%;max-width:none;display:block;touch-action:manipulation`;      // room: extra height above him (share of the box), so a jump is not cut off
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, .1, 30); cam.position.set(0, 1.14, 4.95); cam.lookAt(0, .945, 0);
   scene.add(new THREE.HemisphereLight("#e6eeff", "#c79a78", 1.35)); const sun = new THREE.DirectionalLight("#fff0dc", 2.7); sun.position.set(-2.4, 3.6, 3.6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 5; sun.shadow.bias = -.0008; sun.shadow.normalBias = .008; Object.assign(sun.shadow.camera, { left: -1.2, right: 1.2, top: 1.4, bottom: -1.2, near: .5, far: 12 }); sun.target.position.set(0, .9, 0); scene.add(sun, sun.target);
   const fill = new THREE.DirectionalLight("#ffeadb", .95); fill.position.set(.9, 1.1, 5); fill.target.position.set(0, 1.1, 0); scene.add(fill, fill.target); const rim = new THREE.DirectionalLight("#ff9f8a", 1.9); rim.position.set(3, 2.2, -3.5); scene.add(rim); const hemi = scene.children.find(o => o.isHemisphereLight), floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 5), new THREE.ShadowMaterial({ color: "#0a1c18", opacity: 0 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
@@ -71,7 +71,7 @@ P.arms[0].rotation.set(mix(it ? -.42 : -sway * .05 - .02, -.10, w), 0, mix(it ? 
     fig.browUp = Math.max(0, Math.sin(t * .7)) * .5 + (jy > 0 ? 1.6 : 0) + w * .8; fig.live(t, dt); renderer.render(scene, cam); raf = requestAnimationFrame(frame);
   }
   function start() { if (!raf && visible && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-  const size = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); start(); };
+  const size = () => { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; renderer.setSize(w, h * (1 + room), false); cam.aspect = w / h; if (room) cam.setViewOffset(w, h, 0, -room * h, w, h * (1 + room)); cam.updateProjectionMatrix(); start(); };
   new ResizeObserver(size).observe(el); size(); new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }).observe(el); document.addEventListener("visibilitychange", start); up = true; start();
   (window.requestIdleCallback || setTimeout)(() => pack.all(n => !n.includes("~")).catch(() => { }), { timeout: 4000 });      // unpack the rest of the wardrobe quietly
   return { setLight, get look() { return { ...L }; }, setLook(l) { apply(l).then(() => { jv = Math.max(jv, 1.5); fig.feel(l.glasses && l.glasses !== "none" ? "cool" : l.hat && l.hat !== "none" ? "wink" : ["happy", "wow", "soft"][Math.floor(Math.random() * 3)], 1.6); }); }, poke, emote, say(text) { fig.feel(toneOf(text), 1.4 + text.length * .03); fig.talk = Math.min(4, text.length * .032); start(); }, wave() { wave = 2.6; em = null; fig.feel("happy", 2.4); }, fig, THREE };

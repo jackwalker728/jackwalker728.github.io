@@ -1,4 +1,4 @@
-/* Shared: settings, chiptune audio, cartoon Jagadeesan, helpers */
+/* Shared: settings, sounds and music, helpers */
 (() => {
   const C = window.CONTENT || {};
   const KEY = "jack.settings.v1";
@@ -89,16 +89,6 @@
     return { init, apply, sfx, get ctx() { return ctx; }, get bus() { return fx; } };
   })();
 
-  /* ---------- Cartoon Jagadeesan (SVG, scales to any size) ---------- */
-  function outfitFor(id) {
-    const list = C.outfits || [];
-    return (!id || id === "random") ? pick(list) : (list.find(o => o.id === id) || list[0]);
-  }
-  function jackSVG(f) {
-    f = f || outfitFor(); return `<img class="jk" src="assets/media/me/${f.id}.webp" width="760" height="950" alt="Jagadeesan in his ${esc(f.name)} outfit">`;
-  }
-
-
   /* ---------- Toast ---------- */
   let tt;
   function toast(msg) {
@@ -144,5 +134,5 @@
     $$(".yr").forEach(el => el.textContent = new Date().getFullYear());
   });
 
-  window.Jack = { C, S, A, $, $$, esc, pick, outfitFor, jackSVG, toast };
+  window.Jack = { C, S, A, $, $$, esc, pick, toast };
 })();

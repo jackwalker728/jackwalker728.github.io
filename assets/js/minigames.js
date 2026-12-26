@@ -218,25 +218,25 @@ const GAMES = {
 /* ---------- shell ---------- */
 let open = false;
 export const arcade = { get open() { return open; }, has: id => !!GAMES[id], best: id => best[id] || 0 };
-const css = `.arc{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(8,6,14,.82);backdrop-filter:blur(6px);padding:10px}
-.arc-box{position:relative;background:#120e1c;border:2px solid rgba(255,255,255,.14);border-radius:18px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);max-width:100%;width:min-content}
-.arc-top{display:flex;align-items:center;gap:10px;color:#fff;padding:2px 4px 8px;font:700 15px system-ui,sans-serif}
-.arc-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arc-hud{font:600 13px monospace;color:#f3c94d;white-space:nowrap}
-.arc-x{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:15px}
-.arc canvas{display:block;height:min(72vh,540px);aspect-ratio:2/3;max-width:calc(100vw - 44px);border-radius:12px;touch-action:none;background:#000}
-.arc-help{color:rgba(255,255,255,.65);font:12.5px system-ui,sans-serif;text-align:center;padding:8px 4px 2px}
-.arc-end{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,8,20,.86);border-radius:18px;text-align:center;color:#fff}
-.arc-end[hidden]{display:none}.arc-end h2{font:800 30px system-ui,sans-serif;margin:0 0 6px}.arc-end p{opacity:.8;margin:0 0 18px}
-.arc-end button{margin:4px;padding:10px 18px;border-radius:99px;font:700 14px system-ui,sans-serif;background:#fff;color:#120e1c}.arc-end button+button{background:rgba(255,255,255,.14);color:#fff}`;
+const css = `.arc{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(7,27,28,.84);padding:10px}
+.arc-box{position:relative;background:#0c2624;border-radius:4px;padding:14px;max-width:100%;width:min-content;font-family:var(--text,system-ui)}
+.arc-top{display:flex;align-items:center;gap:14px;color:#fff;padding:0 0 12px}
+.arc-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 22px/1.2 var(--title,serif)}.arc-hud{font-size:15.5px;font-variant-numeric:tabular-nums;color:#cfe0db;white-space:nowrap}
+.arc-x{width:38px;height:38px;display:grid;place-items:center;border-radius:3px;color:#fff}.arc-x:hover{background:rgba(255,255,255,.14)}
+.arc canvas{display:block;height:min(72vh,540px);aspect-ratio:2/3;max-width:calc(100vw - 48px);border-radius:2px;touch-action:none;background:#000}
+.arc-help{color:#c3d5cf;font-size:15px;text-align:center;padding:10px 4px 0}
+.arc-end{position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,27,28,.9);border-radius:4px;text-align:center;color:#fff}
+.arc-end[hidden]{display:none}.arc-end h2{font:400 40px/1.1 var(--title,serif);margin:0 0 8px}.arc-end p{color:#c3d5cf;margin:0 0 22px}
+.arc-end button{margin:4px;min-height:46px;padding:0 20px;border-radius:3px;font-weight:600;background:#fff;color:#14302b}.arc-end button+button{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}`;
 export function playGame(id, title, onEnd) {
   if (open || !GAMES[id]) return; open = true;
   if (!document.getElementById("arc-css")) { const st = document.createElement("style"); st.id = "arc-css"; st.textContent = css; document.head.append(st); }
   const root = document.createElement("div"); root.className = "arc";
-  root.innerHTML = `<div class="arc-box"><div class="arc-top"><b></b><span class="arc-hud"></span><button class="arc-x" aria-label="Close">✕</button></div><canvas></canvas><div class="arc-help"></div><div class="arc-end" hidden><div><h2></h2><p></p><button class="again">▶ Play again</button><button class="back">Back to world</button></div></div></div>`;
+  root.innerHTML = `<div class="arc-box"><div class="arc-top"><b></b><span class="arc-hud"></span><button class="arc-x" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><canvas></canvas><div class="arc-help"></div><div class="arc-end" hidden><div><h2></h2><p></p><button class="again">Play again</button><button class="back">Back to the world</button></div></div></div>`;
   document.body.append(root);
   const cv = root.querySelector("canvas"), c = cv.getContext("2d"), hud = root.querySelector(".arc-hud"), end = root.querySelector(".arc-end");
   const dpr = Math.min(2, devicePixelRatio || 1); cv.width = LW * dpr; cv.height = LH * dpr;
-  root.querySelector("b").textContent = `🕹️ ${title}`;
+  root.querySelector("b").textContent = title;
   const I = { keys: new Set(), pressed: new Set(), ptr: { x: 0, y: 0, down: false }, tap: null, hurt: s => { st.left -= s; st.flash = .25; }, boom: (x, y, col, n = 12) => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, v = rnd(40, 180); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: rnd(.3, .7), col }); } } };
   let parts = [], game, st, raf = 0, last = 0, runT = 0, playedScore = 0;
   const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * LW, y: (e.clientY - r.top) / r.height * LH }; };
@@ -253,7 +253,7 @@ export function playGame(id, title, onEnd) {
     c.setTransform(dpr, 0, 0, dpr, 0, 0); game.draw(c, runT);
     parts.forEach(p => { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; c.globalAlpha = Math.max(0, p.t * 2); c.fillStyle = p.col; c.fillRect(p.x - 3, p.y - 3, 6, 6); }); c.globalAlpha = 1; parts = parts.filter(p => p.t > 0);
     if (st.flash > 0) { c.fillStyle = "rgba(255,50,70,.22)"; c.fillRect(0, 0, LW, LH); }
-    hud.textContent = `⭐ ${game.score}  ·  ⏱ ${Math.max(0, Math.ceil(st.left))}s`;
+    hud.textContent = `${game.score} points, ${Math.max(0, Math.ceil(st.left))} s`;
     if (st.left <= 0) return finish();
     raf = requestAnimationFrame(loop);
   }

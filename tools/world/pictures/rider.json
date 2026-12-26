@@ -1,0 +1,4 @@
+[
+  {"n": "b_w", "x": 196.714, "z": -104.458, "yaw": 9.322, "tod": 16.5, "az": 0.42, "dist": 4.5, "up": 1.5, "at": 1.62, "fov": 42, "ox": 0.1, "steer": 0.12, "look": {"top": "velvet", "pants": "beige", "shoes": "brown", "hat": "none", "glasses": "none", "neck": "none", "hand": "none"}, "size": "1080x1350"},
+  {"n": "me", "x": 196.883, "z": -103.394, "yaw": 9.322, "tod": 16.4, "az": 0.55, "dist": 4.85, "up": 1.25, "at": 1.4, "fov": 42, "ox": 0.12, "steer": 0.12, "look": {"top": "velvet", "pants": "beige", "shoes": "brown", "hat": "none", "glasses": "none", "neck": "none", "hand": "none"}, "size": "1080x1350"}
+]

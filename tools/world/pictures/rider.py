@@ -1,0 +1,35 @@
+"""Takes the portrait: Jagadeesan on his bike in the Maple Woods. python3 rider.py
+Reads rider.json, writes <name>.jpg and <name>_g.png (how near every pixel is, 16 bit) into ./out. grade.py turns them into web files.
+Needs playwright with Chromium. Runs without a graphics card, a 2560x1440 picture takes about a minute and a half."""
+import asyncio, base64, functools, http.server, json, os, sys, threading
+from playwright.async_api import async_playwright
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "../../..")); OUT = os.path.join(HERE, "out"); os.makedirs(OUT, exist_ok=True)
+VIEWS = [v for v in json.load(open(os.path.join(HERE, "rider.json"))) if not sys.argv[1:] or v["n"] in sys.argv[1:]]
+# runs in the page: puts him on the bike, clears the road, smiles, then takes the picture and its depth. The first view only warms everything up
+JS = """const DEPTH = true; const st0 = document.createElement("style"); st0.textContent = "#region,#fade,.hud,.emo,.vig,.toast{display:none!important}*{transition:none!important}"; document.head.append(st0);
+W.start(); W.closeDialog(); W.sim(30); const E = W.E, c = E.cam, THREE = E.THREE; for (const z of W.zones) if (z.label) z.label.material.visible = false; for (const t of W.tokens) t.alive = false; for (const b of W.bugs) { b.alive = false; b.m.visible = false; }
+{ const near = W.tokens.slice(0, 6); E.scene.traverse(o => { if (o.isInstancedMesh && o.count >= 60 && o.count <= 72 && !o.name) { const M = new THREE.Matrix4(); let hit = 0; for (let i = 0; i < 6; i++) { o.getMatrixAt(i, M); const e = M.elements; if (near.some(t => Math.hypot(e[12] - t.x, e[14] - t.z) < .6)) hit++; } if (hit > 3) o.visible = false; } }); }
+for (const t of E.field.types) if (t.tree) t.lods.forEach(l => { l.far *= 2.4; }); let dm = null; const depthOut = async (n) => { const R = E.renderer, w = R.domElement.width, h = R.domElement.height; if (!dm) { dm = { rt: new THREE.WebGLRenderTarget(w, h), s: new THREE.Scene(), k: new THREE.Camera() }; const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); dm.m = new THREE.ShaderMaterial({ uniforms: { t: { value: null }, n: { value: 1 }, f: { value: 1 } }, vertexShader: "varying vec2 v; void main(){ v = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }", fragmentShader: "varying vec2 v; uniform sampler2D t; uniform float n, f; void main(){ float d = texture2D(t, v).r, z = d >= .999999 ? 1e6 : (2. * n * f) / (f + n - (d * 2. - 1.) * (f - n)); float a = 1. / 2.4, b = 1. / 600., g = sqrt(clamp((1. / z - b) / (a - b), 0., 1.)); float q = floor(g * 65535. + .5); gl_FragColor = vec4(floor(q / 256.) / 255., mod(q, 256.) / 255., 0., 1.); }", depthTest: false, depthWrite: false, toneMapped: false }); const M = new THREE.Mesh(g, dm.m); M.frustumCulled = false; dm.s.add(M); }
+  dm.m.uniforms.t.value = E.post.hdr.depthTexture; dm.m.uniforms.n.value = c.near; dm.m.uniforms.f.value = c.far; R.setRenderTarget(dm.rt); R.render(dm.s, dm.k); const b = new Uint8Array(w * h * 4); R.readRenderTargetPixels(dm.rt, 0, 0, w, h, b); R.setRenderTarget(null); const k = document.createElement("canvas"); k.width = w; k.height = h; const x = k.getContext("2d"), I = x.createImageData(w, h); for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const s = ((h - 1 - y) * w + i) * 4, t = (y * w + i) * 4; I.data[t] = b[s]; I.data[t + 1] = b[s + 1]; I.data[t + 2] = 0; I.data[t + 3] = 255; } x.putImageData(I, 0, 0); await save(n + "_g.png", k.toDataURL("image/png")); };
+
+const bikes = W.vehicles.filter(v => v.kind === "bike"); let bike = bikes[0]; const dist = v => Math.hypot(v.x - W.me.x, v.z - W.me.z); bikes.sort((a, b) => dist(a) - dist(b)); bike = bikes[0];
+for (const v of V) { E.air.mesh.visible = !!v.air; if (v.look) await W.dress(v.look); if (!W.driving) { W.tp(bike.x + 1, bike.z + 1); W.enter(bike); } W.tod = v.tod; W.tp(v.x, v.z); W.driving.yaw = v.yaw; W.driving.speed = 0; W.sim(40); W.tod = v.tod; W.sim(3); const d = W.driving; d.x = v.x; d.z = v.z; d.yaw = v.yaw; d.speed = 0; W.sim(2); W.npcs.concat(W.crowd).forEach(n => { const q = Math.hypot(n.x - d.x, n.z - d.z); if (q < 26) n.g.visible = false; }); for (const w of W.wild.concat(W.cows)) if (Math.hypot(w.x - d.x, w.z - d.z) < 26) { w.x += 300; } W.sim(1); W.npcs.concat(W.crowd).forEach(n => { if (Math.hypot(n.x - d.x, n.z - d.z) < 26) n.g.visible = false; }); for (const o of W.vehicles) if (o !== d && Math.hypot(o.x - d.x, o.z - d.z) < 24) o.g.visible = false; for (const t of W.traffic || []) if (Math.hypot((t.x ?? 1e9) - d.x, (t.z ?? 1e9) - d.z) < 40 && t.g) t.g.visible = false;
+  if (v.steer) d.steer?.(v.steer); W.jf.blinkAt = 1e9; W.jf.grip(0, .85); W.jf.grip(1, .85); W.jf.feel(v.feel || "happy", 60, v.fk ?? .8); W.sim(6); d.x = v.x; d.z = v.z; d.yaw = v.yaw; d.speed = 0; W.sim(1); const Y = d.y ?? W.groundAt(d.x, d.z, 90), a = v.yaw + v.az, px = d.x + Math.sin(a) * v.dist, pz = d.z + Math.cos(a) * v.dist, gy = W.groundAt(px, pz, Y + 4); c.position.set(px, Math.max(Y + v.up, gy + .5), pz); c.lookAt(d.x + (v.ox || 0) * Math.cos(a), Y + v.at, d.z - (v.ox || 0) * Math.sin(a)); c.fov = v.fov; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+  const FW = innerWidth, FH = innerHeight, N = 9, PRE = 6, foc = { x: d.x, y: Y, z: d.z }; for (let i = 0; i < N; i++) { if (i === 0) E.resize(Math.round(FW / 5), Math.round(FH / 5)); if (i === PRE) E.resize(FW, FH); if (i < PRE) await new Promise(r => setTimeout(r, 110)); E.render(40 + i * .35, foc, { see: false }); } await shot(v.n); if (DEPTH) await depthOut(v.n); }
+return "ok " + V.length;
+"""
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+async def main():
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+    async with async_playwright() as p:
+        b = await p.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+        for v in VIEWS[:1]:
+            w, h = map(int, v["size"].split("x")); pg = await (await b.new_context(viewport={"width": w, "height": h})).new_page()
+            async def shot(n): await pg.screenshot(path=os.path.join(OUT, n + ".jpg"), type="jpeg", quality=92, timeout=300000)
+            async def save(n, d): open(os.path.join(OUT, n), "wb").write(base64.b64decode(d.split(",", 1)[1]))
+            await pg.expose_function("shot", shot); await pg.expose_function("save", save)
+            await pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/world.html?debug&fixed&solo&q=high&seed=live-2026-12-24"); await pg.wait_for_function("window.__world", timeout=240000)
+            print(v["n"], await pg.evaluate("async V => { const W = window.__world, sleep = ms => new Promise(r => setTimeout(r, ms));\n" + JS + "\n}", VIEWS)); await pg.close()
+        await b.close()
+asyncio.run(main())

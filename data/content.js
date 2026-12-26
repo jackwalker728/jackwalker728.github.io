@@ -22,9 +22,7 @@ window.CONTENT = {
       { label: "LinkedIn", url: "https://www.linkedin.com/in/jagadeesan-m-6766bb242" },
       { label: "GitHub",   url: "https://github.com/jackwalker728" },
       { label: "itch.io",  url: "https://jackwalkerplayz.itch.io" }
-    ],
-    resumePdf: "",            // e.g. "assets/Jagadeesan-Resume.pdf" — leave empty to hide the download button
-    defaultOutfit: "velvet"   // "random" or an outfit id below
+    ]
   },
 
   /* One-page resume (resume.html). Edit freely — it is laid out to fit one A4 page. */
@@ -128,28 +126,30 @@ window.CONTENT = {
     pitch: "Seven regions, one river and a garden in the sky, running in the browser. Walk, ride, drive or glide through it, alone or together with other visitors.",
     regions: [["spring", "Spring Vale"], ["falls", "Emerald Falls"], ["lagoon", "Coral Lagoon"], ["desert", "Amber Desert"], ["maple", "Maple Woods"], ["frost", "Frost Peaks"], ["glow", "Glow Hollow"]],
     intro: [
-      "Welcome to my world! Seven regions, one river, a few floating islands and a cow with right of way.",
-      "Missions are top-left. Talk to every place, squash some bugs, and by the end you'll know me better than my compiler does."
+      "Welcome. This world has seven regions, one river and a garden in the sky, and my projects are spread across it.",
+      "Follow the cobbled roads, or open the map in the corner to travel. Stop at a place to read about it."
     ],
     home: [
-      "This is Singleton Games HQ. Population: one instance. Rent: also one instance.",
-      "My projects are scattered across seven regions — just follow the cobbled roads. Tap the map in the corner to travel anywhere."
+      "This is the Singleton Games house, where every visit starts.",
+      "My projects stand in the seven regions around you. Follow the roads, or open the map to travel there directly."
     ],
     quips: {
-      "sector404": "Behold Sector404 — the only game where you're a slime with admin rights.",
-      "wasteland-chorus": "Wasteland Chorus! The apocalypse, but the survivors actually want to talk to you.",
-      "circuit-smasher": "Circuit Smasher. Zombies + powerlines = shockingly good gameplay.",
-      "my-gecko": "This is Mochi. He asks better questions than I do, and he's a lizard.",
-      "reverse": "The First Of Us — built solo in 72 hours. I rewound history. Sleep schedule not included.",
-      "retro-arcade": "fowlplay, the back-to-back arcade: two screens, two players, and your actual face in the game.",
-      "morphrush": "MorphRush: change your shape or eat the wall. Life lessons, really.",
-      "get-up": "Get UP. A game about cleaning your room. My mum says it's the most realistic thing I've ever made.",
-      "egg-celeration": "Egg-celeration. You don't control the egg. You control the ground. The egg has no say in this.",
-      "chroma-crate-clear": "Chroma Crate Clear: seven slots, infinite regret. Every level is solvable. I checked. With maths.",
-      "dealloc": "dealloc(): a game where helping someone literally costs you pieces of yourself. Very healthy. Totally normal jam idea.",
-      "kaatru": "Traditional boat racing, Mandaadi style. Six captains, one boat's worth of balance between them.",
-      "heap": "HEAP: dealloc() got promoted. Same rules, one entire computer to fall apart in.",
-      "magzzele": "magzzele: a puzzle game you literally can't solve alone. Bring a friend. Or a very patient stranger."
+      "sector404": "Sector404: you play an AI that solves levels by editing the objects in them.",
+      "wasteland-chorus": "Wasteland Chorus: a survival concept in which every character can hold a conversation.",
+      "circuit-smasher": "Circuit Smasher: an endless runner and a match-3 puzzle in one.",
+      "my-gecko": "This is Mochi, the gecko from the comfort app I'm building for a friend.",
+      "reverse": "The First Of Us: a mobile AR game I built alone in 72 hours.",
+      "retro-arcade": "fowlplay: a two-player arcade installation with the players' own faces in the game.",
+      "morphrush": "MorphRush: change your shape and colour in time to fit the next gate.",
+      "get-up": "Get UP: a quiet game about cleaning a small apartment, one step at a time.",
+      "egg-celeration": "The Egg: you don't steer the egg, you shape the road under it.",
+      "chroma-crate-clear": "Chroma Crate Clear: every level is generated backwards, so each one can be solved.",
+      "dealloc": "dealloc(): a jam game in which helping someone costs pieces of yourself.",
+      "kaatru": "Sailboat Racing: a small crew, a wooden boat and a lot of wind.",
+      "heap": "HEAP: the big sequel to dealloc(), set inside a whole computer.",
+      "magzzele": "magzzele: a puzzle game that needs exactly two people.",
+      "big-temple": "Big Temple: a South Indian temple you can walk through at sunset.",
+      "apple-verse": "Apple Verse: a small arcade game about catching apples."
     },
     bugs: [
       "Squashed a NullReferenceException!",
@@ -204,44 +204,9 @@ window.CONTENT = {
       [["A", "Have you had the filter coffee?"], ["B", "Three. I can see sounds now."], ["A", "That's not the coffee."], ["B", "That's the frame rate."]],
       [["A", "What's your high score on the arcade?"], ["B", "Classified."], ["A", "So… zero?"], ["B", "It's a soft launch."]]
     ],
-    mailboxLocked: "The Post Office opens once you've seen 6 of my projects. No skipping to the credits!",
-    mailbox: ["You made it! You've seen my games, my skills and my questionable hobbies.", "Here's my contact card. Use it wisely — or just say hi."]
+    mailboxLocked: "The Post Office opens once you have visited 6 of my projects.",
+    mailbox: ["You have seen my projects, my skills and what I do outside work.", "This is the place to write to me."]
   },
-
-  /* Jagadeesan's lines. Funny is mandatory. */
-  lines: {
-    greet: [
-      "Hi! Yes, the hair is real. No, it doesn't have physics. Yet.",
-      "Welcome! Pick a sign. The pink one lets you walk right into this picture.",
-      "I'm Jagadeesan. I make games, and occasionally they make sense.",
-      "Poke me. I dare you."
-    ],
-    poke: [
-      "Ow. That's my Singleton instance you're poking.",
-      "Outfit swap! Same Jagadeesan, new texture.",
-      "Careful, I'm not frame-rate independent.",
-      "That tickles. Also, hire me.",
-      "Every poke costs me 1 HP. Luckily I have 404.",
-      "Hair volume: unpatched. Working as intended."
-    ],
-    world: [
-      "My world is still generating. Procedurally. Very slowly.",
-      "The pink sign is locked. I'm still teaching myself to walk.",
-      "The pink sign is a whole playable world made of me. Terrifying, I know."
-    ],
-    twin: [
-      "Wait… there's another me in a different tab? That breaks the Singleton pattern.",
-      "I sense another Jagadeesan nearby. Only one of us gets the curls."
-    ]
-  },
-
-  /* Wardrobe — colours are editable. style: bandhgala | tee | polo | suit */
-  outfits: [
-    { id: "velvet", name: "Velvet jacket",    style: "bandhgala", jacket: "#7d1526", shirt: "#f3efe7", pants: "#c9b38c", shoes: "#3a2a20" },
-    { id: "rider",  name: "T-shirt",  style: "tee",       shirt: "#f4f4f1", pants: "#1d1d24", shoes: "#8d8b86" },
-    { id: "sofa",   name: "Polo shirt",      style: "polo",      shirt: "#2f3b59", dots: "#f0a04b", pants: "#3a3a46", shoes: "#e6e0d4" },
-    { id: "formal", name: "Suit", style: "suit",      jacket: "#18171d", shirt: "#f2c6c4", tie: "#111015", pants: "#18171d", shoes: "#0b0b0d" }
-  ],
 
   /* 3D wardrobe — visitors mix & match. First item in hats/glasses/neck/hand = "none".
      top styles: bandhgala | hoodie | tee | campus | rider | denim | varsity | puffer | beach | suit | sherwani | kurta | veshti | polo | jersey

@@ -32,3 +32,13 @@ The game itself (missions, driving, map, multiplayer) is `assets/js/world.js`. T
 ## 3. Quality levels
 `high`, `medium` and `low` are chosen from the graphics chip, and the resolution adapts while you play. Visitors can pick one under Settings.
 For testing: `world.html?q=low`, `?seed=anything` for one exact map, `?solo=1` for a private world, `?debug` for `window.__world`, `?debug&cold` to measure a first visit (no prepared shaders).
+
+## 4. Pictures for the website
+| File (`tools/world/pictures/`) | Does |
+|---|---|
+| `views.json` | where the camera stands for every picture, and the hour of the day |
+| `photograph.py` | opens the game without a window, takes the pictures and measures how near every pixel is |
+| `rider.py`, `rider.json` | the portrait on the bike |
+| `grade.py` | same colours for all of them, then writes the web files into `assets/media/scenes/` |
+
+Example: `python3 photograph.py r_frost`, then `python3 grade.py r_frost ../../../assets/media/scenes/frost --sky=.06`. The opening (`home`) uses `--dw=1600`; its evening and night versions share the depth of the day: `python3 grade.py home_eve … --depth=home --nodepth --sky=.10`. `spring` and `dusk` are mirrored (`--flip`).

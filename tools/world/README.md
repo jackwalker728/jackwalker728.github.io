@@ -31,4 +31,4 @@ The game itself (missions, driving, map, multiplayer) is `assets/js/world.js`. T
 
 ## 3. Quality levels
 `high`, `medium` and `low` are chosen from the graphics chip, and the resolution adapts while you play. Visitors can pick one under Settings.
-For testing: `world.html?q=low`, `?seed=anything` for one exact map, `?solo=1` for a private world, `?debug` for `window.__world`.
+For testing: `world.html?q=low`, `?seed=anything` for one exact map, `?solo=1` for a private world, `?debug` for `window.__world`, `?debug&cold` to measure a first visit (no prepared shaders).

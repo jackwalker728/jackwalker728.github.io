@@ -2,7 +2,7 @@
 import { THREE, U, solidMat, leafMat, clamp, lerp, TAU, rng } from "./core.js";
 import { LAY } from "./field.js";
 import { softMat, AvatarKit, CrowdKit, blankFaces, somebody } from "../people.js";
-import { Zoo } from "../critters.js";
+import { Zoo, critterMat } from "../critters.js";
 import { Garage } from "../vehicles.js";
 
 const V = new THREE.Vector3(), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), E = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0);
@@ -13,6 +13,8 @@ vec3 lampLight(vec3 p, vec3 alb){ if (uNight < .03) return vec3(0.); vec2 q = p.
 export const MS = 1.5;      // one metre of a person in world units
 const soft = (W, face, inst) => ({ face, env: W.env, envI: .5, dim: U.uNight, uniforms: { uNight: U.uNight, uRegB: U.uRegB, uHgt: U.uHgt }, parsV: "varying vec3 vWPp;", endV: inst ? "vWPp = (modelMatrix * instanceMatrix * vec4(transformed, 1.)).xyz;" : "vec4 wq = vec4(transformed, 1.); vWPp = (modelMatrix * wq).xyz;", pars: LAMP, glow: "diffuseColor.rgb * mix(.13, step(11.5, gKind) * -.05 + .08, uNight) + lampLight(vWPp, diffuseColor.rgb) * (1. - .35 * step(11.5, gKind))", key: "world" });
 export function peopleMat(W, face) { return softMat(soft(W, face)); }
+/* one stand-in per shader (a person, an animal, something with thin wings), so the graphics driver can prepare them before anybody exists */
+export function warmCast(W) { const g = new THREE.BufferGeometry(), f = blankFaces(2), a = soft(W, f, true), animal = side => { const m = critterMat({ ...a, uniforms: { ...a.uniforms, uAnim: { value: null }, uTintAB: { value: new THREE.Vector2() } } }); m.side = side; return new THREE.InstancedMesh(g, m, 1); }; return [new THREE.SkinnedMesh(g, peopleMat(W, f)), animal(THREE.FrontSide), animal(THREE.DoubleSide)]; }
 export function makeCast(T, pack, W, people) {
   const { scene, land } = W;
   /* ---------- villagers: sculpted people (people.js), dressed for the region they live in ---------- */

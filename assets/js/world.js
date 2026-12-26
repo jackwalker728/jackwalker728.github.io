@@ -7,7 +7,7 @@ import { joinRoom } from "./mp.js";
 import { playGame, arcade } from "./minigames.js";
 import { createWorld, THREE, WR, REG } from "./world/engine.js";
 import { hash, rng, clamp, lerp, sstep, TAU, U } from "./world/core.js";
-import { makeCast, MS as PM } from "./world/cast.js";
+import { makeCast, warmCast, MS as PM } from "./world/cast.js";
 import { buildPlaces, tex, rrect } from "./world/places.js";
 import { makeSound } from "./world/sound.js";
 
@@ -50,11 +50,12 @@ function stepDown(why) { let n = 9; try { n = +(sessionStorage.getItem("jw.down"
 const $load = $("#loading"), bar = $("#loadbar"), loadTxt = $("#loadtxt"), G = { boats: [], fires: [], arcade }; let E, PL, cast;
 const items = [...C.projects.map(p => ({ kind: "project", p, title: p.title, sub: `${p.engine} · ${p.status}`, r: 6.5, color: p.color })), { kind: "skills", title: "Skill Tower", sub: "What I can do", r: 6, color: "#2ba79c" }, { kind: "hobbies", title: "Hobby Park", sub: "When I'm not compiling", r: 7.5, color: "#e79a2e" }, { kind: "journey", title: "Memory Lane", sub: "The story so far", r: 6.5, color: "#7b5cff" }, { kind: "pitch", title: "Kickabout Pitch", sub: "Score a goal (cars allowed)", r: 14, color: "#4fae52" }, { kind: "mailbox", title: "Post Office", sub: "Final mission", r: 6, color: "#e04848" }];
 const PADS = [{ id: "stall", r: 4.5, near: 24 }, { id: "dance", r: 5, reg: 0 }, { id: "yoga", r: 5.5, reg: 1 }, { id: "selfie", r: 4.5, reg: 2 }, { id: "argue", r: 5.5, reg: 3 }, { id: "cricket", r: 9, reg: 4 }, { id: "chai", r: 4.5, reg: 5 }, { id: "band", r: 5, reg: 6 }];
+if (DEV && url.searchParams.has("cold")) THREE.ShaderChunk.common += "\n// " + Math.random();      // for measuring a first visit: the browser has not seen these shaders before
 const peopleP = Promise.all([Pack.load("assets/people/avatar.pack").then(p => { p.file(0); return p; }), loadFaces("assets/people/avatar_face.webp", LOW ? 256 : 512, 4), Pack.load("assets/people/villagers.pack"), ...["animals", "vehicles"].map(n => Pack.load(`assets/people/${n}.pack`).then(p => p.rough()))]).then(([pack, face, villagers, animals, vehicles]) => ({ pack, face, villagers, animals, vehicles, wardrobe: W, vfaces: loadFaces("assets/people/villagers_face.webp", LOW ? 128 : tier === "medium" ? 256 : 512, LOW ? 1 : 4) })); peopleP.catch(() => { });
 try {
   if (!document.createElement("canvas").getContext("webgl2")) throw new Error("no webgl2");
   const fonts = Promise.race([Promise.allSettled([document.fonts?.load("40px 'Dela Gothic One'"), document.fonts?.load("700 20px 'Zen Kaku Gothic New'")]), new Promise(r => setTimeout(r, 6000))]);      // for the painted signs; a slow font server must not hold up the world
-  E = await createWorld({ host: $("#game"), tier, seed, items, pads: PADS, base: "assets/world/", fov: touch ? 58 : 52, dev: DEV, onStep: (p, t) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; loadTxt.textContent = t; }, onBuild: async w => { await fonts; PL = buildPlaces(w, C, WD, G); cast = makeCast(w.T, w.pack, w, await peopleP); } });
+  E = await createWorld({ host: $("#game"), tier, seed, items, pads: PADS, base: "assets/world/", fov: touch ? 58 : 52, dev: DEV, onStep: (p, t) => { bar.style.transform = `scaleX(${p.toFixed(3)})`; loadTxt.textContent = t; }, onWarm: warmCast, onBuild: async w => { await fonts; PL = buildPlaces(w, C, WD, G); cast = makeCast(w.T, w.pack, w, await peopleP); } });
 } catch (e) { console.error(e); if (e.message !== "no webgl2" && stepDown("load")) await new Promise(() => { }); $load.innerHTML = `<div class="loadbox"><b>This device can't draw the 3D world</b><p>It needs WebGL 2 (any recent Chrome, Edge, Firefox or Safari). Everything about me is in the portfolio too.</p><a class="btn primary" href="portfolio.html">Open the portfolio</a></div>`; throw e; }
 const { scene, cam, land, renderer, sky, T } = E, { zones, segs, onRoad } = land, h = land.h, AU = makeSound(A);
 const home = zones[0], projZones = zones.filter(z => z.kind === "project"), placeZones = zones.filter(z => ["skills", "hobbies", "journey"].includes(z.kind)), vistas = zones.filter(z => z.kind === "vista"), pitch = zones.find(z => z.kind === "pitch"), stall = PL.stall;
@@ -579,7 +580,7 @@ function measure(dt) {
   } else if (ms > 38 && (S0.scale <= .62 || perf.lock)) { if (++perf.slow >= 2 && LOWER[tier] && !forced && (!SET.gfx || SET.gfx === "auto")) { if (!started && stepDown("slow frames")) return; store("jack.world.tier", LOWER[tier]); if (perf.slow === 2) toast("🐢 Running slow? Next visit will use lighter graphics, or pick a level in Settings."); } } else if (ms < 17.6 && S0.scale < 1 && ++perf.good > 5) { perf.from = 0; perf.nogain = 0; perf.good = 0; S0.scale = Math.min(1, S0.scale * 1.1); E.resize(); perf.wait = 12; }
 } perf.good = perf.nogain = perf.from = 0;
 
-await E.prepare?.();      // shaders of the characters and animals, side by side, so the first frame is quick
+await E.prepare?.(); E.settled?.();      // shaders of the characters and animals, side by side, so the first frame is quick
 addEventListener("resize", () => E.resize());
 document.addEventListener("visibilitychange", () => { if (document.hidden) { clearInput(); cancelAnimationFrame(raf); raf = 0; } else if (!raf) { last = performance.now(); perf.wait = 20; raf = requestAnimationFrame(tick); } });
 renderQuests(); drawMini(); if (!TIERS_OK(forced) && gpu && !store("jack.world.tier")) store("jack.world.tier", tier);

@@ -8,9 +8,10 @@ import { makeSky, makePuffs, makeAir } from "./sky.js";
 import { makePost } from "./post.js";
 export { THREE, WR, REG, LAY };
 
-export async function createWorld({ host, tier, seed, items, pads, base, onStep, onBuild, fov = 52, keep = false, dev = false }) {
+export async function createWorld({ host, tier, seed, items, pads, base, onStep, onWarm, onBuild, fov = 52, keep = false, dev = false }) {
   const T = TIERS[tier] || TIERS.medium; patchShaders(T); const mc = new MessageChannel(), queue = []; mc.port1.onmessage = () => queue.shift()?.();
-  const step = (p, t) => { onStep?.(p, t); return new Promise(r => { if (document.hidden) { queue.push(r); mc.port2.postMessage(0); } else setTimeout(r, 0); }); };      // timers crawl in a background tab, messages do not
+  let crawl = false; const hop = () => new Promise(r => { queue.push(r); mc.port2.postMessage(0); });      // timers crawl in a background tab, messages do not
+  const step = (p, t, ms = 0) => { onStep?.(p, t); if (document.hidden || crawl) return hop(); return new Promise(r => { const t0 = performance.now(); setTimeout(() => { if (performance.now() - t0 > ms + 400) crawl = true; r(); }, ms); }); };
   const renderer = new THREE.WebGLRenderer({ antialias: !T.post, powerPreference: "high-performance", preserveDrawingBuffer: keep, stencil: false }); renderer.toneMapping = THREE.CustomToneMapping; renderer.toneMappingExposure = 1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap; renderer.shadowMap.autoUpdate = false; renderer.info.autoReset = false; host.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(fov, 1, .3, 1400); scene.matrixWorldAutoUpdate = true;
   await step(.02, "Drawing the map"); const land = makeLand(seed, items, pads);
@@ -18,6 +19,8 @@ export async function createWorld({ host, tier, seed, items, pads, base, onStep,
   await step(.7, "Growing the land"); makeMaps(land); const terr = makeTerrain(T, land); scene.add(terr.group); terr.group.traverse(o => o.layers.enable(LAY.mirror));
   const sky = makeSky(T, scene, land.sunYaw); await step(.78, "Planting trees");
   let env = null; if (T.name !== "low") { sky.set(10, {}); const es = new THREE.Scene(), d = sky.dome.clone(); d.layers.enableAll(); es.add(d); const gnd = new THREE.Mesh(new THREE.CircleGeometry(60, 24), new THREE.MeshBasicMaterial({ color: "#8f9a68" })); gnd.rotation.x = -Math.PI / 2; gnd.position.y = -6; es.add(gnd); const pm = new THREE.PMREMGenerator(renderer), tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping; env = pm.fromScene(es, .015, .1, 200).texture; pm.dispose(); renderer.toneMapping = tm; }
+  // the shaders of people and animals take the longest to prepare: ask for them now, the graphics driver works on them while the land is being planted
+  const early = onWarm ? onWarm({ T, env }) : []; if (early.length) { const s = new THREE.Scene(), rt = new THREE.WebGLRenderTarget(1, 1); s.add(...early); renderer.setRenderTarget(T.post ? rt : null); renderer.compile(s, cam, scene); renderer.setRenderTarget(null); rt.dispose(); }
   const edgeOf = (i, a) => { const m = pack[i.model].userData, p = m.ph, q = a + (i.yaw || 0); return m.R * (1 + .13 * Math.sin(q * 2 + p[0]) + .09 * Math.sin(q * 3 + p[1]) + .06 * Math.sin(q * 5 + p[2]) + .03 * Math.sin(q * 9 + p[3])); };
   for (const i of land.isles) if (!i.sky) { // what grows on the floating islands
     const r = pack[i.model].userData.R, L = [["cherry2", .1, .62], ["bush1", .5, .8], ["rock1", .62, .7], ["fern1", .4, .9]]; if (r > 5) L.push(["pine2", .45, .5], ["bush_pink", .7, .7]); if (r > 8) L.push(["cherry1", .4, .75], ["oak2", .55, .55], ["bush2", .72, .8]);
@@ -67,9 +70,10 @@ export async function createWorld({ host, tier, seed, items, pads, base, onStep,
     }); return s;
   };
   async function prepare(p0 = .985, p1 = .999, text = "Opening the gate", more = []) {
-    const t0 = performance.now(), jobs = [[scene, null, screen], [shadowBag(), scene, dummy, true], ...more]; let run = true;
-    const all = Promise.all(jobs.map(([s, lights, rt, noFog]) => { const fog = scene.fog; if (noFog) scene.fog = null; renderer.setRenderTarget(rt); const p = renderer.compileAsync(s, cam, lights).catch(e => console.warn(e)); renderer.setRenderTarget(null); scene.fog = fog; return p; })).then(() => { run = false; });
-    while (run && performance.now() - t0 < 60000) { await step(p0 + (p1 - p0) * (1 - Math.exp(-(performance.now() - t0) / 6000)), text); await Promise.race([all, new Promise(r => setTimeout(r, 120))]); }
+    const t0 = performance.now(), jobs = [[scene, null, screen], [shadowBag(), scene, dummy, true], ...more], left = new Set();
+    for (const [s, lights, rt, noFog] of jobs) { const fog = scene.fog; if (noFog) scene.fog = null; renderer.setRenderTarget(rt); try { for (const m of renderer.compile(s, cam, lights)) left.add(m); } catch (e) { console.warn(e); } renderer.setRenderTarget(null); scene.fog = fog; }
+    const busy = () => { for (const m of left) if (renderer.properties.get(m).currentProgram?.isReady() !== false) left.delete(m); return left.size > 0; };
+    while (busy() && performance.now() - t0 < 60000) await step(p0 + (p1 - p0) * (1 - Math.exp(-(performance.now() - t0) / 6000)), text, 30);
   }
   for (const k in field.deps) field.deps[k].side = field.mats[k].shadowSide ?? SIDE[field.mats[k].side];
   await prepare(.88, .94, "Mixing the colours", [[bag(Object.values(field.deps)), scene, dummy, true], ...(post ? [[post.warm(false), null, screen], [post.warm(true), null, null]] : [[bag([field.mats.leaf, field.mats.bark]), scene, dummy]])]);
@@ -88,5 +92,6 @@ export async function createWorld({ host, tier, seed, items, pads, base, onStep,
     if (post) { renderer.setRenderTarget(post.hdr); renderer.clear(); renderer.render(scene, cam); post.render(cam, (.8 + sky.mood.forest * .5 + sky.mood.glow * .8) * (sky.st?.haze || sky.haze)); } else { renderer.toneMappingExposure = sky.expo; renderer.setRenderTarget(null); renderer.render(scene, cam); }
   }
   await step(.98, "Opening the gate"); resize();
-  return Object.assign(W, { resize, render, post, shadows, prepare, info: () => { const i = renderer.info.render, r = { calls: i.calls, tris: i.triangles, programs: renderer.info.programs.length }; renderer.info.reset(); return r; } });
+  const settled = () => { for (const m of early) m.material.dispose(); early.length = 0; };      // the stand-ins may go once the real characters use their shaders
+  return Object.assign(W, { resize, settled, render, post, shadows, prepare, info: () => { const i = renderer.info.render, r = { calls: i.calls, tris: i.triangles, programs: renderer.info.programs.length }; renderer.info.reset(); return r; } });
 }

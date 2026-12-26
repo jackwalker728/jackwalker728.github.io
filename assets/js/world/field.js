@@ -87,7 +87,7 @@ export function makeField(T, pack, land, ctx) {
         if (d2 > far2) continue; const d = Math.sqrt(d2);
         if (d > r * 1.3 + 1 && !steep) { const f = dx * fx + dz * fz, q = Math.abs(dx * fz - dz * fx); if (f * sw - q * cw < -r || f < -r) continue; }        // outside the view wedge
         const D3 = Math.hypot(d, (R[o + 1] - py) * .6);
-        if (!tree) { const e = far * .84; if (D3 < e) push(lods[0].b, D, i * 24, 1); else if (D3 < far) pushK(lods[0].b, D, i * 24, (far - D3) / (far - e)); continue; }
+        if (!tree) { const e = far * (.84 + i * .618034 % 1 * .13), w = far * .03; if (D3 < e) push(lods[0].b, D, i * 24, 1); else if (D3 < e + w) pushK(lods[0].b, D, i * 24, (e + w - D3) / w); continue; }      // small things end at slightly different distances, so few of them are half there at a time
         const dd = D3 / Math.max(.75, Math.min(1.25, s)), cur = t.now[i], fresh = t.seen[i] < tick - 2 || cur === 9; let k = 0; for (; k < NL; k++) if (dd < lods[k].far * (k === cur ? 1.05 : k < cur ? .97 : 1)) break; t.seen[i] = tick;
         if (k !== cur) { if (fresh) t.fd[i] = 0; else { t.was[i] = cur; t.fd[i] = 1; } t.now[i] = k; } else if (fresh) t.fd[i] = 0;
         if (t.fd[i] > 0) { const f = t.fd[i] = Math.max(0, t.fd[i] - step); if (f > 0) { fading++; const w = t.was[i]; if (w < NL) push(lods[w].b, D, i * 24, Math.max(.001, f)); else ic = card(t, i, f, ic); if (k < NL) push(lods[k].b, D, i * 24, Math.min(-.001, f - 1)); else ic = card(t, i, Math.min(-.001, f - 1), ic); continue; } }

@@ -176,6 +176,9 @@ varying vec4 vTint; varying vec4 vMatl; varying vec3 vWP; varying vec3 vWN; vary
 #ifdef USE_INSTANCING
 attribute vec4 iA; attribute vec4 iB;
 #endif
+#ifdef SEE
+uniform float uCapture; uniform vec3 uEye;
+#endif
 ${WIND_GLSL}`;
 const vertBody = (kind) => `#include <begin_vertex>
   mat4 iw = modelMatrix; vInst = vec4(1.); vTop = vec4(12., 1., 0., 0.);
@@ -195,7 +198,11 @@ const vertBody = (kind) => `#include <begin_vertex>
     if (aMat.z > .004) {                                    // leaf clusters turn towards the camera, each with its own roll and tilt
       vec2 k = aMat.xy - .5; float r0 = fract(sin(dot(position, vec3(12.9898, 78.233, 37.719))) * 4375.85), r1 = r0 * 6.2831 * 3., ca = cos(r1), sa = sin(r1);
       vec2 kk = mat2(ca, -sa, sa, ca) * k; vec3 vo = vec3(kk, dot(k, vec2(cos(r1 * 1.7), sin(r1 * 1.7))) * .8);
-      vec3 w2 = vo * mat3(viewMatrix); wo += w2 * aMat.z * 8. * sqrt(s2); vTint.a *= .86 + w2.y * .34;
+      vec3 w2 = vo * mat3(viewMatrix);
+      #ifdef SEE      // near the camera, and in front of the player, clusters shrink away one after the other
+        if (uCapture < .5) { vec3 vc = (viewMatrix * vec4(wp0, 1.)).xyz; float kp = smoothstep(1.5, 3.8, length(vc)); if (-vc.z < -uEye.z - 1.2) kp *= mix(.12, 1., smoothstep(.12, .3, length(vc.xy / min(vc.z, -.1) - uEye.xy / min(uEye.z, -.1)))); w2 *= smoothstep(r0 * .8, r0 * .8 + .2, kp); }
+      #endif
+      wo += w2 * aMat.z * 8. * sqrt(s2); vTint.a *= .86 + w2.y * .34;
       #ifdef PUFF_N
         vNormal = normalize(vNormal + vec3(kk, .12) * .95);
       #endif
@@ -221,7 +228,7 @@ vec3 bumpN(vec3 N, vec2 xy, vec3 p, vec2 uv){ vec3 q0 = dFdx(p), q1 = dFdy(p); v
 const SOLID_MAP = `
   lodFade(vInst.a, gl_FragCoord.xy);
   #ifdef SEE
-    if (uCapture < .5 && vViewPosition.z < -uEye.z - 1.2 && vWP.y > uPlayer.y + .7) { vec2 sp = vViewPosition.xy / vViewPosition.z + uEye.xy / uEye.z; if (ign(gl_FragCoord.xy + 3.7) > smoothstep(.7, 2.6, length(vViewPosition)) * mix(.1, 1., smoothstep(.12, .28, length(sp)))) discard; }      // trunks, posts and walls fade when they would hide the player; floors never do
+    if (uCapture < .5 && vViewPosition.z < -uEye.z - 1.2 && vWP.y > uPlayer.y + .7) { vec2 sp = vViewPosition.xy / vViewPosition.z + uEye.xy / uEye.z; if (ign(gl_FragCoord.xy + 3.7) > smoothstep(1.8, 2.7, length(vViewPosition)) * mix(.1, 1., smoothstep(.12, .28, length(sp)))) discard; }      // trunks, posts and walls fade when they would hide the player; floors never do
   #endif
   float Lr = floor(vMatl.x * 255. + .5), virt = step(29.5, Lr), Ls = Lr * (1. - virt); vec3 Nw = normalize(vWN), alb, nt; float rgh, mtl = 0., aoV = clamp(vTint.a, 0., 1.); vec3 emi = vec3(0.);
   vec3 tintL = pow(clamp(vTint.rgb, 0., 1.), vec3(2.2));
@@ -296,8 +303,8 @@ export function leafMat(T, opt = {}) {
         float al = tx.a * (1. + mip * .24), fd = vInst.a, vd = length(vViewPosition);
         al *= smoothstep(.06, .3, abs(dot(normalize(cross(dFdx(vViewPosition), dFdy(vViewPosition))), vViewPosition / vd)));   // cards seen edge-on melt away instead of showing as streaks
         #ifdef SEE
-          float nearK = smoothstep(1.5, 4.8, vd); vec2 sp = vViewPosition.xy / vViewPosition.z + uEye.xy / uEye.z; if (vViewPosition.z < -uEye.z - 1.2) nearK *= mix(.16, 1., smoothstep(.1, .26, length(sp)));
-          if (uCapture < .5 && ign(gl_FragCoord.xy + 3.7) > nearK) discard;
+          float nearK = smoothstep(2., 3.4, vd); vec2 sp = vViewPosition.xy / vViewPosition.z + uEye.xy / uEye.z; if (vViewPosition.z < -uEye.z - 1.2) nearK *= mix(.16, 1., smoothstep(.1, .26, length(sp)));
+          if (uCapture < .5 && vMatl.z < .004 && ign(gl_FragCoord.xy + 3.7) > nearK) discard;
         #endif
         #ifdef A2C
           al = clamp((al - .42) / max(fwidth(al), .001) + .5, 0., 1.); if (al < .03) discard; if (uCapture > .5 && al < .5) discard;

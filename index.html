@@ -10,8 +10,8 @@
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"./assets/js/living.js":"./assets/js/living.js?v=1242","./assets/js/jack3d.js":"./assets/js/jack3d.js?v=1242","./assets/js/people.js":"./assets/js/people.js?v=1242","./assets/js/emotes.js":"./assets/js/emotes.js?v=1242","./assets/js/viewer.js":"./assets/js/viewer.js?v=1242","./assets/js/vehicles.js":"./assets/js/vehicles.js?v=1242","./assets/js/critters.js":"./assets/js/critters.js?v=1242"}}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=1242">
+<script type="importmap">{"imports":{"./assets/js/living.js":"./assets/js/living.js?v=1243","./assets/js/jack3d.js":"./assets/js/jack3d.js?v=1243","./assets/js/people.js":"./assets/js/people.js?v=1243","./assets/js/emotes.js":"./assets/js/emotes.js?v=1243","./assets/js/viewer.js":"./assets/js/viewer.js?v=1243","./assets/js/vehicles.js":"./assets/js/vehicles.js?v=1243","./assets/js/critters.js":"./assets/js/critters.js?v=1243"}}</script>
+<link rel="stylesheet" href="assets/css/site.css?v=1243">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -93,9 +93,9 @@
   (() => { const h = new Date().getHours() + new Date().getMinutes() / 60, q = new URLSearchParams(location.search).get("time"), t = ["day", "evening", "night"].includes(q) ? q : h >= 6 && h < 16.5 ? "day" : h >= 16.5 && h < 19 ? "evening" : "night", k = { day: "day", evening: "eve", night: "night" }[t], b = "assets/media/scenes/home-" + k, i = document.getElementById("hero-img");
     document.getElementById("top").dataset.time = t; document.getElementById("hero-m").srcset = b + "-m.webp"; i.fetchPriority = "high"; i.srcset = b + "-1280.webp 1280w, " + b + "-1920.webp 1920w, " + b + "-2560.webp 2560w"; i.src = b + "-1920.webp"; })();
 </script>
-<script src="data/content.js?v=1242"></script>
-<script src="assets/js/common.js?v=1242"></script>
-<script src="assets/js/chat.js?v=1242" defer></script>
-<script type="module" src="assets/js/home.js?v=1242"></script>
+<script src="data/content.js?v=1243"></script>
+<script src="assets/js/common.js?v=1243"></script>
+<script src="assets/js/chat.js?v=1243" defer></script>
+<script type="module" src="assets/js/home.js?v=1243"></script>
 </body>
 </html>

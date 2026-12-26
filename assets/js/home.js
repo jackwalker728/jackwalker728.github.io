@@ -11,7 +11,7 @@ const DEV = location.search.includes("debug"); if (DEV) window.__home = { get sc
 const bar = $("#bar"), hero = $("#top"), menu = v => { document.body.classList.toggle("menu", v); $("#menu").setAttribute("aria-expanded", v); };
 new IntersectionObserver(e => { const past = !e[0].isIntersecting; bar.classList.toggle("solid", past); document.body.classList.toggle("past", past); }, { rootMargin: "-68px 0px 0px" }).observe(hero);
 $("#menu").onclick = () => menu(!document.body.classList.contains("menu")); $("#sheet").addEventListener("click", () => menu(false)); addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
-{ const L = Object.fromEntries($$("nav a[href^='#']", bar).map(a => [a.hash.slice(1), a])), o = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; for (const k in L) L[k].removeAttribute("aria-current"); L[e.target.id]?.setAttribute("aria-current", "true"); }), { rootMargin: "-45% 0px -54%" }); ["top", ...Object.keys(L)].forEach(i => o.observe(document.getElementById(i))); new IntersectionObserver(e => document.body.classList.toggle("quiet", e[0].isIntersecting), { rootMargin: "-70% 0px 0px" }).observe($("#world")); }
+{ const L = Object.fromEntries($$("nav a[href^='#']", bar).map(a => [a.hash.slice(1), a])), o = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; for (const k in L) L[k].removeAttribute("aria-current"); L[e.target.id]?.setAttribute("aria-current", "true"); }), { rootMargin: "-45% 0px -54%" }); ["top", ...Object.keys(L)].forEach(i => o.observe(document.getElementById(i))); const near = new Set(), q = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? near.add(e.target) : near.delete(e.target); document.body.classList.toggle("quiet", near.size > 0); }, { rootMargin: "-72% 0px 0px" }); q.observe($("#world")); q.observe($("#models")); }      // the question button stays out of the way of these two
 
 /* ---------- opening: the picture, his name inside it, and himself on the ledge ---------- */
 $("#tagline").textContent = P.tagline;
@@ -85,7 +85,7 @@ dlg.addEventListener("close", () => $("video", dlg)?.pause()); $("#dlg-x").oncli
 
 /* ---------- models ---------- */
 {
-  const st = $("#stage"), list = $("#m-list"), info = $("#m-info"), num = n => n.toLocaleString("en-IN");
+  const st = $("#stage"), list = $("#m-list"), info = $("#m-info"), num = n => n.toLocaleString("en-US");
   soon($("#models"), async () => {
     try {
       const { mountViewer, MODELS } = await import("./viewer.js"); list.innerHTML = MODELS.map((m, i) => `<li><button data-id="${m.id}"${i ? "" : ` aria-current="true"`}><b>${esc(m.name)}</b><span>${m.kind}</span></button></li>`).join("");

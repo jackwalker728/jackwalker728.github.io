@@ -115,8 +115,8 @@
   function mountSettings() {
     const btn = $("#gear"); if (!btn) return;
     const d = document.createElement("aside"); d.className = "drawer"; d.setAttribute("aria-label", "Settings");
-    d.innerHTML = `<div class="drawer-head"><h2>Settings</h2><button class="icon-btn x" aria-label="Close settings">✕</button></div>
-      <p class="drawer-sec">Audio</p>${row("music", "Music", "toggle")}${row("musicVol", "Music volume", "range")}${row("sfx", "Sound effects", "toggle")}${row("sfxVol", "SFX volume", "range")}${row("master", "Master volume", "range")}
+    d.innerHTML = `<div class="drawer-head"><h2>Settings</h2><button class="icon-btn x" aria-label="Close settings"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <p class="drawer-sec">Audio</p>${row("music", "Music", "toggle")}${row("musicVol", "Music volume", "range")}${row("sfx", "Sound effects", "toggle")}${row("sfxVol", "Effects volume", "range")}${row("master", "Master volume", "range")}
       <p class="drawer-sec">Display</p>${row("motion", "Animations", "toggle")}
       <label class="row"><span>World graphics</span><select class="gfxsel" data-gfx aria-label="World graphics quality"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
       <p class="drawer-note">Saved on this device. World graphics: High is for gaming PCs, Medium for laptops and strong phones, Low for everything else.</p>`;

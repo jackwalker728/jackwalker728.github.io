@@ -216,7 +216,7 @@ export class AvatarKit {
   ready(L, lod = 0) { return this.pack.need(this.names(L, lod)); }
   geometry(L, lod = 0) { const { tint } = lookParts(this.W, L), list = this.names(L, lod).map(n => this.pack.done.get(n)).filter(Boolean).map(d => ({ d, tint, layer: this.layer })); return weld(list, this.pack.head.slots); }
   has(L, lod) { return this.names(L, lod).every(n => this.pack.done.has(n)); }
-  make(L, lod = 0) { const f = new Figure(this.pack.head.skeleton, this.mat); f.look = L; f.shut = .088; f.setGeometry(this.geometry(L, lod)); f.autoElbow = false; f.wear = (l, d = lod) => { f.look = l; const g = f.mesh.geometry; f.setGeometry(this.geometry(l, d)); g.dispose(); f.gripV[0] = find(this.W.hand, l.hand).id && find(this.W.hand, l.hand).id !== "none" ? .75 : .12; }; f.gripV[0] = find(this.W.hand, L.hand).id && find(this.W.hand, L.hand).id !== "none" ? .75 : .12; return f; }
+  make(L, lod = 0) { const f = new Figure(this.pack.head.skeleton, this.mat); f.look = L; f.shut = .088; f.setGeometry(this.geometry(L, lod)); f.autoElbow = false; f.wear = (l, d = lod) => { f.look = l; const g = f.mesh.geometry; f.setGeometry(this.geometry(l, d)); g.dispose(); if (!f.holds) f.gripV[0] = find(this.W.hand, l.hand).id && find(this.W.hand, l.hand).id !== "none" ? .75 : .12; }; f.gripV[0] = find(this.W.hand, L.hand).id && find(this.W.hand, L.hand).id !== "none" ? .75 : .12; return f; }
 }
 
 /* ---------- the villagers: 16 faces, three builds, 20 outfits, any colours ---------- */

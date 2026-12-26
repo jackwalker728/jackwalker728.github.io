@@ -11,11 +11,11 @@
     ...(CH.faqs || []).map(f => ({ keys: f.keys, a: f.a, w: 2 })),
     { keys: ["hi", "hello", "hey", "yo", "namaste", "sup"], a: CH.greeting, w: .6 },
     { keys: ["skill", "skills", "tech", "stack", "engine", "engines", "language", "tools", "use", "unity", "unreal", "c#"],
-      a: "My toolkit: " + (C.skills || []).map(s => `${s.group.toLowerCase()} — ${list(s.items)}`).join("; ") + ".", w: 1 },
+      a: "My toolkit: " + (C.skills || []).map(s => `${s.group.toLowerCase()}: ${list(s.items)}`).join("; ") + ".", w: 1 },
     { keys: ["hobby", "hobbies", "free time", "fun", "weekend", "interests"],
       a: "Outside work: " + (C.hobbies || []).map(h => `${h.title.toLowerCase()} (${h.text.replace(/\.$/, "")})`).join("; ") + ".", w: 1 },
     { keys: ["contact", "email", "reach", "mail", "linkedin", "github", "socials"],
-      a: `Email me at ${P.email} — or find me on ${list(P.socials.map(s => s.label))}. Links are in the Contact section.`, w: 1.2 },
+      a: `Email me at ${P.email}, or find me on ${list(P.socials.map(s => s.label))}. Links are in the Contact section.`, w: 1.2 },
     { keys: ["where", "live", "location", "based", "city", "bangalore", "india"], a: `I'm based in ${P.location}.`, w: .8 },
     { keys: ["projects", "games", "made", "built", "portfolio", "work on", "working on"],
       a: `I've built ${list(C.projects.map(p => p.title))}. Ask me about any of them!`, w: .9 },
@@ -61,14 +61,14 @@
   const box = document.createElement("section");
   box.className = "chat"; box.hidden = true; box.setAttribute("aria-label", "Chat with Jagadeesan");
   box.innerHTML = `<header class="chat-head"><span class="chat-face">${face}</span><div><b>Ask Jagadeesan anything</b><small id="chat-mode"></small></div>
-    <button class="icon-btn" id="chat-x" aria-label="Close chat">✕</button></header>
+    <button class="icon-btn" id="chat-x" aria-label="Close chat"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
     <div class="chat-log" id="chat-log" aria-live="polite"></div>
     <div class="chat-sugg" id="chat-sugg"></div>
-    <form class="chat-form" id="chat-form" autocomplete="off"><input id="chat-in" maxlength="300" placeholder="Ask about my projects, skills…" aria-label="Your question"><button class="btn primary" aria-label="Send">➤</button></form>`;
+    <form class="chat-form" id="chat-form" autocomplete="off"><input id="chat-in" maxlength="300" placeholder="Your question" aria-label="Your question"><button class="btn primary" aria-label="Send"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>`;
   document.body.append(fab, box);
   const log = $("#chat-log"), input = $("#chat-in");
   const aiOn = () => !!CH.workerUrl && aiUsed < AI_CAP;
-  const mode = () => { $("#chat-mode").textContent = aiOn() ? "AI-powered · answers may be imperfect" : "Quick answers mode"; };
+  const mode = () => { $("#chat-mode").textContent = aiOn() ? "Answers are written by an AI and can be wrong" : "Answers come from this portfolio"; };
 
   function bubble(role, text, cls = "") {
     const d = document.createElement("div"); d.className = `msg ${role} ${cls}`;
@@ -111,7 +111,7 @@
     let reply = null;
     if (loc.score >= 2 || !aiOn()) reply = loc.score >= 0.6 ? loc.a : null;   // strong match → instant
     if (!reply && aiOn()) { try { reply = await askAI(); } catch (e) { reply = loc.score > 0 ? loc.a : null; } }
-    if (!reply) reply = `Hmm, my offline brain doesn't know that one yet. Try asking about my projects or skills — or email me at ${P.email}!`;
+    if (!reply) reply = `I don't have an answer for that here. Ask me about my projects or skills, or write to me at ${P.email}.`;
     if (!aiOn() || loc.score >= 2) await new Promise(r => setTimeout(r, 350)); // tiny "thinking" beat
     typing.remove(); bubble("jack", reply); hist.push({ role: "assistant", content: reply });
     A.sfx("hover"); save(); mode(); busy = false;

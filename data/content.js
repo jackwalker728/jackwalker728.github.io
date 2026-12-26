@@ -9,12 +9,12 @@ window.CONTENT = {
     fullName: "Jagadeesan",                       // your full name for the resume
     title: "Game Developer",
     location: "Bangalore, India",
-    status: "Open to game dev roles & collabs",
-    tagline: "I build weird, playable things in Unity, Unreal and the browser — usually with a phone duct-taped to the controls.",
+    status: "I'm open to game development roles, collaborations and game jams.",
+    tagline: "I design and build games in Unity, Unreal Engine and the browser, with a focus on unusual controls, procedural systems and characters that react.",
     about: [
-      "I'm a game developer from Bangalore who lives in the strange corners of game tech: phones as motion controllers, soft-body slimes, LLM-driven NPCs and jam installations built to pull a crowd.",
-      "I lead Singleton Games. Yes, there is only one instance of me. No, you cannot call new() on me.",
-      "Right now I'm digging into ML/AI for games — making characters and levels that think (a little) for themselves."
+      "I'm a game designer and developer from Bangalore, studying B.Sc Game Design & Development at ICAT College of Design & Media.",
+      "I work mainly in Unity and Unreal Engine, and I also build games that run directly in the browser. Most of my projects start from an unusual input or system: phones as motion controllers, soft-body characters, levels that generate themselves, and characters driven by language models.",
+      "I lead Singleton Games, a small indie team. Before game development I studied civil engineering and ran my family's construction business."
     ],
     email: "jagadeesanmello@gmail.com",
     phone: "+91 63826 80129",
@@ -24,7 +24,7 @@ window.CONTENT = {
       { label: "itch.io",  url: "https://jackwalkerplayz.itch.io" }
     ],
     resumePdf: "",            // e.g. "assets/Jagadeesan-Resume.pdf" — leave empty to hide the download button
-    defaultOutfit: "random"   // "random" or an outfit id below
+    defaultOutfit: "velvet"   // "random" or an outfit id below
   },
 
   /* One-page resume (resume.html). Edit freely — it is laid out to fit one A4 page. */
@@ -35,7 +35,7 @@ window.CONTENT = {
     phone: "+91 63826 80129",
     email: "jagadeesanmello@gmail.com",
     links: [
-      { label: "Portfolio", show: "Jagadeesan · Portfolio", url: "https://jackwalker728.github.io" },
+      { label: "Portfolio", show: "jackwalker728.github.io", url: "https://jackwalker728.github.io" },
       { label: "LinkedIn",  show: "in/jagadeesan-m",        url: "https://www.linkedin.com/in/jagadeesan-m-6766bb242" },
       { label: "GitHub",    show: "github.com/jackwalker728", url: "https://github.com/jackwalker728" },
       { label: "itch.io",   show: "jackwalkerplayz.itch.io",  url: "https://jackwalkerplayz.itch.io" }
@@ -44,8 +44,8 @@ window.CONTENT = {
     summary: "Game developer and B.Sc Game Design & Development student working across Unity (C#), Unreal Engine 5 and the web. Focused on experimental input, procedural systems and AI-driven characters. Team lead at Singleton Games and a regular game-jam participant who ships playable builds fast, solo or with a team.",
     experience: [
       { role: "Team Lead", org: "Singleton Games", place: "Bangalore", when: "2025 – Present", points: [
-        "Lead a small indie game team: set project scope, split tasks and review builds.",
-        "Run rapid prototyping sprints and team game-jam entries in Unity and Unreal.",
+        "Lead a small indie team: set project scope, split tasks, review builds.",
+        "Run prototyping sprints and team game-jam entries in Unity and Unreal.",
         "Turn early ideas into playable vertical slices and concept pitches."
       ] },
       { role: "Business Manager", org: "Family Construction Business", place: "", when: "2023 – 2024", points: [
@@ -55,7 +55,7 @@ window.CONTENT = {
     ],
     jams: [
       { title: "The First Of Us", org: "ICAT Game Jam 2026", meta: "Solo · 72 hours", text: "Mobile AR game where you press REVERSE on history, step into the scene and change one event without getting caught. Built solo." },
-      { title: "fowlplay", org: "3-Day Retro Arcade Jam 2026", meta: "Lead · Unity", text: "Back-to-back dual-screen versus installation with gamepads and webcams that put players' real faces in the game. Played by 100+ players and 100+ spectators." },
+      { title: "fowlplay", org: "3-Day Retro Arcade Jam 2026", meta: "Lead · Unity", text: "Dual-screen versus installation with gamepads, and webcams that put players' faces in the game. 100+ players, 100+ spectators." },
       { title: "dealloc()", org: "BYOG 2026", meta: "Solo", text: "Fully procedural narrative game for the theme 'Everything Is Temporary', where helping a companion costs pieces of your own pixel body." }
     ],
     projects: [
@@ -83,8 +83,8 @@ window.CONTENT = {
      - Paste your Cloudflare Worker URL into workerUrl to switch on real AI (see worker/README.md). */
   chat: {
     workerUrl: "",
-    persona: "Warm, funny, a bit self-roasting game developer from Bangalore. Loves game-dev puns. Honest and humble, never arrogant.",
-    greeting: "Hey! I'm Jagadeesan — well, the chattier copy. Ask me about my projects, my skills, or why my hair needs its own physics budget.",
+    persona: "Friendly, clear and professional game developer from Bangalore. Honest and humble, answers in a few short sentences.",
+    greeting: "Hi, ask me about my projects, skills, studies or availability.",
     suggestions: ["What do you do?", "Best project?", "What tech do you use?", "Are you open to work?", "Hobbies?"],
     // Extra facts the AI may use (education, favourite games, tools, achievements…). One fact per line.
     extraFacts: [
@@ -105,26 +105,28 @@ window.CONTENT = {
     // Hand-written answers. keys = words/phrases that trigger the answer.
     faqs: [
       { keys: ["what do you do", "who are you", "about you", "yourself", "introduce", "what you do"],
-        a: "I make games — Unity, Unreal and browser stuff — usually the weird kind: phones as motion controllers, slimes that hack levels, NPCs that talk back. I also lead a small team called Singleton Games." },
+        a: "I design and build games in Unity, Unreal Engine and the browser, often around unusual controls, procedural systems and characters that react. I also lead a small indie team called Singleton Games." },
       { keys: ["best project", "favourite project", "favorite project", "proudest", "coolest"],
-        a: "Probably Sector404 — you play as an AI that solves levels like prompts by copying and pasting variables between objects. Also you're a slime. Peak game design." },
+        a: "Sector404 is a good place to start: you play as an AI and solve levels by copying and pasting variables between objects. For something you can see right away, open Sailboat Racing or HEAP in the Projects section." },
       { keys: ["open to work", "hire", "hiring", "job", "available", "freelance", "collab", "internship", "work with you"],
-        a: "Yes! I'm open to game-dev roles and collabs. Drop me an email from the Contact section — I reply faster than my Unity project compiles." },
+        a: "Yes, I'm open to game development roles, collaborations and game jams. The quickest way to reach me is by email, you'll find it in the Contact section." },
       { keys: ["singleton", "team", "lead"],
-        a: "I lead Singleton Games, a small indie team. Yes, there's only one of me. The design pattern was inevitable." },
+        a: "I lead Singleton Games, a small indie team. I set the scope of each project, split the tasks and review the builds." },
       { keys: ["study", "college", "degree", "education", "icat", "student", "university"],
         a: "I'm doing a B.Sc in Game Design & Development at ICAT College of Design & Media (Alagappa University), since Aug 2024. Expected to finish in 2027. Before that I did a Diploma in Civil Engineering at Rajagopal Polytechnic College, Gudiyatham (2019–2022), and before that schooling up to Class 10 at Ebenezer Matriculation School, Yelagiri (2019)." },
       { keys: ["contact", "email", "mail", "reach you", "phone", "linkedin"],
         a: "Email me at jagadeesanmello@gmail.com, or find me on LinkedIn (in/jagadeesan-m). My games live on jackwalkerplayz.itch.io." },
       { keys: ["start", "how did you get into", "how did you begin", "first game", "origin"],
-        a: "I started tinkering with Unity back in school, then moved on to Unreal Engine and browser games. I've been breaking physics engines ever since." },
+        a: "I started with Unity while I was in school, then moved on to Unreal Engine and games that run in the browser." },
       { keys: ["hair", "curly", "curls"],
-        a: "The hair is real, fully procedural, and has never once respected a collision mesh." }
+        a: "Yes, the curls on my 3D character are modelled after my own hair." }
     ]
   },
 
   /* Open world ("Enter Jagadeesan's World"). Every visitor gets a different procedurally generated map. */
   world: {
+    pitch: "Seven regions, one river and a garden in the sky, running in the browser. Walk, ride, drive or glide through it, alone or together with other visitors.",
+    regions: [["spring", "Spring Vale"], ["falls", "Emerald Falls"], ["lagoon", "Coral Lagoon"], ["desert", "Amber Desert"], ["maple", "Maple Woods"], ["frost", "Frost Peaks"], ["glow", "Glow Hollow"]],
     intro: [
       "Welcome to my world! Seven regions, one river, a few floating islands and a cow with right of way.",
       "Missions are top-left. Talk to every place, squash some bugs, and by the end you'll know me better than my compiler does."
@@ -235,34 +237,34 @@ window.CONTENT = {
 
   /* Wardrobe — colours are editable. style: bandhgala | tee | polo | suit */
   outfits: [
-    { id: "velvet", name: "Velvet Boss",    style: "bandhgala", jacket: "#7d1526", shirt: "#f3efe7", pants: "#c9b38c", shoes: "#3a2a20" },
-    { id: "rider",  name: "Weekend Rider",  style: "tee",       shirt: "#f4f4f1", pants: "#1d1d24", shoes: "#8d8b86" },
-    { id: "sofa",   name: "Sofa Mode",      style: "polo",      shirt: "#2f3b59", dots: "#f0a04b", pants: "#3a3a46", shoes: "#e6e0d4" },
-    { id: "formal", name: "Interview Mode", style: "suit",      jacket: "#18171d", shirt: "#f2c6c4", tie: "#111015", pants: "#18171d", shoes: "#0b0b0d" }
+    { id: "velvet", name: "Velvet jacket",    style: "bandhgala", jacket: "#7d1526", shirt: "#f3efe7", pants: "#c9b38c", shoes: "#3a2a20" },
+    { id: "rider",  name: "T-shirt",  style: "tee",       shirt: "#f4f4f1", pants: "#1d1d24", shoes: "#8d8b86" },
+    { id: "sofa",   name: "Polo shirt",      style: "polo",      shirt: "#2f3b59", dots: "#f0a04b", pants: "#3a3a46", shoes: "#e6e0d4" },
+    { id: "formal", name: "Suit", style: "suit",      jacket: "#18171d", shirt: "#f2c6c4", tie: "#111015", pants: "#18171d", shoes: "#0b0b0d" }
   ],
 
   /* 3D wardrobe — visitors mix & match. First item in hats/glasses/neck/hand = "none".
      top styles: bandhgala | hoodie | tee | campus | rider | denim | varsity | puffer | beach | suit | sherwani | kurta | veshti | polo | jersey
      pants styles: chinos | jeans | joggers | cargo | shorts — shoe styles: sneakers | loafers | crocs | boots | sandals
-     "word" is used to build funny outfit names like "Cowboy Nerdy Hoodie Hacker". */
+     "word" is used to build outfit names like "Cowboy Nerdy Hoodie". */
   wardrobe: {
     skin: "#a0684d", skinTone: "#995f45", hair: "#1f1a1a",
     tops: [
-      { id: "velvet",   name: "Velvet Boss",     style: "bandhgala", color: "#7d1526", shirt: "#f3efe7", accent: "#e2b04a" },
-      { id: "hoodie",   name: "Hoodie Hacker",   style: "hoodie",    color: "#c8321f", shirt: "#17383d", accent: "#c39a6b" },
-      { id: "tee",      name: "Weekend Rider",   style: "tee",       color: "#e9e7e1", accent: "#26262e" },
-      { id: "maroon",   name: "Campus Maroon",   style: "campus",    color: "#5e2230", accent: "#ffffff" },
-      { id: "rider",    name: "Night Rider",     style: "rider",     color: "#26252c", accent: "#d3283a" },
-      { id: "denimj",   name: "Denim Days",      style: "denim",     color: "#4a74ad", shirt: "#f1efe9", accent: "#ffffff" },
-      { id: "varsity",  name: "Varsity Dev",     style: "varsity",   color: "#8f1f33", shirt: "#f1e6cf", accent: "#20202a" },
-      { id: "puffer",   name: "Snow Puffer",     style: "puffer",    color: "#ef7d2f", accent: "#23242c" },
-      { id: "beach",    name: "Marina Breeze",   style: "beach",     color: "#1fa3a0", accent: "#ffffff" },
-      { id: "suit",     name: "Interview Mode",  style: "suit",      color: "#2b2b38", shirt: "#f2b9b8", accent: "#17161d" },
-      { id: "sherwani", name: "Wedding Star",    style: "sherwani",  color: "#f0e4c8", accent: "#c9973a" },
-      { id: "kurta",    name: "Festival Kurta",  style: "kurta",     color: "#f2b84b", accent: "#b52f46" },
-      { id: "veshti",   name: "Pongal Morning",  style: "veshti",    color: "#f4f2ec", accent: "#ffffff" },
-      { id: "polo",     name: "Sofa Mode",       style: "polo",      color: "#2f3b59", accent: "#f0a04b" },
-      { id: "jersey",   name: "Team Singleton",  style: "jersey",    color: "#d43c55", accent: "#ffffff" }
+      { id: "velvet",   name: "Velvet jacket",     style: "bandhgala", color: "#7d1526", shirt: "#f3efe7", accent: "#e2b04a" },
+      { id: "hoodie",   name: "Hoodie",   style: "hoodie",    color: "#c8321f", shirt: "#17383d", accent: "#c39a6b" },
+      { id: "tee",      name: "T-shirt",   style: "tee",       color: "#e9e7e1", accent: "#26262e" },
+      { id: "maroon",   name: "Maroon shirt",   style: "campus",    color: "#5e2230", accent: "#ffffff" },
+      { id: "rider",    name: "Riding jacket",     style: "rider",     color: "#26252c", accent: "#d3283a" },
+      { id: "denimj",   name: "Denim jacket",      style: "denim",     color: "#4a74ad", shirt: "#f1efe9", accent: "#ffffff" },
+      { id: "varsity",  name: "Varsity jacket",     style: "varsity",   color: "#8f1f33", shirt: "#f1e6cf", accent: "#20202a" },
+      { id: "puffer",   name: "Puffer jacket",     style: "puffer",    color: "#ef7d2f", accent: "#23242c" },
+      { id: "beach",    name: "Beach shirt",   style: "beach",     color: "#1fa3a0", accent: "#ffffff" },
+      { id: "suit",     name: "Suit",  style: "suit",      color: "#2b2b38", shirt: "#f2b9b8", accent: "#17161d" },
+      { id: "sherwani", name: "Sherwani",    style: "sherwani",  color: "#f0e4c8", accent: "#c9973a" },
+      { id: "kurta",    name: "Kurta",  style: "kurta",     color: "#f2b84b", accent: "#b52f46" },
+      { id: "veshti",   name: "Veshti",  style: "veshti",    color: "#f4f2ec", accent: "#ffffff" },
+      { id: "polo",     name: "Polo shirt",       style: "polo",      color: "#2f3b59", accent: "#f0a04b" },
+      { id: "jersey",   name: "Team jersey",  style: "jersey",    color: "#d43c55", accent: "#ffffff" }
     ],
     pants: [
       { id: "beige", name: "Chinos", style: "chinos", color: "#c9b38c" }, { id: "black", name: "Black jeans", style: "jeans", color: "#24262f" },
@@ -321,7 +323,7 @@ window.CONTENT = {
       "glyph": "🧪",
       "color": "#2aa79f",
       "featured": true,
-      "summary": "You play as an AI that solves levels like prompts — scan objects, copy their variables, paste them where they cause trouble.",
+      "summary": "A puzzle game in which you play an AI: scan objects, copy their variables and paste them onto others to solve each level.",
       "details": "In Sector404 you play as an AI that solves each level like a prompt. Every object in a level is hackable: its variables are exposed and can be copied from one object and pasted onto another. Obstacles have code you can change, so you solve puzzles by moving properties around instead of by brute force.\nThe player is a procedurally generated soft-body slime with a raycast scanner beam and a clipboard. Level shapes (squares, triangles, circles and more) are built from TextMeshPro glyphs, with data-flow and scanner effects. You spend tokens (hearts), and if you run out, the prompt fails.\nNext step: plugging in a real LLM to generate whole levels at runtime from the game's parameters.",
       "highlights": [
         "Hackable-entity system that exposes object variables for copy/paste",
@@ -331,7 +333,7 @@ window.CONTENT = {
         "Token/heart economy with i-frames and dialogue on damage",
         "Planned: an LLM that generates entire levels at runtime"
       ],
-      "role": "Solo — design & code",
+      "role": "Solo: design & code",
       "tags": [
         "Unity",
         "C#",
@@ -353,14 +355,14 @@ window.CONTENT = {
       "glyph": "☢️",
       "color": "#b8722c",
       "featured": true,
-      "summary": "Post-apocalyptic survival with MetaHuman survivors who actually talk back — and a phone you swing like a weapon.",
+      "summary": "A post-apocalyptic survival concept with MetaHuman survivors who hold real conversations, and a phone used as a motion controller.",
       "details": "A survival concept exploring MetaHuman characters, LLM-driven NPC dialogue and a custom smartphone motion-controller pipeline that streams phone sensors to Unreal over WebSocket.",
       "highlights": [
         "MetaHuman characters with Live Link facial capture",
         "LLM-driven NPC conversations",
         "Phone gyro/accelerometer streamed over WebSocket as a motion controller"
       ],
-      "role": "Solo — tech & design",
+      "role": "Solo: tech & design",
       "tags": [
         "Unreal",
         "MetaHuman",
@@ -380,7 +382,7 @@ window.CONTENT = {
       "glyph": "⚡",
       "color": "#5b4bd6",
       "featured": true,
-      "summary": "A vehicular arcade game: ride a bike, shunt colour-coded zombies into powerline slots. Electrifying. Literally.",
+      "summary": "A vehicular arcade game and match-3 in one: ride a bike down a highway and shunt colour-coded zombies into powerline slots.",
       "details": "An arcade game where you ride a bike down a 5-lane highway and shunt colour-coded ragdoll zombies into gaps in zombie walls and powerline slot grids. Complete a chain of 3 or more of the same colour to zap and clear it. It's an endless runner and a match-3 puzzle in one.\nThe enemy types change how you play. Standard Infected (red, green, blue) can be matched. Heavy Brutes can't be moved, and touching one ends the run. Hazmat zombies insulate and break chains, so you have to ram them out. Frayed Powerlines are environmental hazards.\nIt started as a Unity 6 URP prototype (eight C# scripts, scene setup docs and a tuning reference). It then grew into Z-RUNNER, a portrait mobile version whose prototype is entirely code-generated: editor scripts build the materials, prefabs and scene, with no hand-made binary assets.",
       "highlights": [
         "Endless runner meets match-3: shunt zombies to complete colour chains",
@@ -476,7 +478,7 @@ window.CONTENT = {
       "glyph": "💾",
       "color": "#00c2d1",
       "featured": false,
-      "summary": "The big sequel to dealloc(): a huge, fully procedural open-world multiplayer game that takes place inside a computer, where your body is still the currency.",
+      "summary": "The sequel to dealloc(): a procedural open-world multiplayer game set inside a computer, where your body is the currency.",
       "details": "HEAP grows my BYOG 2026 jam game dealloc() into a massive, fully procedurally generated open-world multiplayer game with Minecraft-scale freedom, set inside a computer. It keeps dealloc()'s core rule: you're a program made of pixels, and helping others costs you parts of yourself.\nIt's 3D, but it doesn't use blocks. The look is dense and futuristic, made of tiny micro-pixels.",
       "highlights": [
         "Expands the dealloc() jam game",
@@ -506,7 +508,7 @@ window.CONTENT = {
       "glyph": "🦎",
       "color": "#6f9f7a",
       "featured": false,
-      "summary": "A cozy comfort app for a friend: a gecko on a rainy windowsill reads your mood from three playful taps and picks the right kind of nice thing to do.",
+      "summary": "A comfort app made for a friend: a gecko on a rainy windowsill reads your mood from three taps and suggests something kind to do.",
       "details": "A cozy comfort app I'm building as a gift for a friend. A little gecko named Mochi lives on a rainy windowsill. When you open the app, Mochi asks three playful tap questions ('If you were a little animal right now, which one?'), quietly works out how you're feeling, and picks a comfort activity: sitting together, slow breathing, popping raindrops, a grounding game or a found treasure. You never have to make a decision.\nMochi remembers past visits, learns which activities actually help, has its own little life (Kevin the snail keeps escaping) and grows closer over time. At night it switches to slow sleepy puzzles that wind down to sleep.\nVersion 2 turns it into a shared space for two: one co-op gecko pet, shared goals, daily photo adventures, a sealed secret-notes jar revealed once a year, and 'hold hands', where comfort messages only appear while both friends hold the screen at the same time.",
       "highlights": [
         "Procedural, touch-following gecko (IK legs, head and eye tracking)",
@@ -517,7 +519,7 @@ window.CONTENT = {
         "Night mode with sleepy puzzles that end on their own",
         "v2: co-op pet, hold-hands messages, secret notes jar, on-device photo checks"
       ],
-      "role": "Solo — design, code & writing",
+      "role": "Solo: design, code & writing",
       "tags": [
         "Unity",
         "C#",
@@ -529,7 +531,7 @@ window.CONTENT = {
       ],
       "image": "assets/media/my-gecko/cover.jpg",
       "video": "assets/media/my-gecko/clip.mp4",
-      "poster": "assets/media/my-gecko/shot-1.jpg",
+      "poster": "assets/media/my-gecko/shot-3.jpg",
       "portrait": true,
       "gallery": ["assets/media/my-gecko/shot-1.jpg", "assets/media/my-gecko/shot-2.jpg", "assets/media/my-gecko/shot-3.jpg", "assets/media/my-gecko/shot-4.jpg", "assets/media/my-gecko/shot-5.jpg", "assets/media/my-gecko/shot-6.jpg"],
       "links": []
@@ -544,13 +546,13 @@ window.CONTENT = {
       "glyph": "⛵",
       "color": "#1f7fb8",
       "featured": false,
-      "summary": "A chaotic 2–6 player online party game about traditional coastal sailboat racing, with wobbly bodies, simple controls and lots of yelling.",
-      "details": "This game is inspired by the coastal boat racing in the Tamil film Mandaadi. You play the Mandaadi, the captain of a traditional sailboat, racing against other crews. It started as a competitive 2–6 player online sailing game. In October 2026 it changed direction into a very funny co-op party game with sloppy, wobbly body physics and no complicated mechanics.",
+      "summary": "A 2–6 player online party game about traditional coastal sailboat racing, with physics-driven crews and simple controls.",
+      "details": "This game is inspired by traditional sailboat racing on the coast of South India. You are the captain of a sailboat, racing against other crews. It started as a competitive online sailing game for 2–6 players. In October 2026 it changed direction into a co-op party game with wobbly body physics and controls anyone can pick up.",
       "highlights": [
         "2–6 players online",
         "Wobbly ragdoll-style body physics",
-        "Rooted in Tamil coastal boat-racing culture",
-        "Simple controls, built for laughs"
+        "Rooted in South Indian coastal boat-racing culture",
+        "Simple controls, made for playing together"
       ],
       "role": "Solo: design & code",
       "tags": [
@@ -575,7 +577,7 @@ window.CONTENT = {
       "glyph": "🧩",
       "color": "#7a5cff",
       "featured": false,
-      "summary": "BYOG 2026 jam entry for 'Everything Is Temporary': you're a little pixel-body program that spends itself, piece by piece, to help a companion.",
+      "summary": "A narrative jam game on the theme 'Everything Is Temporary': you are a small pixel program that gives up pieces of itself to help a companion.",
       "details": "dealloc() was my entry to BYOG (Build Your Own Game) 2026, theme 'Everything Is Temporary'. You play a program made of pixels. Every time you help your companion, you use up part of your own body, so the game ends with a small life lesson about what you give away. The entire game is procedurally generated.\nNext step: grow it into a huge, fully procedural open-world multiplayer game set inside a computer. It keeps the dealloc() rules and uses a dense, futuristic micro-pixel 3D look instead of Minecraft-style blocks.",
       "highlights": [
         "Theme: Everything Is Temporary",
@@ -606,7 +608,7 @@ window.CONTENT = {
       "glyph": "🧲",
       "color": "#4fae8c",
       "featured": false,
-      "summary": "An endless 2D co-op puzzle game for exactly two players: dreamy puzzles plus Stardew/Terraria-style building, with a My Singing Monsters musical charm.",
+      "summary": "An endless 2D co-op puzzle game for exactly two players, with building between puzzles and a musical world.",
       "details": "magzzele is a 2D puzzle game built for exactly two players working together. It mixes the dreamy puzzle feel of Her Trees: Puzzle Dream and Birth with the cosy building and exploring of Stardew Valley and Terraria, and adds the musical, collectible charm of My Singing Monsters. It's endless, so the world and puzzles keep going instead of ending after a fixed number of levels. Online co-op runs on Steam P2P networking.",
       "highlights": [
         "Co-op for exactly 2 players",
@@ -636,7 +638,7 @@ window.CONTENT = {
       "glyph": "🍎",
       "color": "#d9372b",
       "featured": false,
-      "summary": "A bright little catching game: swipe the basket under a tree full of apples, grab the golden ones and dodge the rotten ones.",
+      "summary": "A catching game: move the basket under the tree, collect the golden apples and avoid the rotten ones.",
       "details": "Apple Verse is a short mobile arcade game. Apples drop from a big painted tree and you slide your basket to catch them. Golden apples count extra, rotten black apples cost you a heart, and the run ends when all three hearts are gone.",
       "highlights": [
         "One-thumb portrait controls",
@@ -666,7 +668,7 @@ window.CONTENT = {
       "glyph": "⏪",
       "color": "#c2364b",
       "featured": true,
-      "summary": "ICAT Game Jam 2026: find an old CRT in AR, press reverse on history, jump in and change one thing — then don't get caught.",
+      "summary": "ICAT Game Jam 2026: find an old television in AR, rewind a moment in history, step inside and change one thing without being caught.",
       "details": "A solo 72-hour game for ICAT Game Jam 2026, theme REVERSE. You find an old CRT TV and tape setup anchored in the real world through AR, and load a disc labelled with a world event. Your old remote breaks mid-rewind, so you dig a new one out of your grandfather's lab. This one doesn't rewind: it has a REVERSE button. Press it and the event plays backwards, with the credits rolling first.\nPause at the right moment and pull a glowing orb to step into the scene in 3D. You have 10 seconds to change something, then 10 more to avoid the one person in the scene (ducking behind them works) before you escape back to an altered present.\nThe full vision is one continuous comedic reel of history from Adam and Eve to today, with each event boiled down to one main character and a ridiculous twist.",
       "highlights": [
         "Solo, 72 hours, ICAT Game Jam 2026",
@@ -696,7 +698,7 @@ window.CONTENT = {
       "glyph": "🕹️",
       "color": "#d68a1e",
       "featured": false,
-      "summary": "A two-player retro versus installation: two screens back to back, two gamepads — and webcams that put your real face in the game.",
+      "summary": "A two-player versus installation with two screens back to back, two gamepads, and webcams that put the players' faces into the game.",
       "details": "fowlplay was built for a 3-day jam with the theme 'retro arcade', and run as a public installation for 100+ players and 100+ spectators. One PC drives two monitors placed back to back, facing opposite directions. Each side has its own gamepad and webcam, and the webcam puts that player's real face into the game. You're playing head-to-head against someone standing right behind you, without being able to see them.\nThe aim: retro arcade feel built with modern tech. It's funny, competitive and loud enough to pull in a crowd.",
       "highlights": [
         "Dual-screen, back-to-back setup from one PC",
@@ -726,7 +728,7 @@ window.CONTENT = {
       "glyph": "🔷",
       "color": "#2f7fd6",
       "featured": false,
-      "summary": "Endless runner meets shape-and-colour matching. Morph to fit the gate or eat the wall.",
+      "summary": "An endless runner about matching shapes and colours: change form to fit each gate.",
       "details": "A browser game in a single self-contained file, with multiple control schemes, swipe input and difficulty that ramps up in stages.",
       "highlights": [
         "Runs in any browser, no install",
@@ -801,27 +803,26 @@ window.CONTENT = {
   ],
 
   skills: [
-    { group: "Engines",   items: ["Unity (URP)", "Unreal Engine 5", "HTML5 / Canvas"] },
-    { group: "Code",      items: ["C#", "Blueprints", "JavaScript"] },
-    { group: "Tech I love", items: ["Procedural generation", "Soft-body physics", "AR", "LLM-driven NPCs", "MetaHuman & Live Link", "Phone motion controllers"] },
-    { group: "People",    items: ["Team lead", "Game jams", "Rapid prototyping"] }
+    { group: "Engines",     items: ["Unity (URP)", "Unreal Engine 5", "HTML5 / Canvas"] },
+    { group: "Programming", items: ["C#", "Blueprints", "JavaScript"] },
+    { group: "Game tech",   items: ["Procedural generation", "Soft-body physics", "AR", "LLM-driven NPCs", "MetaHuman & Live Link", "Phone motion controllers"] },
+    { group: "Teamwork",    items: ["Team lead", "Game jams", "Rapid prototyping"] }
   ],
 
   hobbies: [
-    { icon: "🏁", title: "Game jams",      text: "72 hours, no sleep, one idea that's either genius or a crime." },
-    { icon: "📱", title: "Weird controllers", text: "If it has a gyroscope, I will try to turn it into a sword." },
-    { icon: "🏍️", title: "Riding",         text: "Two wheels, Bangalore traffic, zero respawns." },
-    { icon: "🤖", title: "AI tinkering",   text: "Teaching NPCs to talk. Some of them won't stop." }
+    { icon: "🏁", title: "Game jams",           text: "Three jams in 2026, two of them solo." },
+    { icon: "📱", title: "Unusual controllers", text: "Turning phones, webcams and gamepads into new ways to play." },
+    { icon: "🏍️", title: "Riding",              text: "On two wheels around Bangalore." },
+    { icon: "🤖", title: "AI experiments",      text: "Characters that hold a conversation and levels that write themselves." }
   ],
 
   journey: [
-    { when: "Now",   title: "Team Lead",                 org: "Singleton Games", text: "Leading a small indie team. There can only be one (lead)." },
-    { when: "2026",  title: "Solo entry — REVERSE",      org: "ICAT Game Jam",   text: "Built a mobile AR history-rewinding game in 72 hours, alone." },
-    { when: "2026",  title: "Retro arcade installation", org: "3-day game jam",  text: "Dual-screen versus game built for a crowd of 100+." },
-    { when: "Aug 2024 – now", title: "B.Sc Game Design & Development", org: "ICAT College of Design & Media", text: "Studying game design and development (Alagappa University). Jams, prototypes and the occasional all-nighter." },
-    { when: "2023 – 2024", title: "Ran the family business", org: "Construction · Stone quarrying · Material supply", text: "Stepped up to run the family construction business: quarry, material supply and real building sites. Then came back to making worlds." },
-    { when: "2019 – 2022", title: "Diploma in Civil Engineering", org: "Rajagopal Polytechnic College, Gudiyatham", text: "Learned to plan, measure and build real structures — then decided to build worlds instead." },
-    { when: "2019", title: "SSLC (Class 10)", org: "Ebenezer Matriculation School, Yelagiri", text: "Finished school up in the Yelagiri hills — and spent the spare hours poking at Unity." },
-    { when: "School days", title: "Started making games",    org: "Unity → Unreal → Web", text: "Started tinkering with Unity in school, then moved on to Unreal Engine and games that run right in the browser." }
+    { when: "Now",   title: "Team Lead",       org: "Singleton Games", text: "Leading a small indie team: scope, tasks and build reviews." },
+    { when: "2026",  title: "The First Of Us", org: "ICAT Game Jam",   text: "Built a mobile AR game about rewinding history, solo, in 72 hours." },
+    { when: "2026",  title: "fowlplay",        org: "3-day retro arcade jam", text: "Led a dual-screen versus installation played by more than 100 people." },
+    { when: "Aug 2024 – now", title: "B.Sc Game Design & Development", org: "ICAT College of Design & Media", text: "Alagappa University, expected to finish in 2027." },
+    { when: "2023 – 2024", title: "Business Manager", org: "Family construction business", text: "Ran day-to-day operations across building construction, stone quarrying and material supply." },
+    { when: "2019 – 2022", title: "Diploma in Civil Engineering", org: "Rajagopal Polytechnic College, Gudiyatham", text: "Three-year diploma in planning, measuring and building structures." },
+    { when: "2019", title: "SSLC (Class 10)", org: "Ebenezer Matriculation School, Yelagiri", text: "Started making games with Unity during these school years." }
   ]
 };

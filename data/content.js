@@ -210,7 +210,7 @@ window.CONTENT = {
   lines: {
     greet: [
       "Hi! Yes, the hair is real. No, it doesn't have physics. Yet.",
-      "Welcome! Pick a door. Any door. Door 03 has waterfalls now.",
+      "Welcome! Pick a sign. The pink one lets you walk right into this picture.",
       "I'm Jagadeesan. I make games, and occasionally they make sense.",
       "Poke me. I dare you."
     ],
@@ -224,8 +224,8 @@ window.CONTENT = {
     ],
     world: [
       "My world is still generating. Procedurally. Very slowly.",
-      "Door 03 is locked. I'm still teaching myself to walk.",
-      "Door 03 is a whole playable world made of me. Terrifying, I know."
+      "The pink sign is locked. I'm still teaching myself to walk.",
+      "The pink sign is a whole playable world made of me. Terrifying, I know."
     ],
     twin: [
       "Wait… there's another me in a different tab? That breaks the Singleton pattern.",

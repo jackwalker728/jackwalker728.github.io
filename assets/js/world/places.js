@@ -4,7 +4,7 @@ import { THREE, rng, hash, clamp, lerp, TAU } from "./core.js";
 import { bakeLamps } from "./terrain.js";
 import { REG } from "./land.js";
 
-const FONT = "'Dela Gothic One','Zen Kaku Gothic New',system-ui,sans-serif", BODY = "'Zen Kaku Gothic New',system-ui,sans-serif";
+const FONT = "'Caprasimo','Alegreya Sans',system-ui,sans-serif", BODY = "'Alegreya Sans',system-ui,sans-serif";
 export function tex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 export function rrect(x, X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); }
 export const sprite = (t, sx, sy) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(sx, sy, 1); return s; };

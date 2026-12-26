@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jagadeesan — Game Developer</title>
 <meta name="description" content="Jagadeesan, game developer from Bangalore. Resume, portfolio and a playable open world made of me.">
-<meta name="theme-color" content="#f3ede1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+<meta name="theme-color" content="#8a5735">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23ffcf5c' stroke='%234b2c18' stroke-width='1.6'/><path d='M13.3 4 6.5 13h4.3L9.6 20l7.4-9.4h-4.5z' fill='%234b2c18'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script type="importmap">{"imports":{"./assets/js/jack3d.js":"./assets/js/jack3d.js?v=1229","./assets/js/people.js":"./assets/js/people.js?v=1229","./assets/js/emotes.js":"./assets/js/emotes.js?v=1229"}}</script>
-<link rel="stylesheet" href="assets/css/style.css?v=1229">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Baloo+Thambi+2:wght@700&family=Caprasimo&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"./assets/js/jack3d.js":"./assets/js/jack3d.js?v=1230","./assets/js/people.js":"./assets/js/people.js?v=1230","./assets/js/emotes.js":"./assets/js/emotes.js?v=1230"}}</script>
+<link rel="stylesheet" href="assets/css/style.css?v=1230">
 </head>
 <body class="landing">
-<div class="bg" aria-hidden="true"></div>
+<div class="scene" id="scene" aria-hidden="true"><picture><source media="(max-width:860px)" srcset="assets/media/lands/home-m.webp"><img src="assets/media/lands/home.webp" alt="" fetchpriority="high"></picture></div>
 <header class="top">
   <a class="brand" href="./">JAGADEESAN<span>.dev</span></a>
   <button class="icon-btn" id="gear" aria-label="Open settings">⚙</button>
@@ -21,21 +21,21 @@
 
 <main class="hero">
   <section>
-    <p class="kicker"><span class="dot"></span><span id="role"></span></p>
-    <span class="kana" aria-hidden="true">ジャガディーサン ・ ゲーム開発者</span>
-    <h1 class="big">Hi, I'm <span class="nw"><em id="nm">Jagadeesan</em>.</span></h1>
-    <p class="tagline" id="tagline"></p>
+    <div class="hello">
+      <p class="kicker"><b lang="ta">வணக்கம்!</b><span id="role"></span></p>
+      <h1 class="big">Hi, I'm <span class="nw"><em id="nm">Jagadeesan</em>.</span></h1>
+      <p class="tagline" id="tagline"></p>
+    </div>
     <nav class="doors" aria-label="Choose how to explore">
-      <a class="door" href="resume.html" data-sfx="click" style="--c:var(--teal)">
-        <span class="num">01</span><span><b>Just the Resume</b><small>For busy recruiters. No hair physics.</small></span><span class="time">~1 min</span></a>
-      <a class="door" href="portfolio.html" data-sfx="click">
-        <span class="num">02</span><span><b>Classic Portfolio</b><small>Projects, skills, hobbies — the scrollable kind.</small></span><span class="time">~3 min</span></a>
       <a class="door door-world" id="world" href="world.html" data-sfx="open">
-        <span class="view" aria-hidden="true"><i></i></span><span class="num">03</span><span><b>Enter Jagadeesan's World</b><small>Seven fantasy regions, floating islands, a new map every day.</small></span><span class="time">5–10 min</span></a>
+        <span><b>Enter my world</b><small>This place is real. Walk, ride and glide through seven regions.</small></span><span class="time">5–10 min</span></a>
+      <a class="door" href="portfolio.html" data-sfx="click">
+        <span><b>See my games</b><small>Projects, skills and hobbies on one page.</small></span><span class="time">3 min</span></a>
+      <a class="door" href="resume.html" data-sfx="click">
+        <span><b>Just the resume</b><small>For busy recruiters. No hair physics.</small></span><span class="time">1 min</span></a>
     </nav>
   </section>
   <section class="stage">
-    <span class="sfx a" aria-hidden="true">ドン!</span><span class="sfx b" aria-hidden="true">ワッ!</span><span class="vkana" aria-hidden="true">ゲーム開発者 ・ バンガロール</span>
     <div class="bubble" id="bubble" aria-live="polite"></div>
     <div class="jack-wrap" id="jack" role="button" tabindex="0" aria-label="Poke Jagadeesan to change his outfit"></div>
     <p class="hint" id="oname"></p>
@@ -48,22 +48,23 @@
   </section>
 </main>
 
-<script src="data/content.js?v=1229"></script>
-<script src="assets/js/common.js?v=1229"></script>
-<script src="assets/js/chat.js?v=1229" defer></script>
+<script src="data/content.js?v=1230"></script>
+<script src="assets/js/common.js?v=1230"></script>
+<script src="assets/js/chat.js?v=1230" defer></script>
 <script>
 (() => {
   const { C, A, $, pick, jackSVG, toast } = Jack, P = C.profile;
-  $("#role").textContent = `${P.title} · ${P.location}`;
+  $("#role").textContent = `${P.title} from ${P.location}`;
   $("#nm").textContent = P.name;
   $("#tagline").textContent = P.tagline;
   document.title = `${P.name} — ${P.title}`;
 
   const stage = $("#jack"), bubble = $("#bubble");
   let oi = Math.floor(Math.random() * C.outfits.length);
-  const draw = () => { const f = C.outfits[oi]; stage.innerHTML = jackSVG(f); $("#oname").textContent = `Outfit: ${f.name} · tap me`; };
+  const draw = () => { const f = C.outfits[oi]; stage.innerHTML = jackSVG(f); $("#oname").textContent = `Wearing: ${f.name}`; };
   let j3d = null, lookName = null;
   const say = t => { j3d?.say(t); bubble.textContent = t; bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop"); };
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) for (let i = 0; i < 9; i++) { const p = document.createElement("i"); p.className = "petal"; p.style.cssText = `left:${20 + Math.random() * 95}%;animation-duration:${13 + Math.random() * 12}s;animation-delay:${-Math.random() * 24}s;scale:${.6 + Math.random() * .7}`; $("#scene").append(p); }
   draw(); say(pick(C.lines.greet));
 
   // 2D fallback shows instantly; the 3D Jagadeesan replaces it once loaded
@@ -77,7 +78,7 @@
 
   const W = C.wardrobe, wd = $("#wardrobe");
   const SLOTS = [["top", "Top", W.tops], ["hat", "Hat", W.hats], ["glasses", "Glasses", W.glasses], ["neck", "Neck", W.neck], ["hand", "Holding", W.hand], ["pants", "Pants", W.pants], ["shoes", "Shoes", W.shoes]];
-  const label = l => { $("#oname").textContent = `${lookName(W, l)} · tap me`; };
+  const label = l => { $("#oname").textContent = `Wearing: ${lookName(W, l)}`; };
   const syncChips = () => { const l = j3d.look; wd.querySelectorAll(".chip").forEach(c => c.classList.toggle("on", l[c.dataset.slot] === c.dataset.id)); };
   import("./assets/js/jack3d.js").then(async m => {
     lookName = m.lookName;

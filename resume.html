@@ -5,56 +5,52 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resume — Jagadeesan</title>
 <meta name="description" content="One-page resume of Jagadeesan, game developer from Bangalore.">
-<meta name="theme-color" content="#f3ede1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+<meta name="theme-color" content="#8a5735">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23ffcf5c' stroke='%234b2c18' stroke-width='1.6'/><path d='M13.3 4 6.5 13h4.3L9.6 20l7.4-9.4h-4.5z' fill='%234b2c18'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Baloo+Thambi+2:wght@700&family=Caprasimo&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#141113;--ink2:#3b3538;--mut:#6a615e;--rule:#d9d1c3;--acc:#d6372b;--paper:#f3ede1;--tint:#f7f3ea;
-  --fd:"Dela Gothic One","Zen Kaku Gothic New",system-ui,sans-serif;--fb:"Zen Kaku Gothic New",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"DM Mono",ui-monospace,monospace;color-scheme:light}
+:root{--ink:#17302a;--ink2:#33463f;--mut:#5a6c64;--rule:#cfdccf;--acc:#a8275a;--tim:#4b2c18;--paper:#cfe6ee;--tint:#f0f6ee;
+  --fd:"Caprasimo",Georgia,serif;--fb:"Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:var(--fb);color-scheme:light}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--fb);min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--ink) 1px,transparent 1.4px);background-size:9px 9px;opacity:.22;
-  -webkit-mask-image:radial-gradient(70% 60% at 100% 0%,#000 10%,transparent 70%),radial-gradient(60% 50% at 0% 100%,#000 10%,transparent 70%);mask-image:radial-gradient(70% 60% at 100% 0%,#000 10%,transparent 70%),radial-gradient(60% 50% at 0% 100%,#000 10%,transparent 70%)}
+body{background:var(--paper);font-variant-numeric:lining-nums;color:var(--ink);font:500 15px/1.5 var(--fb);min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(assets/media/lands/spring.webp) 50% 60%/cover}
 a{color:inherit;text-decoration:none}
 
 /* toolbar (screen only) */
 .bar{max-width:calc(210mm + 32px);margin:0 auto;padding:18px 16px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.bar a,.bar button{font:700 14px var(--fb);padding:8px 14px;border:3px solid var(--ink);background:#fffdf6;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.bar a:hover,.bar button:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.bar a,.bar button{font:800 17px var(--fb);padding:8px 16px 9px;border:2.5px solid var(--tim);border-radius:13px;background:#fffefb;color:var(--tim);cursor:pointer;box-shadow:0 4px 0 var(--tim)}
+.bar a:hover,.bar button:hover{background:#ffcf5c}.bar a:active,.bar button:active{transform:translateY(4px);box-shadow:none}.bar .pri:hover{background:#c43a70}
 .bar .pri{background:var(--acc);color:#fff;margin-left:auto}
-.bar .tag{font:400 13px var(--fd);letter-spacing:.2em;color:var(--acc)}
 
 /* the A4 sheet */
-.page{width:210mm;min-height:297mm;margin:0 auto 48px;background:#fff;border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);position:relative;overflow:hidden;display:flex;flex-direction:column}
-.page::after{content:"";position:absolute;top:0;right:0;width:46mm;height:30mm;pointer-events:none;background-image:radial-gradient(var(--acc) 1px,transparent 1.35px);background-size:2.2mm 2.2mm;opacity:.35;
-  -webkit-mask-image:linear-gradient(225deg,#000 10%,transparent 70%);mask-image:linear-gradient(225deg,#000 10%,transparent 70%)}
+.page{width:210mm;min-height:297mm;margin:0 auto 48px;background:#fff;border:10px solid #6b4327;box-shadow:0 0 0 2.5px var(--tim),0 24px 50px rgba(20,30,20,.4);border-radius:12px;box-sizing:content-box;position:relative;overflow:hidden;display:flex;flex-direction:column}
 header{display:grid;grid-template-columns:1fr auto;gap:6mm;align-items:center;padding:11mm 13mm 6mm;border-bottom:1.4mm solid var(--ink);position:relative}
 header::after{content:"";position:absolute;left:13mm;bottom:-1.4mm;width:34mm;height:1.4mm;background:var(--acc)}
 h1{font:400 30pt/1 var(--fd);letter-spacing:.01em}
 .role{font:700 12.5pt/1.2 var(--fb);color:var(--acc);margin-top:2.2mm;letter-spacing:.02em}
-.contact{display:flex;flex-wrap:wrap;gap:1.2mm 5mm;margin-top:3.2mm;font:500 8.6pt/1.35 var(--fb);color:var(--ink2)}
+.contact{display:flex;flex-wrap:wrap;gap:1.2mm 5mm;margin-top:3.2mm;font:500 9.3pt/1.35 var(--fb);color:var(--ink2)}
 .contact span,.contact a{display:inline-flex;align-items:center;gap:1.4mm;white-space:nowrap}
 .contact b{font:500 7pt var(--mono);color:#fff;background:var(--ink);padding:.3mm 1.2mm;border-radius:.6mm;letter-spacing:.04em}
 .qr{display:grid;justify-items:center;gap:1.2mm;text-align:center;position:relative;z-index:1}
 .qr img{width:25mm;height:25mm;padding:1.6mm;background:#fff;border:.6mm solid var(--ink)}
-.qr small{font:500 6.8pt/1.2 var(--mono);color:var(--ink2);letter-spacing:.03em}
+.qr small{font:500 7.8pt/1.2 var(--mono);color:var(--ink2);letter-spacing:.03em}
 .cols{display:grid;grid-template-columns:1fr 62mm;flex:1}
 main{padding:5mm 7mm 6mm 13mm}
 aside{padding:5mm 11mm 6mm 7mm;background:var(--tint);border-left:.35mm solid var(--rule)}
-h2{font:900 8.6pt/1 var(--fb);text-transform:uppercase;letter-spacing:.16em;color:var(--ink);margin:0 0 2.6mm;display:flex;align-items:center;gap:2mm}
+h2{font:400 12.5pt/1 var(--fd);color:var(--ink);margin:0 0 2.6mm;display:flex;align-items:center;gap:2mm}
 h2::before{content:"";width:2.4mm;height:2.4mm;background:var(--acc);transform:rotate(45deg);flex:none}
 h2::after{content:"";flex:1;height:.3mm;background:var(--ink);opacity:.85}
 section{margin-bottom:4mm}
 section:last-child{margin-bottom:0}
-p,li{font-size:9.2pt;line-height:1.45;color:var(--ink2)}
-.summary{font-size:9.6pt;color:var(--ink)}
+p,li{font-size:9.9pt;line-height:1.45;color:var(--ink2)}
+.summary{font-size:10.3pt;color:var(--ink)}
 .job{margin-bottom:2.4mm}
 .job-top{display:flex;justify-content:space-between;gap:3mm;align-items:baseline}
 .job-top b{font:700 10.2pt/1.3 var(--fb);color:var(--ink)}
 .job-top .org{font-weight:500;color:var(--ink2)}
-.date{font:500 7.8pt var(--mono);color:var(--acc);white-space:nowrap}
+.date{font:700 8.8pt var(--mono);color:var(--acc);white-space:nowrap}
 ul{padding-left:4.2mm;margin-top:1mm}
 li{margin:.4mm 0}
 li::marker{color:var(--acc)}
@@ -62,25 +58,25 @@ li::marker{color:var(--acc)}
 .item-top{display:flex;justify-content:space-between;gap:3mm;align-items:baseline}
 .item-top b{font:700 9.8pt/1.3 var(--fb);color:var(--ink)}
 .item-top b span{font-weight:500;color:var(--ink2)}
-.item .meta{font:500 7.6pt var(--mono);color:var(--mut);white-space:nowrap}
+.item .meta{font:500 8.6pt var(--mono);color:var(--mut);white-space:nowrap}
 .item p{margin-top:.5mm}
-aside p,aside li{font-size:8.8pt}
+aside p,aside li{font-size:9.6pt}
 aside section{margin-bottom:3mm}
 .edu+.edu{margin-top:2mm}
-.edu b{display:block;font:700 9.4pt/1.25 var(--fb);color:var(--ink)}
-.edu span{display:block;font-size:8.6pt;color:var(--ink2);line-height:1.35}
+.edu b{display:block;font:800 9.9pt/1.25 var(--fb);color:var(--ink)}
+.edu span{display:block;font-size:9.1pt;color:var(--ink2);line-height:1.35}
 .edu .date{display:block;margin-top:.3mm}
 .sk{margin-bottom:2.2mm}
-.sk h3{font:700 7.6pt var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--acc);margin-bottom:.9mm}
+.sk h3{font:800 9pt var(--mono);color:var(--acc);margin-bottom:.9mm}
 .pills{display:flex;flex-wrap:wrap;gap:1mm}
-.pills span{font:500 8pt/1.2 var(--fb);color:var(--ink);border:.35mm solid var(--ink);padding:.4mm 1.5mm;border-radius:.8mm;background:#fff}
-.links a{display:flex;flex-direction:column;margin-bottom:1.3mm;font-size:8.6pt;line-height:1.3;color:var(--ink2);word-break:break-all}
-.links a b{font:700 7.4pt var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+.pills span{font:500 8.7pt/1.2 var(--fb);color:var(--ink);border:.35mm solid var(--ink);padding:.4mm 1.5mm;border-radius:.8mm;background:#fff}
+.links a{display:flex;flex-direction:column;margin-bottom:1.3mm;font-size:9.1pt;line-height:1.3;color:var(--ink2);word-break:break-all}
+.links a b{font:800 8.8pt var(--mono);color:var(--ink)}
 footer.sheet-foot{padding:0 13mm 6mm;font:500 7pt var(--mono);color:var(--mut);display:flex;justify-content:space-between}
 
 @media screen and (max-width:840px){
   .bar{max-width:none}
-  .page{width:auto;min-height:0;margin:0 12px 32px;box-shadow:6px 6px 0 var(--ink)}
+  .page{width:auto;min-height:0;margin:0 12px 32px;border-width:7px;box-sizing:border-box}
   header{grid-template-columns:1fr;padding:22px 20px 16px}.qr{justify-items:start;grid-auto-flow:column;align-items:center}
   .cols{grid-template-columns:1fr}main{padding:18px 20px}aside{padding:18px 20px;border-left:0;border-top:1px solid var(--rule)}
   footer.sheet-foot{padding:0 20px 16px}
@@ -89,16 +85,15 @@ footer.sheet-foot{padding:0 13mm 6mm;font:500 7pt var(--mono);color:var(--mut);d
   @page{size:A4;margin:0}
   html,body{background:#fff}
   body::before,.bar{display:none}
-  .page{width:210mm;height:297mm;min-height:0;margin:0;border:0;box-shadow:none}
+  .page{width:210mm;height:297mm;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none;box-sizing:border-box}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
 <body>
 <nav class="bar" aria-label="Resume actions">
-  <a href="./">← Home</a><a href="portfolio.html">Full portfolio</a>
-  <span class="tag" aria-hidden="true">履歴書</span>
-  <button class="pri" onclick="print()">⬇ Download PDF</button>
+  <a href="./">Home</a><a href="portfolio.html">Full portfolio</a>
+  <button class="pri" onclick="print()">Download PDF</button>
 </nav>
 <article class="page" id="page">
   <header>
@@ -125,7 +120,7 @@ footer.sheet-foot{padding:0 13mm 6mm;font:500 7pt var(--mono);color:var(--mut);d
   </div>
   <footer class="sheet-foot"><span id="foot-l"></span><span>References available on request</span></footer>
 </article>
-<script src="data/content.js?v=1229"></script>
+<script src="data/content.js?v=1230"></script>
 <script>
 (() => {
   const C = window.CONTENT, R = C.resume, P = C.profile, $ = s => document.querySelector(s);

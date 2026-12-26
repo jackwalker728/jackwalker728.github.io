@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Portfolio — Jagadeesan</title>
 <meta name="description" content="Projects, skills and hobbies of Jagadeesan, game developer.">
-<meta name="theme-color" content="#f3ede1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹️</text></svg>">
+<meta name="theme-color" content="#8a5735">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23ffcf5c' stroke='%234b2c18' stroke-width='1.6'/><path d='M13.3 4 6.5 13h4.3L9.6 20l7.4-9.4h-4.5z' fill='%234b2c18'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1229">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700;800&family=Baloo+Thambi+2:wght@700&family=Caprasimo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=1230">
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="./" aria-label="Back to home">JAGADEESAN<span>.dev</span></a>
   <nav aria-label="Sections">
@@ -21,62 +20,83 @@
   <button class="icon-btn" id="gear" aria-label="Open settings">⚙</button>
 </header>
 
-<main class="wrap">
+<main>
   <section class="p-hero">
-    <div class="mini-jack" id="mini" role="button" tabindex="0" aria-label="Poke Jagadeesan"></div>
-    <div>
-      <span class="pill"><span class="dot"></span><span id="status"></span></span>
-      <h1>I'm <em id="nm"></em>,<br><span id="title"></span>.</h1>
-      <p class="lead" id="tagline"></p>
-      <div class="actions">
-        <a class="btn primary" href="#projects">See projects ↓</a>
-        <a class="btn" href="resume.html">Resume</a>
-        <a class="btn" href="#contact">Say hi</a>
+    <div class="view"><picture><source media="(max-width:760px)" srcset="assets/media/lands/spring-m.webp"><img src="assets/media/lands/spring.webp" alt="" fetchpriority="high" decoding="async" width="1920" height="826"></picture></div>
+    <div class="wrap">
+      <div class="mini-jack" id="mini" role="button" tabindex="0" aria-label="Change Jagadeesan's outfit"></div>
+      <div class="txt">
+        <span class="pill"><span class="dot"></span><span id="status"></span></span>
+        <h1>I'm <em id="nm"></em>,<br><span id="title"></span>.</h1>
+        <p class="lead" id="tagline"></p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See projects</a>
+          <a class="btn" href="resume.html">Resume</a>
+          <a class="btn" href="#contact">Say hi</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="about">
-    <div class="sec-head"><span class="idx">01</span><h2>About me</h2></div>
-    <div class="about-grid"><div id="about-text"></div><div class="facts" id="facts"></div></div>
-  </section>
-
-  <section class="sec" id="projects">
-    <div class="sec-head"><span class="idx">02</span><h2>Projects</h2><p>Tap any card for the full story.</p></div>
-    <div class="chips" id="chips" role="toolbar" aria-label="Filter projects"></div>
-    <div class="grid" id="grid"></div>
-  </section>
-
-  <section class="sec" id="skills">
-    <div class="sec-head"><span class="idx">03</span><h2>Skills</h2></div>
-    <div class="box-grid" id="skill-grid"></div>
-  </section>
-
-  <section class="sec" id="hobbies">
-    <div class="sec-head"><span class="idx">04</span><h2>When I'm not compiling</h2></div>
-    <div class="box-grid" id="hobby-grid"></div>
-  </section>
-
-  <section class="sec" id="journey">
-    <div class="sec-head"><span class="idx">05</span><h2>Journey</h2></div>
-    <ol class="timeline" id="timeline"></ol>
-  </section>
-
-  <section class="sec" id="contact">
-    <div class="contact-box">
-      <h2>Let's make something weird.</h2>
-      <p class="lead" style="margin:12px auto 0">Roles, jams, collabs, or just to argue about game feel.</p>
-      <div class="actions" id="contact-actions"></div>
+  <section class="land land-forest" id="about">
+    <div class="view"><picture><source media="(max-width:760px)" srcset="assets/media/lands/forest-m.webp"><img src="assets/media/lands/forest.webp" alt="" loading="lazy" decoding="async" width="1920" height="826"></picture></div>
+    <div class="wrap">
+      <div class="sec-head"><h2>About me</h2></div>
+      <div class="about-grid"><div id="about-text"></div><div class="facts" id="facts"></div></div>
     </div>
   </section>
-  <p class="foot">Hand-made, no frameworks · © <span class="yr"></span> <span id="foot-name"></span></p>
+
+  <section class="land land-desert" id="projects">
+    <div class="view"><picture><source media="(max-width:760px)" srcset="assets/media/lands/desert-m.webp"><img src="assets/media/lands/desert.webp" alt="" loading="lazy" decoding="async" width="1920" height="826"></picture></div>
+    <div class="wrap">
+      <div class="sec-head"><h2>Projects</h2><p>Tap a board for the full story.</p></div>
+      <div class="chips" id="chips" role="toolbar" aria-label="Filter projects"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="land land-lagoon" id="skills">
+    <div class="view"><picture><source media="(max-width:760px)" srcset="assets/media/lands/lagoon-m.webp"><img src="assets/media/lands/lagoon.webp" alt="" loading="lazy" decoding="async" width="1920" height="826"></picture></div>
+    <div class="wrap">
+      <div class="sec-head"><h2>Skills</h2></div>
+      <div class="box-grid" id="skill-grid"></div>
+    </div>
+  </section>
+
+  <section class="land land-autumn" id="hobbies">
+    <div class="view"><picture><source media="(max-width:760px)" srcset="assets/media/lands/autumn-m.webp"><img src="assets/media/lands/autumn.webp" alt="" loading="lazy" decoding="async" width="1920" height="826"></picture></div>
+    <div class="wrap">
+      <div class="sec-head"><h2>When I'm not compiling</h2></div>
+      <div class="box-grid" id="hobby-grid"></div>
+    </div>
+  </section>
+
+  <section class="land land-snow" id="journey">
+    <div class="view"><picture><source media="(max-width:760px)" srcset="assets/media/lands/snow-m.webp"><img src="assets/media/lands/snow.webp" alt="" loading="lazy" decoding="async" width="1920" height="826"></picture></div>
+    <div class="wrap">
+      <div class="sec-head"><h2>Journey</h2></div>
+      <ol class="timeline" id="timeline"></ol>
+    </div>
+  </section>
+
+  <section class="land land-glow" id="contact">
+    <div class="view"><picture><source media="(max-width:760px)" srcset="assets/media/lands/glow-m.webp"><img src="assets/media/lands/glow.webp" alt="" loading="lazy" decoding="async" width="1920" height="826"></picture></div>
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>Let's make something weird.</h2>
+        <p class="lead">Roles, jams, collabs, or just to argue about game feel.</p>
+        <div class="actions" id="contact-actions"></div>
+      </div>
+      <p class="foot">Every picture on this page was taken inside <a href="world.html">my world</a>. Hand-made, no frameworks. © <span class="yr"></span> <span id="foot-name"></span></p>
+    </div>
+  </section>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlg-title"><button class="dlg-close" id="dlg-x" aria-label="Close">✕</button><div id="dlg-in"></div></dialog>
 
-<script src="data/content.js?v=1229"></script>
-<script src="assets/js/common.js?v=1229"></script>
-<script src="assets/js/chat.js?v=1229" defer></script>
+<script src="data/content.js?v=1230"></script>
+<script src="assets/js/common.js?v=1230"></script>
+<script src="assets/js/chat.js?v=1230" defer></script>
 <script>
 (() => {
   const { C, A, $, $$, esc, pick, outfitFor, jackSVG, toast } = Jack, P = C.profile;
@@ -92,17 +112,17 @@
 
   // about
   $("#about-text").innerHTML = P.about.map(p => `<p>${esc(p)}</p>`).join("");
-  $("#facts").innerHTML = [["Based in", P.location], ["Role", P.title], ["Projects shipped & brewing", C.projects.length], ["Engines", "Unity · Unreal · Web"]]
+  $("#facts").innerHTML = [["Based in", P.location], ["Role", P.title], ["Projects shipped & brewing", C.projects.length], ["Engines", "Unity, Unreal, Web"]]
     .map(([k, v]) => `<div class="fact"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
 
   // projects
   const cats = ["All", ...new Set(C.projects.map(p => p.category))];
   $("#chips").innerHTML = cats.map((c, i) => `<button class="chip${i ? "" : " on"}" data-cat="${esc(c)}" aria-pressed="${!i}">${esc(c)}</button>`).join("");
-  const cover = p => `<div class="cover" style="--c:${esc(p.color)}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">` : `<span class="glyph" aria-hidden="true">${esc(p.glyph)}</span>`}<span class="status">${esc(p.status)}</span>${p.video ? `<span class="has-clip">▶ gameplay</span>` : ""}</div>`;
+  const cover = p => `<div class="cover" style="--c:${esc(p.color)}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" decoding="async">` : `<span class="glyph" aria-hidden="true">${esc(p.glyph)}</span>`}<span class="status">${esc(p.status)}</span>${p.video ? `<span class="has-clip">▶ Gameplay</span>` : ""}</div>`;
   $("#grid").innerHTML = C.projects.map(p => `
     <button class="card" data-id="${esc(p.id)}" data-cat="${esc(p.category)}" style="--c:${esc(p.color)}">
       ${cover(p)}
-      <div class="card-body"><div class="meta">${esc(p.year)} · ${esc(p.engine)}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
+      <div class="card-body"><div class="meta">${esc(p.year)}, ${esc(p.engine)}</div><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
       <div class="tags">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div></div>
     </button>`).join("");
   $("#chips").addEventListener("click", e => {
@@ -120,11 +140,11 @@
       ? `<div class="media${p.portrait ? " tall" : ""}" id="dlg-media" data-id="${esc(p.id)}"><video src="${esc(p.video)}" poster="${esc(p.poster || p.image)}" autoplay muted loop playsinline controls></video></div>`
       : cover(p);
     const gallery = shots.length ? `<div class="gallery" role="list">${p.video ? `<button class="on" data-v="1" aria-label="Play gameplay clip"><img src="${esc(p.poster || p.image)}" alt=""><span>▶</span></button>` : ""}${shots.map((g, i) => `<button data-src="${esc(g)}" aria-label="Screenshot ${i + 1}"><img src="${esc(g)}" alt="" loading="lazy"></button>`).join("")}</div>` : "";
-    $("#dlg-in").innerHTML = `${media}<div class="dlg-body">${gallery}<div class="meta">${esc(p.year)} · ${esc(p.engine)} · ${esc(p.role)}</div>
+    $("#dlg-in").innerHTML = `${media}<div class="dlg-body">${gallery}<div class="meta">${esc(p.year)}, ${esc(p.engine)}, ${esc(p.role)}</div>
       <h2 id="dlg-title">${esc(p.title)}</h2><p>${esc(p.details)}</p>
       ${p.highlights?.length ? `<h4>Highlights</h4><ul>${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
       <div class="tags" style="margin-top:14px">${p.tags.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-      ${p.links?.length ? `<div class="actions">${p.links.map((l, i) => `<a class="btn${i ? "" : " primary"}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</div>` : ""}</div>`;
+      ${p.links?.length ? `<div class="actions">${p.links.map((l, i) => `<a class="btn${i ? "" : " primary"}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div>` : ""}</div>`;
     A.sfx("open"); dlg.showModal(); dlg.scrollTop = 0;
   });
   $("#dlg-in").addEventListener("click", e => {
@@ -145,15 +165,9 @@
   $("#timeline").innerHTML = C.journey.map(j => `<li><div class="when">${esc(j.when)}</div><h3>${esc(j.title)}</h3><div class="org">${esc(j.org)}</div><p>${esc(j.text)}</p></li>`).join("");
 
   // contact
-  $("#contact-actions").innerHTML = `<a class="btn primary" href="mailto:${esc(P.email)}">✉ Email me</a>` +
-    P.socials.map(s => `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`).join("") +
+  $("#contact-actions").innerHTML = `<a class="btn primary" href="mailto:${esc(P.email)}">Email me</a>` +
+    P.socials.map(s => `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`).join("") +
     `<a class="btn" href="resume.html">Resume</a>`;
-
-  // reveal on scroll (cheap, one observer)
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
-    $$(".sec .sec-head, .card, .box, .timeline li, .contact-box, .about-grid").forEach(el => { el.classList.add("rv"); io.observe(el); });
-  }
 })();
 </script>
 </body>
